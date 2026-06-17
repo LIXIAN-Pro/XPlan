@@ -1,4 +1,4 @@
-import type { AppData, MyExercises, PersonalRecords, TrainingRecords, ThemeColor, UserData } from '../types';
+import type { AppData, MyExercises, PersonalRecords, TrainingRecords, UserData } from '../types';
 
 const STORAGE_KEY = 'xplan_data';
 
