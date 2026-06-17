@@ -30,8 +30,6 @@ export default function ExercisesPage() {
     });
   };
 
-  const selectedCount = myExercises[activePart].length;
-
   return (
     <Layout title="EXERCISES">
       <div className={styles.guideBanner}>
