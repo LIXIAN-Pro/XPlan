@@ -1,0 +1,46 @@
+.historyTitle {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin: 20px 0 10px;
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.historyItem {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 14px;
+}
+
+.historyDate {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.historyParts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.historyTag {
+  font-size: 10px;
+  padding: 3px 8px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  letter-spacing: 1px;
+  border: 1px solid var(--accent);
+}
+
+.historyDone {
+  opacity: 0.5;
+}

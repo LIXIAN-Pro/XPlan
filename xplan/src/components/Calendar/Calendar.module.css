@@ -1,0 +1,94 @@
+.calendar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.monthLabel {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--accent);
+}
+
+.navBtn {
+  padding: 6px 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 6px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  padding: 4px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  position: relative;
+  color: var(--text-secondary);
+}
+
+.dayActive {
+  color: var(--text);
+}
+
+.dayToday {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.dayEmpty {
+  visibility: hidden;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  margin-top: 2px;
+}
+
+.dotMultiple {
+  width: 100%;
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.miniDot {
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}

@@ -1,0 +1,69 @@
+import { useState } from 'react';
+import type { TrainingRecords } from '../../types';
+import styles from './Calendar.module.css';
+
+interface CalendarProps {
+  records: TrainingRecords;
+}
+
+const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+export default function Calendar({ records }: CalendarProps) {
+  const [viewDate, setViewDate] = useState(new Date());
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const firstDayOfWeek = new Date(year, month, 1).getDay();
+
+  const today = new Date();
+  const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+  const prevMonth = () => setViewDate(new Date(year, month - 1, 1));
+  const nextMonth = () => setViewDate(new Date(year, month + 1, 1));
+
+  const monthLabel = `${year}-${String(month + 1).padStart(2, '0')}`;
+
+  const cells: React.ReactNode[] = [];
+  for (let i = 0; i < firstDayOfWeek; i++) {
+    cells.push(<div key={`empty-${i}`} className={styles.dayEmpty} />);
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const record = records[dateStr];
+    const isToday = dateStr === todayStr;
+    const hasTraining = !!record;
+
+    cells.push(
+      <div
+        key={d}
+        className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isToday ? styles.dayToday : ''}`}
+      >
+        <span>{d}</span>
+        {hasTraining && record.parts.length > 0 && (
+          <div className={styles.dotMultiple}>
+            {record.parts.slice(0, 3).map((p) => (
+              <span key={p} className={styles.miniDot} />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.calendar}>
+      <div className={styles.header}>
+        <button className={styles.navBtn} onClick={prevMonth}>&lt;</button>
+        <span className={styles.monthLabel}>{monthLabel}</span>
+        <button className={styles.navBtn} onClick={nextMonth}>&gt;</button>
+      </div>
+      <div className={styles.weekdays}>
+        {WEEKDAYS.map((w) => (
+          <div key={w} className={styles.weekday}>{w}</div>
+        ))}
+      </div>
+      <div className={styles.grid}>{cells}</div>
+    </div>
+  );
+}
