@@ -1,0 +1,72 @@
+{
+  "chest": [
+    { "name": "杠铃卧推", "description": "仰卧平板凳，双手握杠铃，下放至胸前推起。发展胸大肌整体厚度。", "difficulty": 3, "recommend": true },
+    { "name": "上斜哑铃卧推", "description": "上斜凳30-45度，哑铃推举。强化上胸肌群。", "difficulty": 3, "recommend": true },
+    { "name": "哑铃飞鸟", "description": "仰卧平板凳，双臂弧形展开合拢。拉伸胸肌外沿。", "difficulty": 2, "recommend": true },
+    { "name": "双杠臂屈伸", "description": "双杠支撑，身体前倾下放推起。发展下胸和三头肌。", "difficulty": 4, "recommend": true },
+    { "name": "绳索夹胸", "description": "龙门架高位滑轮，双手向胸前交叉夹紧。孤立胸肌中缝。", "difficulty": 2, "recommend": true },
+    { "name": "下斜卧推", "description": "下斜凳-15度，杠铃推举。强化下胸肌群。", "difficulty": 3, "recommend": false },
+    { "name": "器械推胸", "description": "坐姿器械推胸机，调整座椅高度，前推。适合新手掌握发力。", "difficulty": 1, "recommend": false },
+    { "name": "俯卧撑", "description": "双手撑地与肩同宽，身体挺直下放推起。徒手训练胸肌基础动作。", "difficulty": 1, "recommend": false }
+  ],
+  "back": [
+    { "name": "引体向上", "description": "正握单杠，身体悬垂向上拉至下巴过杠。发展背部宽度。", "difficulty": 4, "recommend": true },
+    { "name": "杠铃划船", "description": "俯身45度，杠铃沿大腿方向上提至腹部。发展背阔肌厚度。", "difficulty": 3, "recommend": true },
+    { "name": "高位下拉", "description": "坐姿，宽握横杆下拉至锁骨位置。替代引体向上的器械动作。", "difficulty": 2, "recommend": true },
+    { "name": "哑铃单臂划船", "description": "单膝跪凳，单手持哑铃上提至腰侧。孤立单侧背部。", "difficulty": 2, "recommend": true },
+    { "name": "坐姿绳索划船", "description": "坐姿，V柄拉至腹部，背部收紧。发展中背厚度。", "difficulty": 2, "recommend": true },
+    { "name": "硬拉", "description": "站姿，杠铃沿小腿上拉至站立。全身复合动作，重点练下背。", "difficulty": 5, "recommend": false },
+    { "name": "T杠划船", "description": "T型杠铃俯身划船，强化中背部肌群。", "difficulty": 3, "recommend": false },
+    { "name": "直臂下压", "description": "龙门架直臂将横杆下压至大腿。孤立背阔肌。", "difficulty": 2, "recommend": false }
+  ],
+  "shoulder": [
+    { "name": "哑铃推举", "description": "坐姿，哑铃从肩部推至头顶。发展三角肌前中束。", "difficulty": 3, "recommend": true },
+    { "name": "侧平举", "description": "站姿，哑铃从体侧抬至肩高。孤立三角肌中束，增宽肩部。", "difficulty": 2, "recommend": true },
+    { "name": "杠铃推举", "description": "站姿或坐姿，杠铃从锁骨推至头顶。发展肩部整体力量。", "difficulty": 4, "recommend": true },
+    { "name": "俯身飞鸟", "description": "俯身，哑铃从下方展至体侧。训练三角肌后束。", "difficulty": 2, "recommend": true },
+    { "name": "绳索面拉", "description": "龙门架绳索拉向面部，肘部外展。强化后束和肩袖肌群。", "difficulty": 2, "recommend": true },
+    { "name": "阿诺德推举", "description": "哑铃从胸前旋转推至头顶。完整刺激三角肌各束。", "difficulty": 3, "recommend": false },
+    { "name": "杠铃前平举", "description": "站姿，杠铃从大腿前抬至肩高。训练三角肌前束。", "difficulty": 1, "recommend": false },
+    { "name": "器械推肩", "description": "坐姿器械推肩机，调整座椅，上推。新手友好。", "difficulty": 1, "recommend": false }
+  ],
+  "leg": [
+    { "name": "杠铃深蹲", "description": "杠铃置于斜方肌上，下蹲至大腿平行地面站起。下肢训练核心动作。", "difficulty": 4, "recommend": true },
+    { "name": "腿举", "description": "坐姿腿举机，蹬板推出至腿伸直。大重量安全练腿。", "difficulty": 2, "recommend": true },
+    { "name": "罗马尼亚硬拉", "description": "微屈膝，杠铃沿腿部下放至小腿中段。训练腘绳肌和臀部。", "difficulty": 3, "recommend": true },
+    { "name": "保加利亚分腿蹲", "description": "后脚置凳上，前腿下蹲至90度。单侧训练提高平衡和力量。", "difficulty": 3, "recommend": true },
+    { "name": "腿弯举", "description": "俯卧腿弯举机，小腿向后弯曲。孤立训练腘绳肌。", "difficulty": 1, "recommend": true },
+    { "name": "箭步蹲", "description": "双手持哑铃，交替前跨下蹲。发展腿部力量和稳定性。", "difficulty": 2, "recommend": false },
+    { "name": "腿屈伸", "description": "坐姿腿屈伸机，小腿前踢。孤立训练股四头肌。", "difficulty": 1, "recommend": false },
+    { "name": "哈克深蹲", "description": "哈克深蹲机，靠背下蹲站起。对腰椎友好的深蹲变式。", "difficulty": 2, "recommend": false }
+  ],
+  "arm": [
+    { "name": "杠铃弯举", "description": "站姿，杠铃从大腿弯举至肩前。训练肱二头肌。", "difficulty": 2, "recommend": true },
+    { "name": "绳索下压", "description": "龙门架高位，绳索下压至手臂伸直。训练肱三头肌。", "difficulty": 1, "recommend": true },
+    { "name": "锤式弯举", "description": "哑铃对握，交替弯举。训练肱肌和前臂。", "difficulty": 2, "recommend": true },
+    { "name": "窄距卧推", "description": "窄握杠铃卧推，肘部贴近身体。重点训练肱三头肌。", "difficulty": 3, "recommend": true },
+    { "name": "哑铃交替弯举", "description": "坐姿，哑铃交替向上弯举。孤立训练二头肌。", "difficulty": 1, "recommend": true },
+    { "name": "仰卧臂屈伸", "description": "仰卧，EZ杠铃从额头上方推起。训练三头肌长头。", "difficulty": 3, "recommend": false },
+    { "name": "集中弯举", "description": "坐姿，手肘抵膝内侧，哑铃单臂弯举。孤立二头肌。", "difficulty": 1, "recommend": false },
+    { "name": "双杠臂屈伸", "description": "双杠上身体垂直下放推起。自重训练三头肌。", "difficulty": 4, "recommend": false }
+  ],
+  "abs": [
+    { "name": "卷腹", "description": "仰卧屈膝，肩胛骨离地卷起。基础腹直肌训练。", "difficulty": 1, "recommend": true },
+    { "name": "平板支撑", "description": "前臂撑地，身体保持直线。核心稳定性和耐力训练。", "difficulty": 1, "recommend": true },
+    { "name": "悬垂举腿", "description": "悬挂于单杠，双腿伸直上抬至90度。训练下腹部。", "difficulty": 4, "recommend": true },
+    { "name": "俄罗斯转体", "description": "坐姿后倾，双手持重物左右转体。训练腹斜肌。", "difficulty": 2, "recommend": true },
+    { "name": "仰卧抬腿", "description": "仰卧，双腿并拢直腿上抬下落。训练下腹肌。", "difficulty": 2, "recommend": true },
+    { "name": "器械卷腹", "description": "坐姿腹肌训练器，身体前屈。加重腹肌训练。", "difficulty": 1, "recommend": false },
+    { "name": "侧身平板", "description": "单侧前臂撑地，身体侧向直线。训练腹斜肌和稳定性。", "difficulty": 2, "recommend": false },
+    { "name": "伐木式", "description": "龙门架绳索从高至低斜拉，类似伐木动作。训练腹斜肌。", "difficulty": 2, "recommend": false }
+  ],
+  "core": [
+    { "name": "鸟狗式", "description": "四足跪姿，对侧手脚交替伸展。核心稳定性训练。", "difficulty": 1, "recommend": true },
+    { "name": "死虫式", "description": "仰卧，对侧手脚交替伸展下落。核心控制力训练。", "difficulty": 1, "recommend": true },
+    { "name": "瑞士球平板支撑", "description": "前臂置于瑞士球上做平板支撑。不稳定平面增加核心挑战。", "difficulty": 3, "recommend": true },
+    { "name": "农夫行走", "description": "双手持大重量哑铃，身体挺直行走。核心抗侧屈能力。", "difficulty": 2, "recommend": true },
+    { "name": "跪姿滑轮卷腹", "description": "龙门架高位，跪姿下卷身体。腹部抗阻训练。", "difficulty": 2, "recommend": true },
+    { "name": "龙旗", "description": "仰卧抓握固定物，身体直线上抬。高阶核心力量训练。", "difficulty": 5, "recommend": false },
+    { "name": "药球砸地", "description": "站姿，药球从头顶大力砸向地面。爆发力核心训练。", "difficulty": 2, "recommend": false },
+    { "name": "帕罗夫推", "description": "侧对龙门架，双手持绳索前推。抗旋转核心训练。", "difficulty": 2, "recommend": false }
+  ]
+}
