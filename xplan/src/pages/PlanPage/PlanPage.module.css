@@ -1,0 +1,105 @@
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 14px 12px;
+  gap: 12px;
+}
+
+.checkItemDone {
+  border-color: var(--accent);
+  opacity: 0.6;
+}
+
+.checkBox {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.checkBoxDone {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #000;
+}
+
+.checkName {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.checkNameDone {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.cardioTag {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.cardioLabel {
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  margin-bottom: 3px;
+}
+
+.cardioValue {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+}
+
+.emptyText {
+  font-size: 14px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.emptyLink {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  background: var(--accent);
+  color: #000;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+}

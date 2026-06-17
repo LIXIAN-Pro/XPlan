@@ -1,0 +1,49 @@
+.timer {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.timerLabel {
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.timerValue {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.timerValueRunning {
+  animation: none;
+}
+
+.timerControls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.timerBtn {
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.timerBtnActive {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
