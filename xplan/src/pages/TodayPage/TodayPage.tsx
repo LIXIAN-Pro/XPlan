@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Layout from '../../components/Layout/Layout';
+import cardioOptions from '../../data/cardio.json';
+import { getAppData, saveAppData } from '../../utils/storage';
+import type { BodyPart } from '../../types';
+import styles from './TodayPage.module.css';
+
+const STRENGTH_PARTS: { key: BodyPart; label: string }[] = [
+  { key: 'chest', label: 'CHEST' }, { key: 'back', label: 'BACK' }, { key: 'shoulder', label: 'SHOULDER' },
+  { key: 'leg', label: 'LEG' }, { key: 'abs', label: 'ABS' }, { key: 'arm', label: 'ARM' }, { key: 'core', label: 'CORE' },
+];
+
+export default function TodayPage() {
+  const [selectedParts, setSelectedParts] = useState<BodyPart[]>([]);
+  const [selectedCardio, setSelectedCardio] = useState<string>('');
+  const navigate = useNavigate();
+
+  const togglePart = (part: BodyPart) => {
+    setSelectedParts((prev) => prev.includes(part) ? prev.filter((p) => p !== part) : [...prev, part]);
+  };
+
+  const today = new Date();
+  const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const dayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const dayName = dayNames[today.getDay()];
+
+  const handleApply = () => {
+    if (selectedParts.length === 0) return;
+    const data = getAppData();
+    const myExs = selectedParts.flatMap((part) => data.myExercises[part] || []);
+    const record = { parts: selectedParts, exercises: myExs, cardio: selectedCardio || undefined, completed: false, timestamp: new Date().toISOString() };
+    data.trainingRecords[dateStr] = record;
+    saveAppData(data);
+    navigate('/plan');
+  };
+
+  return (
+    <Layout title="TODAY">
+      <div className={styles.dateDisplay}><div className={styles.dateLabel}>{dayName}</div><div className={styles.dateValue}>{dateStr}</div></div>
+      <div className={styles.section}>
+        <h2 className={styles.sectionTitle}>STRENGTH TRAINING</h2>
+        <div className={styles.chipGrid}>
+          {STRENGTH_PARTS.map(({ key, label }) => (
+            <button key={key} className={`${styles.chip} ${selectedParts.includes(key) ? styles.chipSelected : ''}`} onClick={() => togglePart(key)}>{label}</button>
+          ))}
+        </div>
+      </div>
+      <div className={styles.section}>
+        <h2 className={styles.sectionTitle}>CARDIO TRAINING</h2>
+        <div className={styles.chipGrid}>
+          <button className={`${styles.chip} ${selectedCardio === '' ? styles.chipSelected : ''}`} onClick={() => setSelectedCardio('')}>NONE</button>
+          {cardioOptions.map((c) => (
+            <button key={c} className={`${styles.chip} ${selectedCardio === c ? styles.chipSelected : ''}`} onClick={() => setSelectedCardio(selectedCardio === c ? '' : c)}>{c}</button>
+          ))}
+        </div>
+      </div>
+      <button className={styles.applyBtn} onClick={handleApply}>START TRAINING</button>
+    </Layout>
+  );
+}
