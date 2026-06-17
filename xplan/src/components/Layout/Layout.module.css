@@ -1,0 +1,24 @@
+.page {
+  padding-bottom: 72px;
+  min-height: 100vh;
+}
+
+.pageHeader {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.pageTitle {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--accent);
+}
+
+.pageContent {
+  padding: 16px;
+}
