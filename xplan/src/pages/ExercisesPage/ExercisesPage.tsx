@@ -116,11 +116,6 @@ export default function ExercisesPage() {
                     {ex.recommend && <span className={`${styles.tag} ${styles.tagRecommend}`}>REC</span>}
                   </div>
                 </div>
-                <span className={styles.levelVertical}>
-                  {[5, 4, 3, 2, 1].map((lvl) => (
-                    <span key={lvl} className={`${styles.vBar} ${lvl <= ex.difficulty ? styles.vBarFilled : ''}`} />
-                  ))}
-                </span>
                 <button
                   className={`${styles.checkBtn} ${isSelected ? styles.checkBtnSelected : ''}`}
                   onClick={() => toggleExercise(ex.name)}

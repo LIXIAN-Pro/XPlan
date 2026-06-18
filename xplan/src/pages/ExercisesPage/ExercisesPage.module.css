@@ -109,23 +109,6 @@
   background: var(--accent);
 }
 
-.levelVertical {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  align-items: center;
-  flex-shrink: 0;
-  margin-right: 6px;
-}
-.vBar {
-  width: 14px;
-  height: 3px;
-  background: var(--border);
-}
-.vBarFilled {
-  background: var(--accent);
-}
-
 .exerciseHeader {
   display: flex;
   align-items: center;
