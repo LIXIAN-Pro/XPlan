@@ -82,6 +82,8 @@
 }
 
 .exerciseCard {
+  display: flex;
+  align-items: center;
   background: var(--surface-high);
   box-shadow: var(--shadow-xs);
   padding: 14px;
