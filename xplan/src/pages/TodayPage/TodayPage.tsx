@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
@@ -7,16 +7,40 @@ import { getAppData, saveAppData } from '../../utils/storage';
 import type { BodyPart } from '../../types';
 import styles from './TodayPage.module.css';
 
-const PART_ITEMS: { part: BodyPart; label: string }[] = [
-  { part: 'chest', label: '胸部' },
-  { part: 'back', label: '背部' },
-  { part: 'shoulder', label: '肩部' },
-  { part: 'arm', label: '肱二头' },
-  { part: 'arm', label: '肱三头' },
-  { part: 'abs', label: '腹部' },
-  { part: 'core', label: '核心' },
-  { part: 'leg', label: '腿部' },
+interface PartOption {
+  id: string;
+  part: BodyPart;
+  label: string;
+}
+
+const PART_OPTIONS: PartOption[] = [
+  { id: 'chest', part: 'chest', label: '胸部' },
+  { id: 'back', part: 'back', label: '背部' },
+  { id: 'shoulder', part: 'shoulder', label: '肩部' },
+  { id: 'biceps', part: 'arm', label: '肱二头' },
+  { id: 'triceps', part: 'arm', label: '肱三头' },
+  { id: 'abs', part: 'abs', label: '腹部' },
+  { id: 'core', part: 'core', label: '核心' },
+  { id: 'leg', part: 'leg', label: '腿部' },
 ];
+
+const FIVE_DAY_PARTS = new Set(['chest', 'back', 'shoulder', 'core', 'leg']);
+
+function getSplitLabel(ids: string[]): string {
+  const parts = ids.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[];
+  const unique = [...new Set(parts)];
+  const set = new Set(unique);
+
+  if (unique.length === 1 && FIVE_DAY_PARTS.has(unique[0])) return '五分化训练';
+
+  if (set.size === 2) {
+    if (set.has('chest') && set.has('shoulder')) return '三分化训练';
+    if (set.has('back') && set.has('arm')) return '三分化训练';
+    if (set.has('chest') && set.has('arm')) return '三分化训练';
+  }
+
+  return '';
+}
 
 const cardioIcons: Record<string, React.ReactNode> = {
   '慢跑': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="5" r="2"/><path d="M10 12l-2-2-3 3"/><path d="M14 10l2-4 4 2"/><path d="M12 14l-1 4"/><path d="M12 14l3-1 1 3"/></svg>,
@@ -36,63 +60,88 @@ const cardioIcons: Record<string, React.ReactNode> = {
 };
 
 export default function TodayPage() {
-  const { t, ta } = useLanguage();
-  const [selectedParts, setSelectedParts] = useState<BodyPart[]>([]);
+  const { t } = useLanguage();
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [selectedCardio, setSelectedCardio] = useState<string>('');
   const [showPartModal, setShowPartModal] = useState(false);
   const [showCardioModal, setShowCardioModal] = useState(false);
   const navigate = useNavigate();
 
-  const togglePart = (part: BodyPart) => {
-    setSelectedParts((prev) =>
-      prev.includes(part) ? prev.filter((p) => p !== part) : [...prev, part]
+  const togglePart = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id]
     );
   };
 
   const today = new Date();
   const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  const dayNames = ta('today.days');
-  const dayName = dayNames[today.getDay()] || '';
-  const dateDisplay = `${today.getFullYear()}年${String(today.getMonth() + 1).padStart(2, '0')}月${String(today.getDate()).padStart(2, '0')}日 周${dayName}`;
+  const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+  const dateDisplay = `${dateStr} 周${weekDays[today.getDay()]}`;
 
-  const canStart = selectedParts.length > 0 || selectedCardio !== '';
+  const splitLabel = getSplitLabel(selectedIds);
+
+  const appData = getAppData();
+  const allPartsHaveExercises = useMemo(() => {
+    if (selectedIds.length === 0) return false;
+    return selectedIds.every((id) => {
+      const opt = PART_OPTIONS.find((p) => p.id === id);
+      if (!opt) return false;
+      const exs = appData.myExercises[opt.part] || [];
+      return exs.length > 0;
+    });
+  }, [selectedIds, appData.myExercises]);
+
+  // Can start: (strength selected and all have exercises) OR cardio only
+  const canStart = (selectedIds.length > 0 && allPartsHaveExercises) || selectedCardio !== '';
 
   const handleApply = () => {
     if (!canStart) return;
-    const appData = getAppData();
-    const uniqueParts = [...new Set(selectedParts)];
-    const exs = uniqueParts.flatMap((part) => appData.myExercises[part] || []);
-    appData.trainingRecords[dateStr] = {
-      parts: uniqueParts,
+    const d = getAppData();
+    const parts = [...new Set(selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[])];
+    const exs = parts.flatMap((part) => d.myExercises[part] || []);
+    d.trainingRecords[dateStr] = {
+      parts,
       exercises: exs,
       cardio: selectedCardio || undefined,
       completed: false,
       timestamp: new Date().toISOString(),
     };
-    saveAppData(appData);
+    saveAppData(d);
     navigate('/plan');
   };
 
-  const partLabel = (p: BodyPart) => PART_ITEMS.find((i) => i.part === p)?.label || p;
+  const selectedLabels = selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.label || id);
 
   return (
     <Layout>
       <div className={styles.scrollArea}>
         <div className={styles.dateRow}>
           <span className={styles.dateDisplay}>{dateDisplay}</span>
+          {splitLabel && <span className={styles.splitTag}>{splitLabel}</span>}
         </div>
 
         {/* Strength section */}
         <div className={styles.sectionBox}>
           <h2 className={styles.sectionTitle}>选择你今天的训练部位</h2>
-          {selectedParts.length > 0 && (
+          {selectedLabels.length > 0 && (
             <div className={styles.chipRow}>
-              {[...new Set(selectedParts.map((p) => p))].map((part) => (
-                <button key={part} className={styles.chip} onClick={() => togglePart(part)}>
-                  {partLabel(part)} &times;
+              {selectedLabels.map((label) => (
+                <button
+                  key={label}
+                  className={styles.chip}
+                  onClick={() => {
+                    const opt = PART_OPTIONS.find((p) => p.label === label);
+                    if (opt) togglePart(opt.id);
+                  }}
+                >
+                  <span>{label}</span>
+                  <span>&times;</span>
                 </button>
               ))}
             </div>
+          )}
+          {selectedIds.length > 0 && !allPartsHaveExercises && (
+            <p className={styles.warningMsg}>部分训练部位尚未选择动作，请前往训练动作页面添加</p>
           )}
           <button className={styles.addBtn} onClick={() => setShowPartModal(true)}>
             + 添加训练部位
@@ -105,7 +154,8 @@ export default function TodayPage() {
           {selectedCardio && (
             <div className={styles.chipRow}>
               <button className={styles.chip} onClick={() => setSelectedCardio('')}>
-                {selectedCardio} &times;
+                <span>{selectedCardio}</span>
+                <span>&times;</span>
               </button>
             </div>
           )}
@@ -121,15 +171,16 @@ export default function TodayPage() {
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <h3 className={styles.modalTitle}>选择训练部位</h3>
             <div className={styles.partGrid}>
-              {PART_ITEMS.map(({ part, label }) => {
-                const checked = selectedParts.includes(part);
+              {PART_OPTIONS.map(({ id, label }) => {
+                const checked = selectedIds.includes(id);
                 return (
                   <button
-                    key={label}
+                    key={id}
                     className={`${styles.partItem} ${checked ? styles.partItemActive : ''}`}
-                    onClick={() => togglePart(part)}
+                    onClick={() => togglePart(id)}
                   >
-                    {label}
+                    <span>{label}</span>
+                    {checked && <span style={{ fontSize: '14px' }}>&#10003;</span>}
                   </button>
                 );
               })}
@@ -155,6 +206,7 @@ export default function TodayPage() {
                   >
                     <span className={styles.cardioIcon}>{cardioIcons[c] || null}</span>
                     <span className={styles.cardioLabel}>{c}</span>
+                    {checked && <span style={{ fontSize: '14px', marginLeft: 'auto' }}>&#10003;</span>}
                   </button>
                 );
               })}
@@ -169,7 +221,7 @@ export default function TodayPage() {
           className={`${styles.applyBtn} ${!canStart ? styles.applyBtnDisabled : ''}`}
           onClick={canStart ? handleApply : undefined}
         >
-          {canStart ? t('today.start') : 'SELECT EXERCISE'}
+          {canStart ? t('today.start') : '今日计划'}
         </button>
       </div>
     </Layout>
