@@ -29,7 +29,7 @@ export default function ProgressPage() {
 
       {selectedRecord && selectedDate && (
         <div className={styles.dayDetail}>
-          <div className={styles.detailDate}>{selectedDate}</div>
+          <div className={styles.detailDate}>{selectedDate.slice(5)}</div>
           <div className={styles.detailTags}>
             {selectedRecord.parts.map((p) => (
               <span key={p} className={styles.detailTag}>{PART_LABELS[p] || p}</span>

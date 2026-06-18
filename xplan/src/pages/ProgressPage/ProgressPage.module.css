@@ -1,7 +1,10 @@
 .dayDetail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   background: var(--surface-high);
   border: 0.5px solid var(--border);
-  padding: 14px;
+  padding: 12px 14px;
   border-radius: 3px;
   margin: 14px 0;
 }
@@ -10,14 +13,14 @@
   font-size: var(--text-sm);
   font-weight: var(--font-bold);
   color: var(--text);
-  margin-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .detailTags {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-bottom: 8px;
+  flex: 1;
 }
 
 .detailTag {
@@ -41,6 +44,7 @@
 .detailStatus {
   font-size: var(--text-xs);
   color: var(--text-tertiary);
+  flex-shrink: 0;
 }
 
 .historyTitle {
