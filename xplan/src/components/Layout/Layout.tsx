@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import DrawerMenu from '../DrawerMenu/DrawerMenu';
+import BottomBar from '../BottomBar/BottomBar';
 import styles from './Layout.module.css';
 
 interface LayoutProps {
@@ -36,6 +37,8 @@ export default function Layout({ title, children, onBack }: LayoutProps) {
       </div>
 
       <div className={styles.pageContent}>{children}</div>
+
+      <BottomBar />
     </div>
   );
 }

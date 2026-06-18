@@ -15,7 +15,6 @@
   background: var(--surface-high);
   box-shadow: var(--shadow-xs);
   padding: 14px;
-  border-left: 2px solid var(--accent);
   border-radius: 3px;
 }
 
@@ -40,7 +39,6 @@
 }
 
 .historyCompleted {
-  border-left-color: var(--accent);
 }
 
 .historyPending {
@@ -48,6 +46,5 @@
 }
 
 .historyItemHighlight {
-  border-left-color: var(--accent);
   box-shadow: var(--shadow-glow);
 }

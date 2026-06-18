@@ -6,7 +6,6 @@
 
 .card {
   background: var(--surface-high);
-  border-left: 1.5px solid var(--accent);
   padding: 20px;
   box-shadow: var(--shadow-sm);
   border-radius: 3px;
@@ -81,7 +80,6 @@
   color: var(--text-secondary);
   padding: 5px 0;
   padding-left: var(--space-3);
-  border-left: 1px solid var(--accent-dim-strong);
 }
 
 .closeBtn {

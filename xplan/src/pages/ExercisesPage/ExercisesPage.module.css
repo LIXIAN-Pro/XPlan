@@ -1,6 +1,5 @@
 .guideBanner {
   background: var(--accent-dim);
-  border-left: 2px solid var(--accent);
   padding: 10px 12px;
   margin-bottom: 16px;
   border-radius: 3px;
@@ -110,15 +109,21 @@
   background: var(--accent);
 }
 
-.levelBadge {
-  font-size: 10px;
-  font-weight: var(--font-bold);
-  color: var(--accent);
-  background: var(--accent-dim);
-  padding: 2px 6px;
-  border-radius: 3px;
+.levelVertical {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
   flex-shrink: 0;
-  margin-left: 8px;
+  margin-right: 6px;
+}
+.vBar {
+  width: 14px;
+  height: 3px;
+  background: var(--border);
+}
+.vBarFilled {
+  background: var(--accent);
 }
 
 .exerciseHeader {

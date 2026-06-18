@@ -16,7 +16,6 @@
 }
 
 .checkItemDone {
-  border-left: 2px solid var(--accent);
   opacity: 0.5;
 }
 
@@ -48,7 +47,6 @@
 
 .cardioTag {
   background: var(--accent-dim);
-  border-left: 2px solid var(--accent);
   padding: 10px 12px;
   margin-bottom: 20px;
   border-radius: 3px;

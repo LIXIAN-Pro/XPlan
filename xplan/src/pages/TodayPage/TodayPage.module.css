@@ -1,6 +1,5 @@
 .dateDisplay {
   background: var(--surface-high);
-  border-left: 2px solid var(--accent);
   padding: 18px;
   margin-bottom: 20px;
   border-radius: 3px;
