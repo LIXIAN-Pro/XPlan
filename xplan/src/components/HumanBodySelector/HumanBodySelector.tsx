@@ -24,7 +24,9 @@ export default function HumanBodySelector({ selectedParts, onToggle }: Props) {
 
   const handleToggle = (part: BodyPart) => {
     if (part === 'back') {
-      setShowBack((prev) => !prev);
+      setShowBack(true);
+    } else if (part === 'chest' || part === 'abs') {
+      setShowBack(false);
     }
     onToggle(part);
   };
