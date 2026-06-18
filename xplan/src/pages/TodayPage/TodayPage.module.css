@@ -3,7 +3,7 @@
 }
 
 .dateRow {
-  padding: 8px 0 16px;
+  padding: 4px 0 20px;
 }
 
 .dateDisplay {
@@ -14,7 +14,7 @@
 }
 
 .section {
-  margin-bottom: 10px;
+  margin-bottom: 20px;
 }
 
 .sectionTitle {
@@ -27,33 +27,32 @@
   border-bottom: 1px solid var(--accent);
 }
 
-.selectList {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+/* Strength part grid */
+.partGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 
-.selectItem {
-  display: block;
-  width: 100%;
-  padding: 13px 14px;
+.partItem {
+  padding: 14px 8px;
   font-size: var(--text-sm);
-  font-weight: var(--font-medium);
+  font-weight: var(--font-semibold);
+  letter-spacing: 2px;
   background: var(--surface-high);
   border: 0.5px solid var(--border);
-  color: var(--text);
-  letter-spacing: 0.02em;
-  text-align: left;
+  color: var(--text-secondary);
+  text-align: center;
   border-radius: 3px;
 }
 
-.selectItemActive {
+.partItemActive {
   background: var(--accent);
   color: var(--text-inverse);
-  font-weight: var(--font-semibold);
   border-color: var(--accent);
 }
 
+/* Cardio grid */
 .cardioGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -91,6 +90,7 @@
   letter-spacing: 0.5px;
 }
 
+/* Fixed button */
 .btnBar {
   position: fixed;
   bottom: 48px;

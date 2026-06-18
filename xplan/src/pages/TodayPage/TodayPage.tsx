@@ -2,11 +2,20 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
-import HumanBodySelector from '../../components/HumanBodySelector/HumanBodySelector';
 import cardioOptions from '../../data/cardio.json';
 import { getAppData, saveAppData } from '../../utils/storage';
 import type { BodyPart } from '../../types';
 import styles from './TodayPage.module.css';
+
+const PART_ITEMS: { part: BodyPart; label: string }[] = [
+  { part: 'chest', label: '胸部' },
+  { part: 'back', label: '背部' },
+  { part: 'shoulder', label: '肩部' },
+  { part: 'arm', label: '手臂' },
+  { part: 'abs', label: '腹部' },
+  { part: 'core', label: '核心' },
+  { part: 'leg', label: '腿部' },
+];
 
 const cardioIcons: Record<string, React.ReactNode> = {
   '慢跑': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="5" r="2"/><path d="M10 12l-2-2-3 3"/><path d="M14 10l2-4 4 2"/><path d="M12 14l-1 4"/><path d="M12 14l3-1 1 3"/></svg>,
@@ -31,21 +40,17 @@ export default function TodayPage() {
   const [selectedCardio, setSelectedCardio] = useState<string>('');
   const navigate = useNavigate();
 
-  const handleTogglePart = (part: BodyPart) => {
+  const togglePart = (part: BodyPart) => {
     setSelectedParts((prev) =>
       prev.includes(part) ? prev.filter((p) => p !== part) : [...prev, part]
     );
   };
 
   const today = new Date();
-  const y = today.getFullYear();
-  const m = String(today.getMonth() + 1).padStart(2, '0');
-  const d = String(today.getDate()).padStart(2, '0');
-  const dateStr = `${y}-${m}-${d}`;
+  const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   const dayNames = ta('today.days');
-  const dayIdx = today.getDay();
-  const dayName = dayNames[dayIdx] || '';
-  const dateDisplay = `${y}年${m}月${d}日 周${dayName}`;
+  const dayName = dayNames[today.getDay()] || '';
+  const dateDisplay = `${today.getFullYear()}年${String(today.getMonth() + 1).padStart(2, '0')}月${String(today.getDate()).padStart(2, '0')}日 周${dayName}`;
 
   const canStart = selectedParts.length > 0 || selectedCardio !== '';
 
@@ -53,14 +58,13 @@ export default function TodayPage() {
     if (!canStart) return;
     const appData = getAppData();
     const exs = selectedParts.flatMap((part) => appData.myExercises[part] || []);
-    const record = {
+    appData.trainingRecords[dateStr] = {
       parts: selectedParts,
       exercises: exs,
       cardio: selectedCardio || undefined,
       completed: false,
       timestamp: new Date().toISOString(),
     };
-    appData.trainingRecords[dateStr] = record;
     saveAppData(appData);
     navigate('/plan');
   };
@@ -74,7 +78,20 @@ export default function TodayPage() {
 
         <div className={styles.section}>
           <h2 className={styles.sectionTitle}>{t('today.strength')}</h2>
-          <HumanBodySelector selectedParts={selectedParts} onToggle={handleTogglePart} />
+          <div className={styles.partGrid}>
+            {PART_ITEMS.map(({ part, label }) => {
+              const checked = selectedParts.includes(part);
+              return (
+                <button
+                  key={part}
+                  className={`${styles.partItem} ${checked ? styles.partItemActive : ''}`}
+                  onClick={() => togglePart(part)}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className={styles.section}>
