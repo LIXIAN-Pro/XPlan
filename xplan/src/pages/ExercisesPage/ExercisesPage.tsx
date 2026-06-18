@@ -37,17 +37,21 @@ export default function ExercisesPage() {
 
   const displayedExercises = showSelectedOnly
     ? sortedExercises.filter((ex) => selectedNames.includes(ex.name))
-    : sortedExercises;
+    : sortedExercises.filter((ex) => !selectedNames.includes(ex.name));
 
-  const toggleExercise = (name: string) => {
+  const addExercise = (name: string) => {
     setMyExercises((prev) => {
       const current = [...prev[activePart]];
-      const idx = current.indexOf(name);
-      if (idx >= 0) {
-        current.splice(idx, 1);
-      } else {
+      if (!current.includes(name)) {
         current.push(name);
       }
+      return { ...prev, [activePart]: current };
+    });
+  };
+
+  const removeExercise = (name: string) => {
+    setMyExercises((prev) => {
+      const current = prev[activePart].filter((n) => n !== name);
       return { ...prev, [activePart]: current };
     });
   };
@@ -96,7 +100,8 @@ export default function ExercisesPage() {
             : 'No exercises found.'}
         </p>
       ) : (
-        <div className={styles.exerciseList}>
+        <>
+          <div className={styles.exerciseList}>
           {displayedExercises.map((ex) => {
             const isSelected = selectedNames.includes(ex.name);
             return (
@@ -116,25 +121,35 @@ export default function ExercisesPage() {
                     {ex.recommend && <span className={`${styles.tag} ${styles.tagRecommend}`}>REC</span>}
                   </div>
                 </div>
-                <button
-                  className={`${styles.checkBtn} ${isSelected ? styles.checkBtnSelected : ''}`}
-                  onClick={() => toggleExercise(ex.name)}
-                >
-                  {isSelected ? 'X' : '+'}
-                </button>
+                {showSelectedOnly ? (
+                  <button className={styles.deleteBtn} onClick={() => removeExercise(ex.name)}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <polyline points="3 6 5 6 21 6" />
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    </svg>
+                  </button>
+                ) : (
+                  <button className={styles.checkBtn} onClick={() => addExercise(ex.name)}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                )}
               </div>
             );
           })}
         </div>
-      )}
 
-      {showSelectedOnly && (
-        <button className={styles.fabAdd} onClick={() => setShowSelectedOnly(false)}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-        </button>
+        {showSelectedOnly && displayedExercises.length > 0 && (
+          <button className={styles.fabAdd} onClick={() => setShowSelectedOnly(false)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+        )}
+        </>
       )}
 
       {detailEx && (
