@@ -34,9 +34,36 @@ const defaultPersonalRecords: PersonalRecords = {
   bodyWeight: '',
 };
 
+function migrateRecords(data: AppData): AppData {
+  const pr = data.personalRecords as unknown;
+  if (!pr || typeof pr !== 'object') return data;
+  const fixed = { ...data.personalRecords };
+  let changed = false;
+  for (const key of ['benchPress', 'squat', 'deadlift'] as const) {
+    const val = (fixed as Record<string, unknown>)[key];
+    if (typeof val === 'string') {
+      changed = true;
+      if (val.trim()) {
+        (fixed as Record<string, unknown>)[key] = [{ value: val, date: '' }];
+      } else {
+        (fixed as Record<string, unknown>)[key] = [];
+      }
+    }
+    if (!Array.isArray(val)) {
+      changed = true;
+      (fixed as Record<string, unknown>)[key] = [];
+    }
+  }
+  if (typeof fixed.bodyWeight !== 'string') {
+    (fixed as Record<string, unknown>).bodyWeight = '';
+    changed = true;
+  }
+  return changed ? { ...data, personalRecords: fixed as AppData['personalRecords'] } : data;
+}
+
 export function getAppData(): AppData {
   const stored = getStorageItem<AppData>(STORAGE_KEY);
-  if (stored) return stored;
+  if (stored) return migrateRecords(stored);
   return {
     user: null,
     myExercises: defaultMyExercises,

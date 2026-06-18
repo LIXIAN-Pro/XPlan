@@ -59,11 +59,13 @@ export default function RecordsPage() {
   };
 
   const saveBodyWeight = () => {
-    const d = getAppData();
-    const updated = { ...records, bodyWeight };
-    d.personalRecords = updated;
-    setRecords(updated);
-    saveAppData(d);
+    setRecords((prev) => {
+      const updated = { ...prev, bodyWeight };
+      const d = getAppData();
+      d.personalRecords = updated;
+      saveAppData(d);
+      return updated;
+    });
   };
 
   const toggleHistory = (key: string) => {
@@ -85,7 +87,7 @@ export default function RecordsPage() {
   };
 
   return (
-    <Layout onBack={() => navigate(-1)}>
+    <Layout onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/home'); }}>
       <div className={styles.bwRow}>
         <span className={styles.bwLabel}>体重</span>
         <input
