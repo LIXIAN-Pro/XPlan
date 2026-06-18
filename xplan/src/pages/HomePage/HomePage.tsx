@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
-import { getAppData } from '../../utils/storage';
 import styles from './HomePage.module.css';
 
 const TRAINING_GUIDE = {
@@ -39,21 +38,6 @@ const TRAINING_GUIDE = {
 
 export default function HomePage() {
   const { t, ta } = useLanguage();
-  const data = getAppData();
-  const records = data.trainingRecords;
-  const today = new Date();
-  const weekStart = new Date(today);
-  weekStart.setDate(today.getDate() - today.getDay());
-  let weekCount = 0;
-  let lastDate = '';
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(weekStart);
-    d.setDate(weekStart.getDate() + i);
-    const ds = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    if (records[ds]?.completed) weekCount++;
-  }
-  const entries = Object.entries(records).sort((a,b) => b[0].localeCompare(a[0]));
-  if (entries.length > 0) lastDate = entries[0][0];
   const [activePlan, setActivePlan] = useState<string | null>(null);
   const [showGuide, setShowGuide] = useState(false);
 
@@ -80,19 +64,7 @@ export default function HomePage() {
 
   return (
     <Layout>
-      <div className={styles.snapshot}>
-          <div className={styles.snapItem}>
-            <span className={styles.snapValue}>{weekCount}<span className={styles.snapUnit}>/7</span></span>
-            <span className={styles.snapLabel}>本周训练</span>
-          </div>
-          {lastDate && (
-            <div className={styles.snapItem}>
-              <span className={styles.snapValue}>{lastDate.slice(5)}</span>
-              <span className={styles.snapLabel}>最近训练</span>
-            </div>
-          )}
-        </div>
-        <div className={styles.cards}>
+      <div className={styles.cards}>
         <div className={`${styles.card} ${styles.guideCard}`} onClick={() => setShowGuide(true)}>
           <h2 className={styles.cardTitle}>{TRAINING_GUIDE.title}</h2>
           <p className={styles.cardDesc}>{TRAINING_GUIDE.desc}</p>
