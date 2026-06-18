@@ -1,3 +1,4 @@
+/* === LOGIN PAGE === */
 .container {
   height: 100vh;
   max-height: 100vh;
@@ -21,107 +22,111 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(0, 0, 0, 0.82);
   z-index: 1;
 }
 
+/* Centered card — no border, deep shadow, generous padding */
 .card {
   position: relative;
   z-index: 2;
   width: calc(100% - 48px);
   max-width: 340px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 32px 24px;
-  box-shadow: var(--glow-surface);
+  padding: var(--space-10) var(--space-6);
+  box-shadow: var(--shadow-lg);
 }
 
+/* Small label above the name (e.g. "WELCOME TO") */
+.subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-align: center;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-2);
+}
+
+/* Big name with accent color, tight letter-spacing */
 .title {
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: 4px;
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  letter-spacing: -0.02em;
   text-align: center;
   color: var(--accent);
-  margin-bottom: 8px;
-  text-shadow: var(--glow-text);
+  margin-bottom: var(--space-8);
 }
 
-.subtitle {
-  font-size: 13px;
-  color: var(--text-secondary);
-  text-align: center;
-  letter-spacing: 2px;
-  margin-bottom: 32px;
-}
-
+/* Tabs — thin 0.5px bottom border line */
 .tabs {
   display: flex;
-  border-bottom: 2px solid var(--border);
-  margin-bottom: 24px;
+  border-bottom: 0.5px solid var(--border);
+  margin-bottom: var(--space-6);
 }
 
 .tab {
   flex: 1;
   text-align: center;
-  padding: 10px 0;
-  font-size: 15px;
-  font-weight: 600;
+  padding: var(--space-3) 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
   color: var(--text-secondary);
-  letter-spacing: 2px;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
-  transition: none;
+  letter-spacing: 0.02em;
+  border-bottom: 0.5px solid transparent;
+  margin-bottom: -0.5px;
 }
 
+/* Active tab gets accent bottom-border + text glow */
 .tabActive {
   color: var(--accent);
   border-bottom-color: var(--accent);
+  text-shadow: 0 0 12px var(--accent-dim);
 }
 
 .inputGroup {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
+/* Tiny label above input */
 .inputLabel {
   display: block;
-  font-size: 12px;
-  color: var(--text-secondary);
-  letter-spacing: 1px;
-  margin-bottom: 6px;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-2);
 }
 
+/* Underline input style — 0.5px bottom border, accent on focus */
 .input {
   width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  padding: var(--space-3) 0;
+  font-size: var(--text-lg);
+  background: transparent;
   color: var(--text);
-  letter-spacing: 1px;
+  letter-spacing: 0.01em;
+  border-bottom: 0.5px solid var(--border);
 }
 
 .input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 8px var(--accent-dim);
+  border-bottom-color: var(--accent);
 }
 
+/* Full-width accent button */
 .btn {
   width: 100%;
-  padding: 14px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  padding: var(--space-4);
+  font-size: var(--text-md);
+  font-weight: var(--font-medium);
   background: var(--accent);
-  color: #000;
-  border: none;
-  margin-top: 8px;
-  box-shadow: var(--glow-accent);
+  color: var(--text-inverse);
+  margin-top: var(--space-2);
+  box-shadow: var(--shadow-sm);
 }
 
+/* Tiny error text, danger color, centered */
 .error {
   color: var(--danger);
-  font-size: 12px;
-  margin-top: 8px;
+  font-size: var(--text-xs);
+  margin-top: var(--space-2);
   text-align: center;
-  letter-spacing: 1px;
+  letter-spacing: 0.02em;
 }

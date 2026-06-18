@@ -1,52 +1,58 @@
+/* === COUNTDOWN TIMER === */
+
+/* Timer card — raised surface, medium shadow, generous padding */
 .timer {
-  background: var(--surface);
-  border: 2px solid var(--accent);
-  padding: 20px;
+  background: var(--surface-high);
+  padding: var(--space-5);
   text-align: center;
-  margin-bottom: 20px;
-  box-shadow: var(--glow-accent);
+  box-shadow: var(--shadow-md);
 }
 
+/* Label — tiny uppercase-style text, wide letter-spacing */
 .timerLabel {
-  font-size: 11px;
-  color: var(--text-secondary);
-  letter-spacing: 3px;
-  margin-bottom: 8px;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.2em;
+  margin-bottom: var(--space-2);
 }
 
+/* Time display — 52px bold accent, tabular numbers, tight spacing */
 .timerValue {
-  font-size: 48px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  color: var(--accent);
+  font-size: 52px;
+  font-weight: var(--font-bold);
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 20px var(--accent-dim), 0 0 4px var(--accent);
+  letter-spacing: -0.04em;
+  color: var(--accent);
 }
 
+/* Running state placeholder (no animation, no pulse) */
 .timerValueRunning {
-  animation: none;
+  /* reserved for future running-state styling */
 }
 
+/* Button row — centered flex with 6px gap */
 .timerControls {
   display: flex;
-  gap: 10px;
+  gap: 6px;
   justify-content: center;
-  margin-top: 12px;
+  margin-top: var(--space-5);
 }
 
+/* Base button — raised bg, thin border, secondary text */
 .timerBtn {
-  padding: 10px 20px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
+  padding: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  border: 0.5px solid var(--border);
+  min-width: 40px;
+  height: 28px;
 }
 
+/* Active/selected preset — accent background, inverse text */
 .timerBtnActive {
   background: var(--accent);
-  color: #000;
-  border-color: var(--accent);
-  box-shadow: var(--glow-accent);
+  color: var(--text-inverse);
+  border-color: transparent;
 }

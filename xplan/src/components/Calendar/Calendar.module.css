@@ -1,97 +1,111 @@
+/* === CALENDAR === */
+
+/* Calendar wrapper — surface bg, subtle shadow, compact padding */
 .calendar {
   background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 12px;
-  box-shadow: var(--glow-surface);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-sm);
 }
 
+/* Header row — month label left, nav buttons right */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
+/* Month label — 14px semibold, clean weight */
 .monthLabel {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  color: var(--accent);
-  text-shadow: var(--glow-text);
-}
-
-.navBtn {
-  padding: 6px 10px;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.01em;
   color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
 }
 
+/* Nav buttons — 28px square, subtle border, secondary text */
+.navBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  border: 0.5px solid var(--border);
+  background: transparent;
+}
+
+/* Weekday header row — 7-column grid, tiny tertiary text */
 .weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  margin-bottom: 6px;
+  margin-bottom: var(--space-1);
 }
 
 .weekday {
   text-align: center;
-  font-size: 10px;
-  color: var(--text-secondary);
-  letter-spacing: 1px;
-  padding: 4px 0;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+  padding: var(--space-1) 0;
 }
 
+/* Day grid — minimal 1px gap between cells */
 .grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  gap: 1px;
 }
 
+/* Individual day cell — square, centered content, 11px */
 .day {
   aspect-ratio: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
-  position: relative;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
+  position: relative;
 }
 
+/* Current month day — slightly brighter text */
 .dayActive {
   color: var(--text);
 }
 
+/* Today — accent background, inverse text, bold */
 .dayToday {
-  color: var(--accent);
-  font-weight: 700;
-  text-shadow: var(--glow-text);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: var(--font-bold);
 }
 
+/* Empty spacer cell — keeps grid alignment */
 .dayEmpty {
   visibility: hidden;
 }
 
+/* Training indicator dot — 4px accent circle */
 .dot {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
   background: var(--accent);
   margin-top: 2px;
 }
 
+/* Multiple training dots container — horizontal flex row */
 .dotMultiple {
-  width: 100%;
   display: flex;
   gap: 2px;
   justify-content: center;
-  flex-wrap: wrap;
   margin-top: 2px;
 }
 
+/* Individual mini dot — 3px accent */
 .miniDot {
-  width: 4px;
-  height: 4px;
+  width: 3px;
+  height: 3px;
   background: var(--accent);
 }
