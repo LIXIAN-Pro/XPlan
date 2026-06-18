@@ -28,9 +28,10 @@ const defaultMyExercises: MyExercises = {
 const defaultTrainingRecords: TrainingRecords = {};
 
 const defaultPersonalRecords: PersonalRecords = {
-  benchPress: '',
-  squat: '',
-  deadlift: '',
+  benchPress: [],
+  squat: [],
+  deadlift: [],
+  bodyWeight: '',
 };
 
 export function getAppData(): AppData {

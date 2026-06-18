@@ -21,10 +21,16 @@ export interface TrainingRecord {
 
 export type TrainingRecords = Record<string, TrainingRecord>; // keyed by "YYYY-MM-DD"
 
+export interface RecordHistoryItem {
+  value: string;
+  date: string; // YYYY-MM-DD
+}
+
 export interface PersonalRecords {
-  benchPress: string;
-  squat: string;
-  deadlift: string;
+  benchPress: RecordHistoryItem[];
+  squat: RecordHistoryItem[];
+  deadlift: RecordHistoryItem[];
+  bodyWeight: string; // for ratio calculation
 }
 
 export interface UserData {
