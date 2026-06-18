@@ -7,7 +7,7 @@
 
 .formRow {
   display: flex;
-  gap: 12px;
+  gap: 10px;
 }
 
 .inputGroup {
@@ -16,143 +16,130 @@
 
 .inputLabel {
   display: block;
-  font-size: 12px;
-  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
   letter-spacing: 1px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .input {
   width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  border: none;
+  border-bottom: 0.5px solid var(--border);
+  padding: 10px 0;
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
   color: var(--text);
-  letter-spacing: 1px;
 }
 
 .input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 8px var(--accent-dim);
+  border-bottom-color: var(--accent);
 }
 
 .calcBtn {
   width: 100%;
-  padding: 14px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 3px;
   background: var(--accent);
-  color: #000;
-  border: none;
-  box-shadow: var(--glow-accent);
+  color: var(--text-inverse);
+  font-weight: var(--font-semibold);
+  font-size: 14px;
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
 }
 
 .resultCard {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 16px;
+  background: var(--surface-high);
+  box-shadow: var(--shadow-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 16px;
-  box-shadow: var(--glow-surface);
 }
 
 .bmiRow {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 12px;
 }
 
 .bmiLabel {
-  font-size: 12px;
-  color: var(--text-secondary);
-  letter-spacing: 2px;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
 }
 
 .bmiValue {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
   color: var(--accent);
-  text-shadow: var(--glow-text);
+  font-variant-numeric: tabular-nums;
 }
 
 .maintainCal {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
-  letter-spacing: 1px;
 }
 
 .planTabs {
   display: flex;
-  border-bottom: 2px solid var(--border);
-  margin-bottom: 16px;
+  border-bottom: 0.5px solid var(--border);
+  gap: 0;
 }
 
 .planTab {
   flex: 1;
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--text-tertiary);
+  padding: 8px 2px;
   text-align: center;
-  padding: 10px 4px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  letter-spacing: 1px;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -0.5px;
 }
 
 .planTabActive {
   color: var(--accent);
   border-bottom-color: var(--accent);
-  text-shadow: var(--glow-text);
 }
 
 .planContent {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface-high);
+  box-shadow: var(--shadow-sm);
   padding: 16px;
-  box-shadow: var(--glow-surface);
 }
 
 .macroRow {
   display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
+  justify-content: space-around;
 }
 
 .macroItem {
   text-align: center;
-  flex: 1;
 }
 
 .macroValue {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
   color: var(--accent);
-  text-shadow: var(--glow-text);
+  font-variant-numeric: tabular-nums;
 }
 
 .macroUnit {
-  font-size: 11px;
-  color: var(--text-secondary);
-  display: block;
+  font-size: 10px;
+  color: var(--text-tertiary);
 }
 
 .macroLabel {
-  font-size: 10px;
-  color: var(--text-secondary);
-  letter-spacing: 1px;
-  margin-top: 2px;
+  font-size: 9px;
+  color: var(--text-tertiary);
 }
 
 .planDesc {
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
-  letter-spacing: 1px;
   line-height: 1.7;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--border);
+  border-top: 0.5px solid var(--border);
 }

@@ -1,45 +1,42 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .inputGroup {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .inputLabel {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
   color: var(--text);
 }
 
 .input {
-  padding: 14px;
-  font-size: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  width: 100%;
+  background: var(--bg-raised);
+  border: none;
+  border-bottom: 0.5px solid var(--border);
+  padding: 12px 0;
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
   color: var(--text);
-  letter-spacing: 1px;
 }
 
 .input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 8px var(--accent-dim);
+  border-bottom-color: var(--accent);
 }
 
 .saveBtn {
   width: 100%;
-  padding: 16px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 4px;
   background: var(--accent);
-  color: #000;
-  border: none;
-  margin-top: 8px;
-  box-shadow: var(--glow-accent);
+  color: var(--text-inverse);
+  font-weight: var(--font-semibold);
+  font-size: 15px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
 }
