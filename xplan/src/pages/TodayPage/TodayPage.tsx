@@ -17,26 +17,32 @@ const PART_OPTIONS: PartOption[] = [
   { id: 'chest', part: 'chest', label: '胸部' },
   { id: 'back', part: 'back', label: '背部' },
   { id: 'shoulder', part: 'shoulder', label: '肩部' },
-  { id: 'biceps', part: 'arm', label: '肱二头' },
-  { id: 'triceps', part: 'arm', label: '肱三头' },
+  { id: 'arm', part: 'arm', label: '手臂' },
   { id: 'abs', part: 'abs', label: '腹部' },
   { id: 'core', part: 'core', label: '核心' },
   { id: 'leg', part: 'leg', label: '腿部' },
 ];
 
-const FIVE_DAY_PARTS = new Set(['chest', 'back', 'shoulder', 'core', 'leg']);
-
 function getSplitLabel(ids: string[]): string {
-  const parts = ids.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[];
+  const parts = ids.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as string[];
   const unique = [...new Set(parts)];
-  const set = new Set(unique);
+  const s = new Set(unique);
 
-  if (unique.length === 1 && FIVE_DAY_PARTS.has(unique[0])) return '五分化训练';
+  if (unique.length === 1) {
+    const m = unique[0];
+    if (m === 'chest') return '五分化训练';
+    if (m === 'back') return '五分化训练';
+    if (m === 'shoulder') return '五分化训练';
+    if (m === 'leg') return '五分化训练';
+    if (m === 'arm') return '五分化训练';
+    if (m === 'core') return '核心专项训练';
+  }
 
-  if (set.size === 2) {
-    if (set.has('chest') && set.has('shoulder')) return '三分化训练';
-    if (set.has('back') && set.has('arm')) return '三分化训练';
-    if (set.has('chest') && set.has('arm')) return '三分化训练';
+  if (s.size === 2) {
+    if (s.has('chest') && s.has('shoulder')) return '三分化训练';
+    if (s.has('back') && s.has('arm')) return '三分化训练';
+    if (s.has('leg') && s.has('abs')) return '三分化训练';
+    if (s.has('chest') && s.has('arm')) return '三分化训练';
   }
 
   return '';
