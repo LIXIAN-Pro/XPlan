@@ -2,15 +2,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
+import HumanBodySelector from '../../components/HumanBodySelector/HumanBodySelector';
 import cardioOptions from '../../data/cardio.json';
 import { getAppData, saveAppData } from '../../utils/storage';
 import type { BodyPart } from '../../types';
 import styles from './TodayPage.module.css';
-
-const PART_LABELS: Record<BodyPart, string> = {
-  chest: '胸部', back: '背部', shoulder: '肩部', leg: '腿部', arm: '手臂', abs: '腹部', core: '核心',
-};
-const PART_ORDER: BodyPart[] = ['chest', 'back', 'shoulder', 'leg', 'arm', 'abs', 'core'];
 
 export default function TodayPage() {
   const { t, ta } = useLanguage();
@@ -18,8 +14,10 @@ export default function TodayPage() {
   const [selectedCardio, setSelectedCardio] = useState<string>('');
   const navigate = useNavigate();
 
-  const togglePart = (part: BodyPart) => {
-    setSelectedParts((prev) => prev.includes(part) ? prev.filter((p) => p !== part) : [...prev, part]);
+  const handleTogglePart = (part: BodyPart) => {
+    setSelectedParts((prev) =>
+      prev.includes(part) ? prev.filter((p) => p !== part) : [...prev, part]
+    );
   };
 
   const today = new Date();
@@ -36,11 +34,17 @@ export default function TodayPage() {
 
   const handleApply = () => {
     if (!canStart) return;
-    const d = getAppData();
-    const exs = selectedParts.flatMap((part) => d.myExercises[part] || []);
-    const record = { parts: selectedParts, exercises: exs, cardio: selectedCardio || undefined, completed: false, timestamp: new Date().toISOString() };
-    d.trainingRecords[dateStr] = record;
-    saveAppData(d);
+    const appData = getAppData();
+    const exs = selectedParts.flatMap((part) => appData.myExercises[part] || []);
+    const record = {
+      parts: selectedParts,
+      exercises: exs,
+      cardio: selectedCardio || undefined,
+      completed: false,
+      timestamp: new Date().toISOString(),
+    };
+    appData.trainingRecords[dateStr] = record;
+    saveAppData(appData);
     navigate('/plan');
   };
 
@@ -53,20 +57,7 @@ export default function TodayPage() {
 
         <div className={styles.section}>
           <h2 className={styles.sectionTitle}>{t('today.strength')}</h2>
-          <div className={styles.selectList}>
-            {PART_ORDER.map((part) => {
-              const checked = selectedParts.includes(part);
-              return (
-                <button
-                  key={part}
-                  className={`${styles.selectItem} ${checked ? styles.selectItemActive : ''}`}
-                  onClick={() => togglePart(part)}
-                >
-                  {PART_LABELS[part]}
-                </button>
-              );
-            })}
-          </div>
+          <HumanBodySelector selectedParts={selectedParts} onToggle={handleTogglePart} />
         </div>
 
         <div className={styles.section}>
