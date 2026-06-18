@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '../../components/Layout/Layout';
 import Calendar from '../../components/Calendar/Calendar';
@@ -17,14 +17,6 @@ export default function ProgressPage() {
 
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
-  const stats = useMemo(() => {
-    const total = entries.length;
-    const completed = entries.filter(([, r]) => r.completed).length;
-    const allParts = new Set<string>();
-    entries.forEach(([, r]) => r.parts.forEach((p) => allParts.add(p)));
-    return { total, completed, partCount: allParts.size };
-  }, [entries]);
-
   const selectedRecord = selectedDate ? records[selectedDate] : null;
 
   return (
@@ -35,21 +27,6 @@ export default function ProgressPage() {
         selectedDate={selectedDate}
       />
 
-      <div className={styles.statsRow}>
-        <div className={styles.stat}>
-          <span className={styles.statValue}>{stats.total}</span>
-          <span className={styles.statLabel}>总训练</span>
-        </div>
-        <div className={styles.stat}>
-          <span className={styles.statValue}>{stats.completed}</span>
-          <span className={styles.statLabel}>已完成</span>
-        </div>
-        <div className={styles.stat}>
-          <span className={styles.statValue}>{stats.partCount}</span>
-          <span className={styles.statLabel}>训练部位</span>
-        </div>
-      </div>
-
       {selectedRecord && selectedDate && (
         <div className={styles.dayDetail}>
           <div className={styles.detailDate}>{selectedDate}</div>
@@ -57,10 +34,10 @@ export default function ProgressPage() {
             {selectedRecord.parts.map((p) => (
               <span key={p} className={styles.detailTag}>{PART_LABELS[p] || p}</span>
             ))}
+            {selectedRecord.cardio && (
+              <span className={styles.detailCardioTag}>{selectedRecord.cardio}</span>
+            )}
           </div>
-          {selectedRecord.cardio && (
-            <div className={styles.detailCardio}>有氧：{selectedRecord.cardio}</div>
-          )}
           <div className={styles.detailStatus}>
             {selectedRecord.completed ? '已完成' : '未完成'}
           </div>

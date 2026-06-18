@@ -1,40 +1,9 @@
-.statsRow {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 16px 0;
-}
-
-.stat {
-  text-align: center;
+.dayDetail {
   background: var(--surface-high);
   border: 0.5px solid var(--border);
-  padding: 12px 8px;
-  border-radius: 3px;
-}
-
-.statValue {
-  display: block;
-  font-size: var(--text-xl);
-  font-weight: var(--font-bold);
-  color: var(--accent);
-  line-height: 1;
-}
-
-.statLabel {
-  display: block;
-  font-size: 10px;
-  color: var(--text-tertiary);
-  margin-top: 4px;
-  letter-spacing: 1px;
-}
-
-.dayDetail {
-  background: var(--accent-dim);
-  border: 0.5px solid var(--accent);
   padding: 14px;
   border-radius: 3px;
-  margin-bottom: 16px;
+  margin: 14px 0;
 }
 
 .detailDate {
@@ -47,29 +16,32 @@
 .detailTags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 6px;
+  gap: 5px;
+  margin-bottom: 8px;
 }
 
 .detailTag {
   font-size: var(--text-xs);
-  padding: 3px 8px;
+  padding: 4px 10px;
   background: var(--accent);
   color: var(--text-inverse);
   border-radius: 3px;
   font-weight: var(--font-medium);
 }
 
-.detailCardio {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  margin-bottom: 4px;
+.detailCardioTag {
+  font-size: var(--text-xs);
+  padding: 4px 10px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 0.5px solid var(--accent);
+  border-radius: 3px;
+  font-weight: var(--font-medium);
 }
 
 .detailStatus {
   font-size: var(--text-xs);
-  color: var(--accent);
-  font-weight: var(--font-medium);
+  color: var(--text-tertiary);
 }
 
 .historyTitle {
