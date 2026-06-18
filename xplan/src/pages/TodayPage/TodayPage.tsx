@@ -33,8 +33,10 @@ export default function TodayPage() {
     [selectedParts, data.myExercises]
   );
 
+  const canStart = selectedParts.length > 0 || selectedCardio !== '';
+
   const handleApply = () => {
-    if (selectedParts.length === 0) return;
+    if (!canStart) return;
     const d = getAppData();
     const exs = selectedParts.flatMap((part) => d.myExercises[part] || []);
     const record = { parts: selectedParts, exercises: exs, cardio: selectedCardio || undefined, completed: false, timestamp: new Date().toISOString() };
@@ -57,7 +59,6 @@ export default function TodayPage() {
       <div className={styles.section}>
         <h2 className={styles.sectionTitle}>{t('today.cardio')}</h2>
         <div className={styles.chipGrid}>
-          <button className={`${styles.chip} ${selectedCardio === '' ? styles.chipSelected : ''}`} onClick={() => setSelectedCardio('')}>{t('today.none')}</button>
           {cardioOptions.map((c) => (
             <button key={c} className={`${styles.chip} ${selectedCardio === c ? styles.chipSelected : ''}`} onClick={() => setSelectedCardio(selectedCardio === c ? '' : c)}>{c}</button>
           ))}
@@ -66,7 +67,12 @@ export default function TodayPage() {
       {myExs.length === 0 && selectedParts.length > 0 && (
         <p className={styles.emptyWarning}>{t('today.emptyWarning')}</p>
       )}
-      <button className={styles.applyBtn} onClick={handleApply}>{t('today.start')}</button>
+      <button
+        className={`${styles.applyBtn} ${!canStart ? styles.applyBtnDisabled : ''}`}
+        onClick={canStart ? handleApply : undefined}
+      >
+        {t('today.start')}
+      </button>
     </Layout>
   );
 }

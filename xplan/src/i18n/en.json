@@ -84,7 +84,7 @@
     "completed": "{done}/{total} COMPLETED"
   },
   "diet": {
-    "title": "DIET",
+    "title": "DIET ADVICE",
     "weight": "WEIGHT (KG)", "height": "HEIGHT (CM)",
     "calc": "CALCULATE",
     "bmi": "BMI",
