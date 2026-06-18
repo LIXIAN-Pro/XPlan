@@ -3,34 +3,44 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 20px;
+  background: var(--surface-high);
+  border: 0.5px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 3px;
+}
+
+.bwLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
 .bwInput {
   flex: 1;
-  background: var(--surface-high);
-  border: 0.5px solid var(--border);
-  padding: 10px 14px;
+  background: none;
+  border: none;
+  padding: 4px 0;
   font-size: var(--text-sm);
   color: var(--text);
-  border-radius: 3px;
+  min-width: 0;
 }
 
 .bwInput:focus {
-  border-color: var(--accent);
+  outline: none;
 }
 
-.savedMsg {
+.bwUnit {
   font-size: var(--text-xs);
-  color: var(--success);
-  white-space: nowrap;
+  color: var(--text-tertiary);
 }
 
 /* Card */
 .card {
   background: var(--surface-high);
   border: 0.5px solid var(--border);
-  padding: 16px;
-  margin-bottom: 12px;
+  padding: 18px 16px;
+  margin-bottom: 10px;
   border-radius: 3px;
 }
 
@@ -38,7 +48,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .cardLabel {
@@ -51,39 +61,49 @@
 .cardRatio {
   font-size: var(--text-xs);
   color: var(--accent);
-  font-weight: var(--font-medium);
+  font-weight: var(--font-semibold);
+  background: var(--accent-dim);
+  padding: 2px 8px;
+  border-radius: 3px;
 }
 
 .cardValue {
-  font-size: 36px;
+  font-size: 40px;
   font-weight: var(--font-bold);
   color: var(--accent);
-  letter-spacing: -0.02em;
-  padding: 4px 0 12px;
+  letter-spacing: -0.03em;
+  padding: 6px 0 8px;
   cursor: pointer;
-  border-radius: 3px;
+}
+
+.cardPlaceholder {
+  color: var(--text-tertiary);
+  font-size: 24px;
+  font-weight: var(--font-normal);
 }
 
 /* Edit */
 .editRow {
   display: flex;
   gap: 8px;
-  padding: 8px 0 12px;
+  padding: 8px 0 16px;
   align-items: center;
 }
 
 .editInput {
   flex: 1;
   background: var(--bg);
-  border: 0.5px solid var(--accent);
+  border: 1px solid var(--accent);
   padding: 10px 12px;
-  font-size: var(--text-md);
-  color: var(--text);
+  font-size: 20px;
+  font-weight: var(--font-bold);
+  color: var(--accent);
   border-radius: 3px;
+  letter-spacing: -0.02em;
 }
 
 .editSave {
-  padding: 10px 16px;
+  padding: 11px 18px;
   background: var(--accent);
   color: var(--text-inverse);
   font-size: var(--text-sm);
@@ -92,7 +112,7 @@
 }
 
 .editCancel {
-  padding: 10px 14px;
+  padding: 11px 14px;
   background: var(--bg-raised);
   border: 0.5px solid var(--border);
   color: var(--text-secondary);
@@ -100,19 +120,37 @@
   border-radius: 3px;
 }
 
+/* History toggle */
+.historyToggle {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 8px 0;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  background: none;
+  border: none;
+  border-top: 0.5px solid var(--border);
+  margin-top: 10px;
+}
+
 /* History */
 .historyList {
-  border-top: 0.5px solid var(--border);
-  padding-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+  padding: 6px 0;
 }
 
 .historyItem {
   display: flex;
   justify-content: space-between;
-  padding: 3px 0;
+  padding: 4px 0;
+  opacity: 0.6;
+}
+
+.historyItemLatest {
+  opacity: 1;
 }
 
 .historyVal {
@@ -128,9 +166,10 @@
 
 .recordMeta {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
-  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--border);
   font-size: var(--text-xs);
   color: var(--text-tertiary);
 }
