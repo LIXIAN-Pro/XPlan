@@ -83,7 +83,7 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form key={mode} onSubmit={handleSubmit}>
           <div className={styles.inputGroup}>
             <label className={styles.inputLabel}>{t('login.phone')}</label>
             <input

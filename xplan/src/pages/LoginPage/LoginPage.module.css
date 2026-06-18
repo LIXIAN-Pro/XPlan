@@ -16,30 +16,42 @@
   height: 100%;
   object-fit: cover;
   z-index: 0;
+  animation: bgPulse 8s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.55);
   z-index: 1;
 }
 
-/* Frosted glass card */
+/* Frosted glass card — entrance animation */
 .card {
   position: relative;
   z-index: 2;
   width: calc(100% - 60px);
   max-width: 300px;
-  background: rgba(20, 20, 20, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  background: rgba(20, 20, 20, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 0.5px solid rgba(255, 255, 255, 0.06);
   padding: 28px 22px 24px;
   border-radius: 3px;
+  animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Stylish brand */
+@keyframes cardIn {
+  0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Brand */
 .brand {
   text-align: center;
   margin-bottom: 28px;
@@ -51,6 +63,8 @@
   color: var(--accent);
   letter-spacing: -0.03em;
   font-style: italic;
+  transition: text-shadow 0.4s ease;
+  text-shadow: 0 0 30px var(--accent-dim-strong);
 }
 
 .brandPlan {
@@ -61,9 +75,10 @@
   margin-left: 2px;
 }
 
+/* Tabs */
 .tabs {
   display: flex;
-  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  border-bottom: 0.5px solid rgba(255,255,255,0.08);
   margin-bottom: 20px;
 }
 
@@ -73,10 +88,11 @@
   padding: 8px 0;
   font-size: 13px;
   font-weight: var(--font-medium);
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.35);
   letter-spacing: 0.05em;
   border-bottom: 1px solid transparent;
   margin-bottom: -0.5px;
+  transition: color 0.3s ease, border-color 0.3s ease;
 }
 
 .tabActive {
@@ -84,49 +100,82 @@
   border-bottom-color: var(--accent);
 }
 
+/* Input */
 .inputGroup {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .inputLabel {
   display: block;
   font-size: 10px;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.35);
   letter-spacing: 0.08em;
   margin-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.inputGroup:focus-within .inputLabel {
+  color: var(--accent);
 }
 
 .input {
   width: 100%;
-  padding: 8px 0;
+  padding: 9px 0;
   font-size: 15px;
   background: transparent;
   color: var(--text);
   letter-spacing: 0.02em;
   border: none;
-  border-bottom: 0.5px solid rgba(255,255,255,0.12);
+  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  transition: border-color 0.3s ease, padding 0.3s ease;
 }
 
 .input:focus {
   border-bottom-color: var(--accent);
+  padding-left: 4px;
 }
 
+/* Button */
 .btn {
   width: 100%;
-  padding: 10px;
+  padding: 11px;
   font-size: 13px;
   font-weight: var(--font-semibold);
   letter-spacing: 0.08em;
   background: var(--accent);
   color: var(--text-inverse);
-  margin-top: 8px;
+  margin-top: 10px;
   border-radius: 3px;
+  transition: box-shadow 0.3s ease, transform 0.15s ease;
 }
 
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Error */
 .error {
   color: var(--danger);
   font-size: 10px;
   margin-top: 6px;
   text-align: center;
   letter-spacing: 0.02em;
+  animation: errorShake 0.4s ease;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+form {
+  animation: formIn 0.35s ease;
+}
+
+@keyframes formIn {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
