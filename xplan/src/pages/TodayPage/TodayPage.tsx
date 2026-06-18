@@ -22,6 +22,7 @@ const cardioIcons: Record<string, React.ReactNode> = {
   '网球': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="16" r="2"/><path d="M12 14V8"/><circle cx="12" cy="5" r="1" fill="currentColor"/><path d="M16 8l-8 8"/></svg>,
   'HIIT': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="3 18 7 10 10 16 14 6 17 12 21 8"/></svg>,
   '楼梯机': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 20h16"/><path d="M6 20V14h3v-4h3V4h3"/></svg>,
+  '爬坡': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 20l8-14 3 4 5-8"/><circle cx="12" cy="6" r="2"/></svg>,
 };
 
 export default function TodayPage() {
