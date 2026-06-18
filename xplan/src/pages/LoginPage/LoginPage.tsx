@@ -4,7 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { getAppData, saveAppData } from '../../utils/storage';
 import styles from './LoginPage.module.css';
 
-const BG_URL = 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80';
+const BG_URL = './XPLAN.png';
 
 export default function LoginPage() {
   const { t } = useLanguage();
@@ -63,8 +63,10 @@ export default function LoginPage() {
       <img className={styles.bgImage} src={BG_URL} alt="" />
       <div className={styles.overlay} />
       <div className={styles.card}>
-        <h1 className={styles.title}>{t('app.name')}</h1>
-        <p className={styles.subtitle}>{t('app.subtitle')}</p>
+        <div className={styles.brand}>
+          <span className={styles.brandX}>X</span>
+          <span className={styles.brandPlan}>Plan</span>
+        </div>
 
         <div className={styles.tabs}>
           <button
@@ -90,7 +92,6 @@ export default function LoginPage() {
               maxLength={11}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder={t('login.phonePlaceholder')}
             />
           </div>
           <div className={styles.inputGroup}>
@@ -100,7 +101,6 @@ export default function LoginPage() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={t('login.passwordPlaceholder')}
             />
           </div>
           {error && <p className={styles.error}>{error}</p>}

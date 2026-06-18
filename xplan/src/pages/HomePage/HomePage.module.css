@@ -19,10 +19,6 @@
   margin-bottom: var(--space-1);
 }
 
-.guideCard {
-  border: 0.5px solid var(--accent);
-}
-
 .cardDesc {
   font-size: var(--text-sm);
   color: var(--text-secondary);

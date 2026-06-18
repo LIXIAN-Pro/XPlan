@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { isLoggedIn } from './utils/storage';
@@ -22,33 +21,10 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-function SplashScreen({ onDone }: { onDone: () => void }) {
-  useEffect(() => {
-    const t = setTimeout(onDone, 1500);
-    return () => clearTimeout(t);
-  }, [onDone]);
-
-  return (
-    <div className={styles.splash}>
-      <img src="./splash.png" alt="XPlan" className={styles.splashImg} />
-    </div>
-  );
-}
-
 export default function App() {
-  const [showSplash, setShowSplash] = useState(() => {
-    return !sessionStorage.getItem('xplan_splash_shown');
-  });
-
-  const hideSplash = () => {
-    setShowSplash(false);
-    sessionStorage.setItem('xplan_splash_shown', '1');
-  };
-
   return (
     <ThemeProvider>
       <div className={styles.app}>
-        {showSplash && <SplashScreen onDone={hideSplash} />}
         <HashRouter>
           <Routes>
             <Route path="/login" element={<LoginPage />} />

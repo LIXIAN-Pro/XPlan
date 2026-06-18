@@ -1,4 +1,3 @@
-/* === LOGIN PAGE === */
 .container {
   height: 100vh;
   max-height: 100vh;
@@ -22,115 +21,112 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.6);
   z-index: 1;
 }
 
-/* Centered card — no border, deep shadow, generous padding */
+/* Frosted glass card */
 .card {
   position: relative;
   z-index: 2;
-  width: calc(100% - 48px);
-  max-width: 340px;
-  background: var(--surface-high);
-  padding: 28px 20px;
-  box-shadow: var(--shadow-md);
+  width: calc(100% - 60px);
+  max-width: 300px;
+  background: rgba(20, 20, 20, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  padding: 28px 22px 24px;
   border-radius: 3px;
 }
 
-/* Small label above the name (e.g. "WELCOME TO") */
-.subtitle {
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
+/* Stylish brand */
+.brand {
   text-align: center;
-  letter-spacing: 0.12em;
-  margin-bottom: var(--space-2);
+  margin-bottom: 28px;
 }
 
-/* Big name with accent color, tight letter-spacing */
-.title {
-  font-size: var(--text-3xl);
-  font-weight: var(--font-bold);
-  letter-spacing: 0.05em;
-  text-align: center;
+.brandX {
+  font-size: 40px;
+  font-weight: 900;
   color: var(--accent);
-  margin-bottom: var(--space-8);
+  letter-spacing: -0.03em;
+  font-style: italic;
 }
 
-/* Tabs — thin 0.5px bottom border line */
+.brandPlan {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: 0.15em;
+  margin-left: 2px;
+}
+
 .tabs {
   display: flex;
-  border-bottom: 0.5px solid var(--border);
-  margin-bottom: var(--space-6);
+  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  margin-bottom: 20px;
 }
 
 .tab {
   flex: 1;
   text-align: center;
-  padding: var(--space-3) 0;
-  font-size: var(--text-base);
+  padding: 8px 0;
+  font-size: 13px;
   font-weight: var(--font-medium);
-  color: var(--text-secondary);
-  letter-spacing: 0.02em;
-  border-bottom: 0.5px solid transparent;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid transparent;
   margin-bottom: -0.5px;
-  border-radius: 3px 3px 0 0;
 }
 
-/* Active tab gets accent bottom-border + text glow */
 .tabActive {
   color: var(--accent);
   border-bottom-color: var(--accent);
-  text-shadow: 0 0 12px var(--accent-dim);
 }
 
 .inputGroup {
-  margin-bottom: var(--space-4);
+  margin-bottom: 12px;
 }
 
-/* Tiny label above input */
 .inputLabel {
   display: block;
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
-  letter-spacing: 0.05em;
-  margin-bottom: var(--space-2);
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
 }
 
-/* Underline input style — 0.5px bottom border, accent on focus */
 .input {
   width: 100%;
-  padding: var(--space-3) 0;
-  font-size: var(--text-lg);
+  padding: 8px 0;
+  font-size: 15px;
   background: transparent;
   color: var(--text);
-  letter-spacing: 0.01em;
-  border-bottom: 0.5px solid var(--border);
-  border-radius: 3px;
+  letter-spacing: 0.02em;
+  border: none;
+  border-bottom: 0.5px solid rgba(255,255,255,0.12);
 }
 
 .input:focus {
   border-bottom-color: var(--accent);
 }
 
-/* Full-width accent button */
 .btn {
   width: 100%;
-  padding: var(--space-4);
-  font-size: var(--text-md);
-  font-weight: var(--font-medium);
+  padding: 10px;
+  font-size: 13px;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.08em;
   background: var(--accent);
   color: var(--text-inverse);
-  margin-top: var(--space-2);
-  box-shadow: var(--shadow-sm);
+  margin-top: 8px;
   border-radius: 3px;
 }
 
-/* Tiny error text, danger color, centered */
 .error {
   color: var(--danger);
-  font-size: var(--text-xs);
-  margin-top: var(--space-2);
+  font-size: 10px;
+  margin-top: 6px;
   text-align: center;
   letter-spacing: 0.02em;
 }
