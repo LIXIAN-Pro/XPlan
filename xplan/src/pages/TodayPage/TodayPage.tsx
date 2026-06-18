@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
@@ -31,10 +31,6 @@ export default function TodayPage() {
   const dayName = dayNames[today.getDay()] || '';
 
   const data = getAppData();
-  const myExs = useMemo(
-    () => selectedParts.flatMap((part) => data.myExercises[part] || []),
-    [selectedParts, data.myExercises]
-  );
 
   const canStart = selectedParts.length > 0 || selectedCardio !== '';
 
