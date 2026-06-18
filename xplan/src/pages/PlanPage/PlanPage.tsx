@@ -66,7 +66,6 @@ export default function PlanPage() {
     });
   };
 
-  const allChecked = exercises.every((ex) => checkedExercises.has(ex));
 
   const fmt = (s: number) => {
     const m = Math.floor(s / 60);
