@@ -1,5 +1,6 @@
 .dayDetail {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 10px;
   background: var(--surface-high);
@@ -14,6 +15,7 @@
   font-weight: var(--font-bold);
   color: var(--text);
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .detailTags {
@@ -21,6 +23,7 @@
   flex-wrap: wrap;
   gap: 5px;
   flex: 1;
+  min-width: 0;
 }
 
 .detailTag {
