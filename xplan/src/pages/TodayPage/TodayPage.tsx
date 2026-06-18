@@ -91,13 +91,16 @@ export default function TodayPage() {
     });
   }, [selectedIds, appData.myExercises]);
 
-  // Can start: (strength selected and all have exercises) OR cardio only
-  const canStart = (selectedIds.length > 0 && allPartsHaveExercises) || selectedCardio !== '';
+  // Can start: strength requires all parts have exercises; cardio-only allowed
+  const hasStrength = selectedIds.length > 0;
+  const canStart = hasStrength ? allPartsHaveExercises : selectedCardio !== '';
 
   const handleApply = () => {
     if (!canStart) return;
     const d = getAppData();
-    const parts = [...new Set(selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[])];
+    const parts = allPartsHaveExercises
+      ? [...new Set(selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[])]
+      : [];
     const exs = parts.flatMap((part) => d.myExercises[part] || []);
     d.trainingRecords[dateStr] = {
       parts,
@@ -107,11 +110,10 @@ export default function TodayPage() {
       timestamp: new Date().toISOString(),
     };
     saveAppData(d);
-    const hasStrength = selectedIds.length > 0 && allPartsHaveExercises;
-    if (!hasStrength && selectedCardio) {
-      navigate('/cardio-timer');
-    } else if (hasStrength) {
+    if (hasStrength && allPartsHaveExercises) {
       navigate('/plan');
+    } else {
+      navigate('/cardio-timer');
     }
   };
 
