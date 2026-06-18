@@ -6,13 +6,14 @@ import styles from './Calendar.module.css';
 interface CalendarProps {
   records: TrainingRecords;
   onDayClick?: (dateStr: string) => void;
+  selectedDate?: string | null;
 }
 
 const PART_SHORT: Record<string, string> = {
   chest: '胸', back: '背', shoulder: '肩', leg: '腿', arm: '手臂', abs: '腹', core: '核心',
 };
 
-export default function Calendar({ records, onDayClick }: CalendarProps) {
+export default function Calendar({ records, onDayClick, selectedDate }: CalendarProps) {
   const { ta } = useLanguage();
   const [viewDate, setViewDate] = useState(new Date());
   const year = viewDate.getFullYear();
@@ -27,9 +28,17 @@ export default function Calendar({ records, onDayClick }: CalendarProps) {
   const prevMonth = () => setViewDate(new Date(year, month - 1, 1));
   const nextMonth = () => setViewDate(new Date(year, month + 1, 1));
 
-  const monthLabel = `${year}-${String(month + 1).padStart(2, '0')}`;
+  const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+  const monthLabel = `${year}年 ${monthNames[month]}`;
 
   const WEEKDAYS: string[] = ta('progress.weekdays');
+
+  // Count training days this month
+  let monthWorkouts = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    if (records[ds]?.completed) monthWorkouts++;
+  }
 
   const cells: React.ReactNode[] = [];
   for (let i = 0; i < firstDayOfWeek; i++) {
@@ -40,11 +49,12 @@ export default function Calendar({ records, onDayClick }: CalendarProps) {
     const record = records[dateStr];
     const isToday = dateStr === todayStr;
     const hasTraining = !!record;
+    const isSelected = dateStr === selectedDate;
 
     cells.push(
       <div
         key={d}
-        className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isToday ? styles.dayToday : ''} ${hasTraining && onDayClick ? styles.dayClickable : ''}`}
+        className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isToday ? styles.dayToday : ''} ${isSelected ? styles.daySelected : ''} ${hasTraining && onDayClick ? styles.dayClickable : ''}`}
         onClick={hasTraining && onDayClick ? () => onDayClick(dateStr) : undefined}
       >
         <span className={styles.dayNumber}>{d}</span>
@@ -56,6 +66,9 @@ export default function Calendar({ records, onDayClick }: CalendarProps) {
             {record.parts.length > 2 && <span className={styles.dayLabelMore}>+{record.parts.length - 2}</span>}
           </div>
         )}
+        {hasTraining && record.cardio && (
+          <span className={styles.dayCardio}>{record.cardio.slice(0, 2)}</span>
+        )}
       </div>
     );
   }
@@ -63,9 +76,16 @@ export default function Calendar({ records, onDayClick }: CalendarProps) {
   return (
     <div className={styles.calendar}>
       <div className={styles.header}>
-        <button className={styles.navBtn} onClick={prevMonth}>&lt;</button>
-        <span className={styles.monthLabel}>{monthLabel}</span>
-        <button className={styles.navBtn} onClick={nextMonth}>&gt;</button>
+        <button className={styles.navBtn} onClick={prevMonth}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div className={styles.headerCenter}>
+          <span className={styles.monthLabel}>{monthLabel}</span>
+          <span className={styles.monthCount}>{monthWorkouts} 次训练</span>
+        </div>
+        <button className={styles.navBtn} onClick={nextMonth}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
       <div className={styles.weekdays}>
         {WEEKDAYS.map((w) => (
