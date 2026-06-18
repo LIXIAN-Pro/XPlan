@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
@@ -27,13 +27,19 @@ export default function TodayPage() {
   const dayNames = ta('today.days');
   const dayName = dayNames[today.getDay()] || '';
 
+  const data = getAppData();
+  const myExs = useMemo(
+    () => selectedParts.flatMap((part) => data.myExercises[part] || []),
+    [selectedParts, data.myExercises]
+  );
+
   const handleApply = () => {
     if (selectedParts.length === 0) return;
-    const data = getAppData();
-    const myExs = selectedParts.flatMap((part) => data.myExercises[part] || []);
-    const record = { parts: selectedParts, exercises: myExs, cardio: selectedCardio || undefined, completed: false, timestamp: new Date().toISOString() };
-    data.trainingRecords[dateStr] = record;
-    saveAppData(data);
+    const d = getAppData();
+    const exs = selectedParts.flatMap((part) => d.myExercises[part] || []);
+    const record = { parts: selectedParts, exercises: exs, cardio: selectedCardio || undefined, completed: false, timestamp: new Date().toISOString() };
+    d.trainingRecords[dateStr] = record;
+    saveAppData(d);
     navigate('/plan');
   };
 
@@ -57,6 +63,9 @@ export default function TodayPage() {
           ))}
         </div>
       </div>
+      {myExs.length === 0 && selectedParts.length > 0 && (
+        <p className={styles.emptyWarning}>{t('today.emptyWarning')}</p>
+      )}
       <button className={styles.applyBtn} onClick={handleApply}>{t('today.start')}</button>
     </Layout>
   );

@@ -12,6 +12,7 @@
   box-shadow: var(--shadow-xs);
   padding: 12px;
   gap: 12px;
+  border-radius: 3px;
 }
 
 .checkItemDone {
@@ -27,6 +28,7 @@
   justify-content: center;
   border: 1px solid var(--border);
   flex-shrink: 0;
+  border-radius: 3px;
 }
 
 .checkBoxDone {
@@ -49,6 +51,7 @@
   border-left: 2px solid var(--accent);
   padding: 10px 12px;
   margin-bottom: 20px;
+  border-radius: 3px;
 }
 
 .cardioLabel {
@@ -86,6 +89,7 @@
   background: var(--accent);
   color: var(--text-inverse);
   box-shadow: var(--shadow-sm);
+  border-radius: 3px;
 }
 
 .submitBtn {
@@ -97,4 +101,25 @@
   background: var(--accent);
   color: var(--text-inverse);
   box-shadow: var(--shadow-md);
+  border-radius: 3px;
+}
+
+.submitBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.timerDoneNote {
+  text-align: center;
+  font-size: 11px;
+  font-weight: var(--font-medium);
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-top: 6px;
+  animation: fadeInOut 0.6s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-4px); }
+  100% { opacity: 1; transform: translateY(0); }
 }

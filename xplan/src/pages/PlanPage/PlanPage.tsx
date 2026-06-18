@@ -16,6 +16,7 @@ export default function PlanPage() {
   const record = data.trainingRecords[dateStr];
 
   const [checkedExercises, setCheckedExercises] = useState<Set<string>>(new Set());
+  const [timerDone, setTimerDone] = useState(false);
 
   const exercises = useMemo(() => {
     if (!record) return [];
@@ -24,10 +25,13 @@ export default function PlanPage() {
 
   if (!record || exercises.length === 0) {
     return (
-      <Layout title={t('plan.title')}>
+      <Layout title={t('plan.title')} onBack={() => navigate('/today')}>
         <div className={styles.emptyState}>
           <p className={styles.emptyText}>
-            {t('plan.empty')}
+            {t('plan.empty')}<br />
+            <small style={{ color: 'var(--text-tertiary)' }}>
+              {t('plan.emptyHint')}
+            </small>
           </p>
           <button className={styles.emptyLink} onClick={() => navigate('/exercises')}>
             {t('plan.emptyBtn')}
@@ -62,8 +66,10 @@ export default function PlanPage() {
     .replace('{total}', String(exercises.length));
 
   return (
-    <Layout title={t('plan.title')}>
-      <CountdownTimer />
+    <Layout title={t('plan.title')} onBack={() => navigate('/today')}>
+
+      <CountdownTimer onComplete={() => setTimerDone(true)} />
+      {timerDone && <div className={styles.timerDoneNote}>REST COMPLETE</div>}
 
       {record.cardio && (
         <div className={styles.cardioTag}>
@@ -91,7 +97,7 @@ export default function PlanPage() {
         })}
       </div>
 
-      <button className={styles.submitBtn} onClick={handleSubmit}>
+      <button className={styles.submitBtn} onClick={handleSubmit} disabled={checkedExercises.size === 0}>
         {allChecked ? t('plan.submit') : completedText}
       </button>
     </Layout>

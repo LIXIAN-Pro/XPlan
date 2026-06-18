@@ -3,6 +3,7 @@
   box-shadow: var(--shadow-sm);
   padding: 16px;
   border-left: 2px solid var(--accent);
+  border-radius: 3px;
 }
 
 .dateLabel {
@@ -46,6 +47,7 @@
   border: 1px solid var(--border);
   padding: 8px 14px;
   color: var(--text-secondary);
+  border-radius: 3px;
 }
 
 .chipSelected {
@@ -53,6 +55,7 @@
   color: var(--text-inverse);
   border-color: var(--accent);
   box-shadow: var(--shadow-sm);
+  border-radius: 3px;
 }
 
 .applyBtn {
@@ -63,4 +66,13 @@
   font-size: 15px;
   padding: 14px;
   box-shadow: var(--shadow-md);
+  border-radius: 3px;
+}
+
+.emptyWarning {
+  text-align: center;
+  color: var(--warning);
+  font-size: 11px;
+  margin: 8px 0;
+  letter-spacing: 0.5px;
 }

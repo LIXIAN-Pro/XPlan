@@ -25,6 +25,7 @@
   font-size: var(--text-base);
   font-variant-numeric: tabular-nums;
   color: var(--text);
+  border-radius: 3px;
 }
 
 .input:focus {
@@ -39,4 +40,12 @@
   font-size: 15px;
   padding: 14px;
   box-shadow: var(--shadow-sm);
+  border-radius: 3px;
+}
+
+.savedMsg {
+  text-align: center;
+  color: var(--success);
+  font-size: 12px;
+  margin-top: 8px;
 }
