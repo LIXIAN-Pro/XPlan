@@ -39,25 +39,25 @@
   border-radius: 3px;
 }
 
-/* Selected chips */
+/* Selected items list */
 .chipRow {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 2px;
   margin-bottom: 10px;
 }
 
 .chip {
-  padding: 6px 12px;
-  font-size: var(--text-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: var(--text-sm);
   font-weight: var(--font-medium);
   background: var(--accent);
   color: var(--text-inverse);
   border: none;
   border-radius: 3px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
 }
 
 /* Modal */
@@ -67,18 +67,19 @@
   background: rgba(0, 0, 0, 0.85);
   z-index: 200;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
+  padding: 24px;
 }
 
 .modal {
   width: 100%;
-  max-width: 430px;
-  max-height: 75vh;
+  max-width: 360px;
+  max-height: 70vh;
   overflow-y: auto;
   background: var(--surface-high);
-  border-top: 1px solid var(--accent);
-  padding: 20px 16px 28px;
+  border: 0.5px solid var(--border);
+  padding: 20px 16px 24px;
   border-radius: 3px;
 }
 
@@ -104,46 +105,46 @@
   border-radius: 3px;
 }
 
-/* Part grid in modal */
+/* Part list in modal */
 .partGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .partItem {
-  padding: 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
   font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  letter-spacing: 1px;
+  font-weight: var(--font-medium);
   background: var(--bg-raised);
-  border: 0.5px solid var(--border);
+  border: none;
   color: var(--text-secondary);
-  text-align: center;
+  text-align: left;
   border-radius: 3px;
 }
 
 .partItemActive {
   background: var(--accent);
   color: var(--text-inverse);
-  border-color: var(--accent);
 }
 
-/* Cardio grid in modal */
+/* Cardio list in modal */
 .cardioGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .cardioItem {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 12px 4px;
+  gap: 12px;
+  padding: 11px 14px;
   background: var(--bg-raised);
-  border: 0.5px solid var(--border);
+  border: none;
   color: var(--text-secondary);
   border-radius: 3px;
 }
@@ -151,7 +152,6 @@
 .cardioItemActive {
   background: var(--accent);
   color: var(--text-inverse);
-  border-color: var(--accent);
 }
 
 .cardioIcon {
