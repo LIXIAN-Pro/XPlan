@@ -1,6 +1,6 @@
 {
   "app": { "name": "XPLAN", "subtitle": "トレーニングシステム" },
-  "nav": { "home": "ホーム", "exercise": "種目", "today": "今日", "diet": "食事", "me": "マイ" },
+  "nav": { "home": "ホーム", "exercise": "種目", "today": "今日", "diet": "食事アドバイス", "progress": "進捗", "records": "記録", "settings": "設定" },
   "login": {
     "login": "ログイン", "register": "登録",
     "phone": "電話番号", "password": "パスワード",

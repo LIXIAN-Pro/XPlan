@@ -1,6 +1,6 @@
 {
   "app": { "name": "XPLAN", "subtitle": "TRAINING SYSTEM" },
-  "nav": { "home": "HOME", "exercise": "EXERCISE", "today": "TODAY", "diet": "DIET", "me": "ME" },
+  "nav": { "home": "HOME", "exercise": "EXERCISE", "today": "TODAY", "diet": "DIET ADVICE", "progress": "PROGRESS", "records": "RECORDS", "settings": "SETTINGS" },
   "login": {
     "login": "LOGIN", "register": "REGISTER",
     "phone": "PHONE", "password": "PASSWORD",

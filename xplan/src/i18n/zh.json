@@ -1,6 +1,6 @@
 {
   "app": { "name": "XPLAN", "subtitle": "训练系统" },
-  "nav": { "home": "首页", "exercise": "训练动作", "today": "今日训练", "diet": "饮食", "me": "我的" },
+  "nav": { "home": "首页", "exercise": "训练动作", "today": "今日训练", "diet": "饮食建议", "progress": "进度追踪", "records": "个人记录", "settings": "设置" },
   "login": {
     "login": "登录", "register": "注册",
     "phone": "手机号", "password": "密码",

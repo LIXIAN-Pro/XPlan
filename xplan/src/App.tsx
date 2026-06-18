@@ -10,6 +10,7 @@ import DietPage from './pages/DietPage/DietPage';
 import MePage from './pages/MePage/MePage';
 import ProgressPage from './pages/ProgressPage/ProgressPage';
 import RecordsPage from './pages/RecordsPage/RecordsPage';
+import SettingsPage from './pages/SettingsPage/SettingsPage';
 import styles from './App.module.css';
 
 function AuthGuard({ children }: { children: React.ReactNode }) {
@@ -34,6 +35,7 @@ export default function App() {
             <Route path="/me" element={<AuthGuard><MePage /></AuthGuard>} />
             <Route path="/progress" element={<AuthGuard><ProgressPage /></AuthGuard>} />
             <Route path="/records" element={<AuthGuard><RecordsPage /></AuthGuard>} />
+            <Route path="/settings" element={<AuthGuard><SettingsPage /></AuthGuard>} />
             <Route path="*" element={<Navigate to={isLoggedIn() ? '/home' : '/login'} replace />} />
           </Routes>
         </HashRouter>

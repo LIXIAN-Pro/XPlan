@@ -1,69 +1,36 @@
 .backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  z-index: 200;
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 200;
 }
-
 .drawer {
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: 280px;
-  max-width: 80vw;
-  background: #060606;
-  z-index: 201;
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: 200px; max-width: 72vw;
+  background: #060606; z-index: 201;
   transform: translateX(-100%);
   transition: transform 0.2s ease;
   border-right: 0.5px solid var(--border);
-  display: flex;
-  flex-direction: column;
+  display: flex; flex-direction: column;
 }
-
 .drawerOpen { transform: translateX(0); }
-
 .drawerHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px;
-  border-bottom: 0.5px solid var(--border);
-  height: 44px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 14px; border-bottom: 0.5px solid var(--border); height: 44px;
 }
-
-.drawerTitle {
-  font-size: 18px;
-  font-weight: var(--font-bold);
-  letter-spacing: 2px;
-  color: var(--accent);
-}
-
-.closeBtn {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-secondary);
-}
-
-.menuList { flex: 1; padding: 12px 0; }
-
+.drawerTitle { font-size: 15px; font-weight: var(--font-bold); letter-spacing: 2px; color: var(--accent); }
+.closeBtn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+.menuList { flex: 1; padding: 6px 0; }
 .menuItem {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 20px;
-  font-size: 15px;
-  font-weight: var(--font-medium);
-  color: var(--text);
-  letter-spacing: 1px;
-  border: none;
-  background: none;
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; font-size: 13px; font-weight: var(--font-medium);
+  color: var(--text); letter-spacing: 0.02em;
 }
-
-.menuIcon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.menuIcon { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; opacity: 0.7; }
 .menuLabel { flex: 1; }
-.menuArrow { color: var(--text-tertiary); font-size: 12px; }
+.drawerFooter {
+  padding: 10px 14px; border-top: 0.5px solid var(--border);
+}
+.logoutBtn {
+  width: 100%; display: flex; align-items: center; gap: 8px;
+  padding: 8px 0; font-size: 12px; font-weight: var(--font-medium);
+  color: var(--text-tertiary); letter-spacing: 0.02em;
+  background: none; border: none;
+}
