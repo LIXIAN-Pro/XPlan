@@ -27,8 +27,8 @@ export default function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
     { to: '/home', label: t('nav.home'), icon: 'home' },
     { to: '/exercises', label: t('nav.exercise'), icon: 'dumbbell' },
     { to: '/today', label: t('nav.today'), icon: 'today' },
-    { to: '/diet', label: t('nav.diet'), icon: 'diet' },
     { to: '/progress', label: t('nav.progress'), icon: 'progress' },
+    { to: '/diet', label: t('nav.diet'), icon: 'diet' },
     { to: '/records', label: t('nav.records'), icon: 'records' },
     { to: '/settings', label: t('nav.settings'), icon: 'settings' },
   ];

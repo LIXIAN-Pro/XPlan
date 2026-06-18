@@ -17,6 +17,7 @@ export default function ExercisesPage() {
   const [myExercises, setMyExercises] = useState<MyExercises>(getAppData().myExercises);
   const [detailEx, setDetailEx] = useState<Exercise | null>(null);
   const [showSelectedOnly, setShowSelectedOnly] = useState(false);
+  const [partOpen, setPartOpen] = useState(false);
 
   useEffect(() => {
     const data = getAppData();
@@ -62,22 +63,6 @@ export default function ExercisesPage() {
         <p className={styles.guideText}>{t('exercises.guide')}</p>
       </div>
 
-      <div className={styles.partTabs}>
-        {PART_ORDER.map((part) => {
-          const count = myExercises[part].length;
-          return (
-            <button
-              key={part}
-              className={`${styles.partTab} ${activePart === part ? styles.partTabActive : ''}`}
-              onClick={() => setActivePart(part)}
-            >
-              {PART_LABELS[part]}
-              {count > 0 && <span className={styles.badge}>{count}</span>}
-            </button>
-          );
-        })}
-      </div>
-
       <div className={styles.toolbar}>
         <button
           className={`${styles.toolBtn} ${showSelectedOnly ? styles.toolBtnActive : ''}`}
@@ -91,6 +76,30 @@ export default function ExercisesPage() {
         >
           ALL
         </button>
+      </div>
+
+      <div className={styles.partDropdown}>
+        <button className={styles.partDropdownBtn} onClick={() => setPartOpen(!partOpen)}>
+          <span>{PART_LABELS[activePart]}</span>
+          <span className={styles.partDropdownArrow}>{partOpen ? '^' : 'v'}</span>
+        </button>
+        {partOpen && (
+          <div className={styles.partDropdownMenu}>
+            {PART_ORDER.map((part) => {
+              const count = myExercises[part].length;
+              return (
+                <button
+                  key={part}
+                  className={`${styles.partDropdownItem} ${activePart === part ? styles.partDropdownItemActive : ''}`}
+                  onClick={() => { setActivePart(part); setPartOpen(false); }}
+                >
+                  <span>{PART_LABELS[part]}</span>
+                  {count > 0 && <span className={styles.badge}>{count}</span>}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {displayedExercises.length === 0 ? (

@@ -4,8 +4,8 @@ import styles from './BottomBar.module.css';
 const tabs = [
   { to: '/exercises', icon: 'dumbbell' },
   { to: '/today', icon: 'today' },
-  { to: '/diet', icon: 'diet' },
   { to: '/progress', icon: 'progress' },
+  { to: '/diet', icon: 'diet' },
   { to: '/records', icon: 'records' },
 ];
 

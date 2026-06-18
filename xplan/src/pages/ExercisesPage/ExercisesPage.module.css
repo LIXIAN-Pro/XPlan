@@ -12,25 +12,62 @@
   line-height: 1.5;
 }
 
-.partTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+.partDropdown {
+  position: relative;
+  margin-bottom: 12px;
 }
 
-.partTab {
-  padding: 6px 12px;
-  font-size: 11px;
+.partDropdownBtn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  background: var(--surface-high);
+  border: 0.5px solid var(--border);
+  color: var(--text);
+  border-radius: 3px;
+}
+
+.partDropdownArrow {
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.partDropdownMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--surface-highest);
+  border: 0.5px solid var(--border);
+  margin-top: 4px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px;
+  border-radius: 3px;
+}
+
+.partDropdownItem {
+  padding: 8px 4px;
+  font-size: 12px;
   font-weight: var(--font-medium);
-  letter-spacing: 1px;
+  text-align: center;
   background: var(--bg-raised);
   border: 0.5px solid var(--border);
   color: var(--text-secondary);
   border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
 }
 
-.partTabActive {
+.partDropdownItemActive {
   background: var(--accent);
   color: var(--text-inverse);
   border-color: var(--accent);
