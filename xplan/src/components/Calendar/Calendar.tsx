@@ -54,8 +54,8 @@ export default function Calendar({ records, onDayClick, selectedDate }: Calendar
     cells.push(
       <div
         key={d}
-        className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isToday ? styles.dayToday : ''} ${isSelected ? styles.daySelected : ''} ${hasTraining && onDayClick ? styles.dayClickable : ''}`}
-        onClick={hasTraining && onDayClick ? () => onDayClick(dateStr) : undefined}
+        className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isToday ? styles.dayToday : ''} ${isSelected ? styles.daySelected : ''} ${onDayClick ? styles.dayClickable : ''}`}
+        onClick={onDayClick ? () => onDayClick(dateStr) : undefined}
       >
         <span className={styles.dayNumber}>{d}</span>
         {hasTraining && record.parts.length > 0 && (

@@ -19,6 +19,10 @@
   margin-bottom: var(--space-1);
 }
 
+.guideCard {
+  border: 0.5px solid var(--accent);
+}
+
 .cardDesc {
   font-size: var(--text-sm);
   color: var(--text-secondary);
@@ -31,15 +35,18 @@
   background: rgba(0, 0, 0, 0.9);
   z-index: 200;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
+  padding: 24px;
 }
 
 .modal {
   width: 100%;
-  max-width: 430px;
+  max-width: 360px;
+  max-height: 80vh;
+  overflow-y: auto;
   background: var(--surface-high);
-  padding: 20px 16px 28px;
+  padding: 20px 16px 24px;
   box-shadow: var(--shadow-lg);
   border-radius: 3px;
 }

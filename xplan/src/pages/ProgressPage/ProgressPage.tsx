@@ -27,20 +27,26 @@ export default function ProgressPage() {
         selectedDate={selectedDate}
       />
 
-      {selectedRecord && selectedDate && (
+      {selectedDate && (
         <div className={styles.dayDetail}>
           <div className={styles.detailDate}>{selectedDate.slice(5)}</div>
-          <div className={styles.detailTags}>
-            {selectedRecord.parts.map((p) => (
-              <span key={p} className={styles.detailTag}>{PART_LABELS[p] || p}</span>
-            ))}
-            {selectedRecord.cardio && (
-              <span className={styles.detailCardioTag}>{selectedRecord.cardio}</span>
-            )}
-          </div>
-          <div className={styles.detailStatus}>
-            {selectedRecord.completed ? '已完成' : '未完成'}
-          </div>
+          {selectedRecord ? (
+            <>
+              <div className={styles.detailTags}>
+                {selectedRecord.parts.map((p) => (
+                  <span key={p} className={styles.detailTag}>{PART_LABELS[p] || p}</span>
+                ))}
+                {selectedRecord.cardio && (
+                  <span className={styles.detailCardioTag}>{selectedRecord.cardio}</span>
+                )}
+              </div>
+              <div className={styles.detailStatus}>
+                {selectedRecord.completed ? '已完成' : '未完成'}
+              </div>
+            </>
+          ) : (
+            <div className={styles.detailEmpty}>暂无训练数据</div>
+          )}
         </div>
       )}
 

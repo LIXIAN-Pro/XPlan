@@ -44,6 +44,12 @@
   font-weight: var(--font-medium);
 }
 
+.detailEmpty {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  flex: 1;
+}
+
 .detailStatus {
   font-size: var(--text-xs);
   color: var(--text-tertiary);
