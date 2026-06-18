@@ -32,9 +32,8 @@
 .detailCardioTag {
   font-size: var(--text-xs);
   padding: 4px 10px;
-  background: var(--accent-dim);
-  color: var(--accent);
-  border: 0.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--text-inverse);
   border-radius: 3px;
   font-weight: var(--font-medium);
 }
