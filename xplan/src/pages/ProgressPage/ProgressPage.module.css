@@ -2,19 +2,19 @@
   font-size: var(--text-sm);
   font-weight: var(--font-semibold);
   color: var(--accent);
-  margin: 20px 0 8px;
+  margin: 24px 0 12px;
 }
 
 .historyList {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .historyItem {
   background: var(--surface-high);
   box-shadow: var(--shadow-xs);
-  padding: 12px;
+  padding: 14px;
   border-left: 2px solid var(--accent);
   border-radius: 3px;
 }

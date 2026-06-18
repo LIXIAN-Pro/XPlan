@@ -33,8 +33,8 @@
   justify-content: center;
   font-size: var(--text-md);
   color: var(--text-secondary);
-  border: 0.5px solid var(--border);
-  background: transparent;
+  border: none;
+  background: var(--bg-raised);
   border-radius: 3px;
 }
 
@@ -62,7 +62,7 @@
 
 /* Individual day cell — centered content, taller for labels */
 .day {
-  min-height: 38px;
+  min-height: 40px;
   display: flex;
   flex-direction: column;
   align-items: center;

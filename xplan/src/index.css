@@ -37,26 +37,25 @@ body {
 /* === DESIGN TOKENS === */
 :root {
   /* Background layers — 4 depths */
-  --bg: #080808;
-  --bg-raised: #0F0F0F;
-  --surface: #141414;
-  --surface-high: #1C1C1C;
-  --surface-highest: #242424;
+  --bg: #000000;
+  --bg-raised: #080808;
+  --surface: #0C0C0C;
+  --surface-high: #111111;
+  --surface-highest: #181818;
 
   /* Text — 4 levels */
-  --text: #F5F5F5;
-  --text-secondary: #999999;
-  --text-tertiary: #5C5C5C;
-  --text-inverse: #0A0A0A;
+  --text: #FAFAFA;
+  --text-secondary: #8E8E93;
+  --text-tertiary: #555555;
+  --text-inverse: #000000;
 
   /* Borders — thin and subtle */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.12);
-  --border-accent: var(--accent);
+  --border: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.08);
 
   /* Accent dim for backgrounds */
-  --accent-dim: rgba(0, 255, 102, 0.08);
-  --accent-dim-strong: rgba(0, 255, 102, 0.15);
+  --accent-dim: rgba(0, 255, 102, 0.06);
+  --accent-dim-strong: rgba(0, 255, 102, 0.12);
 
   /* Semantic */
   --danger: #FF453A;
@@ -64,25 +63,25 @@ body {
   --warning: #FF9F0A;
 
   /* Shadows — elevation system */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.4), 0 3px 6px rgba(0, 0, 0, 0.3);
-  --shadow-glow: 0 0 0 1px var(--accent-dim-strong), 0 0 20px var(--accent-dim);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.7), 0 4px 8px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 1px var(--accent-dim-strong), 0 0 16px var(--accent-dim);
 
   /* Spacing scale — 4px base */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 14px;
+  --space-4: 18px;
+  --space-5: 24px;
+  --space-6: 28px;
+  --space-8: 36px;
+  --space-10: 48px;
 
   /* Typography scale */
   --text-xs: 11px;
-  --text-sm: 12px;
+  --text-sm: 13px;
   --text-base: 14px;
   --text-md: 15px;
   --text-lg: 17px;
@@ -104,20 +103,20 @@ body {
 /* === ACCENT THEMES === */
 [data-theme="green"] {
   --accent: #00FF66;
-  --accent-dim: rgba(0, 255, 102, 0.08);
-  --accent-dim-strong: rgba(0, 255, 102, 0.15);
+  --accent-dim: rgba(0, 255, 102, 0.06);
+  --accent-dim-strong: rgba(0, 255, 102, 0.12);
 }
 
 [data-theme="orange"] {
   --accent: #FF6B00;
-  --accent-dim: rgba(255, 107, 0, 0.08);
-  --accent-dim-strong: rgba(255, 107, 0, 0.15);
+  --accent-dim: rgba(255, 107, 0, 0.06);
+  --accent-dim-strong: rgba(255, 107, 0, 0.12);
 }
 
 [data-theme="pink"] {
   --accent: #FF4088;
-  --accent-dim: rgba(255, 64, 136, 0.08);
-  --accent-dim-strong: rgba(255, 64, 136, 0.15);
+  --accent-dim: rgba(255, 64, 136, 0.06);
+  --accent-dim-strong: rgba(255, 64, 136, 0.12);
 }
 
 /* === ELEMENT RESETS === */

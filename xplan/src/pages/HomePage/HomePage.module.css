@@ -1,13 +1,13 @@
 .cards {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .card {
   background: var(--surface-high);
-  border-left: 2px solid var(--accent);
-  padding: var(--space-4);
+  border-left: 1.5px solid var(--accent);
+  padding: 20px;
   box-shadow: var(--shadow-sm);
   border-radius: 3px;
 }

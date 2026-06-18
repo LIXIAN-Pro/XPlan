@@ -16,7 +16,7 @@
 .partTabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 16px;
 }
 
@@ -79,13 +79,13 @@
 .exerciseList {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .exerciseCard {
   background: var(--surface-high);
   box-shadow: var(--shadow-xs);
-  padding: 12px;
+  padding: 14px;
   border-left: 2px solid transparent;
   border-radius: 3px;
   cursor: pointer;
@@ -176,7 +176,7 @@
   max-height: 80vh;
   overflow-y: auto;
   background: var(--surface-high);
-  border-top: 2px solid var(--accent);
+  box-shadow: var(--shadow-lg);
   padding: 20px 16px 28px;
   border-radius: 3px;
 }

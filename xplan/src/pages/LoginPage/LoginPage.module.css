@@ -22,7 +22,7 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.82);
+  background: rgba(0, 0, 0, 0.88);
   z-index: 1;
 }
 
@@ -32,9 +32,9 @@
   z-index: 2;
   width: calc(100% - 48px);
   max-width: 340px;
-  background: var(--surface);
-  padding: var(--space-10) var(--space-6);
-  box-shadow: var(--shadow-lg);
+  background: var(--surface-high);
+  padding: 28px 20px;
+  box-shadow: var(--shadow-md);
   border-radius: 3px;
 }
 
@@ -51,7 +51,7 @@
 .title {
   font-size: var(--text-3xl);
   font-weight: var(--font-bold);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.05em;
   text-align: center;
   color: var(--accent);
   margin-bottom: var(--space-8);
