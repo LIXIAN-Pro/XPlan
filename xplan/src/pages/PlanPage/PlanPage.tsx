@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
@@ -18,24 +18,40 @@ export default function PlanPage() {
   const [checkedExercises, setCheckedExercises] = useState<Set<string>>(new Set());
   const [timerDone, setTimerDone] = useState(false);
 
+  // Cardio count-up timer
+  const [cardioElapsed, setCardioElapsed] = useState(0);
+  const [cardioRunning, setCardioRunning] = useState(false);
+  const [cardioLaps, setCardioLaps] = useState<{ id: number; duration: number; time: string }[]>([]);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const clearCardioTimer = useCallback(() => {
+    if (intervalRef.current) { clearInterval(intervalRef.current); intervalRef.current = null; }
+  }, []);
+
+  useEffect(() => {
+    if (cardioRunning) {
+      intervalRef.current = setInterval(() => setCardioElapsed((p) => p + 1), 1000);
+    } else { clearCardioTimer(); }
+    return clearCardioTimer;
+  }, [cardioRunning, clearCardioTimer]);
+
   const exercises = useMemo(() => {
     if (!record) return [];
     return record.exercises || [];
   }, [record]);
 
-  if (!record || exercises.length === 0) {
+  const hasStrength = exercises.length > 0;
+  const hasCardio = !!record?.cardio;
+
+  if (!record || (!hasStrength && !hasCardio)) {
     return (
       <Layout onBack={() => navigate('/today')}>
         <div className={styles.emptyState}>
           <p className={styles.emptyText}>
             {t('plan.empty')}<br />
-            <small style={{ color: 'var(--text-tertiary)' }}>
-              {t('plan.emptyHint')}
-            </small>
+            <small style={{ color: 'var(--text-tertiary)' }}>{t('plan.emptyHint')}</small>
           </p>
-          <button className={styles.emptyLink} onClick={() => navigate('/exercises')}>
-            {t('plan.emptyBtn')}
-          </button>
+          <button className={styles.emptyLink} onClick={() => navigate('/exercises')}>{t('plan.emptyBtn')}</button>
         </div>
       </Layout>
     );
@@ -52,53 +68,100 @@ export default function PlanPage() {
 
   const allChecked = exercises.every((ex) => checkedExercises.has(ex));
 
-  const handleSubmit = () => {
-    const data = getAppData();
-    if (data.trainingRecords[dateStr]) {
-      data.trainingRecords[dateStr].completed = true;
+  const fmt = (s: number) => {
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  };
+
+  const cardioStart = () => { if (!cardioRunning) setCardioRunning(true); };
+  const cardioStop = () => {
+    if (cardioRunning && cardioElapsed > 0) {
+      setCardioLaps((prev) => [...prev, {
+        id: prev.length + 1,
+        duration: cardioElapsed,
+        time: new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }),
+      }]);
+      setCardioElapsed(0);
     }
-    saveAppData(data);
+    setCardioRunning(false);
+  };
+
+  const handleSubmit = () => {
+    const d = getAppData();
+    if (d.trainingRecords[dateStr]) {
+      d.trainingRecords[dateStr].completed = true;
+    }
+    saveAppData(d);
     navigate('/progress');
   };
 
-  const completedText = t('plan.completed')
-    .replace('{done}', String(checkedExercises.size))
-    .replace('{total}', String(exercises.length));
+  const cardioTotal = cardioLaps.reduce((a, b) => a + b.duration, 0) + (cardioRunning ? cardioElapsed : 0);
+  const canSubmit = (!hasStrength || checkedExercises.size > 0) && (!hasCardio || cardioLaps.length > 0 || cardioElapsed > 0);
 
   return (
     <Layout onBack={() => navigate('/today')}>
 
-      <CountdownTimer onComplete={() => setTimerDone(true)} />
-      {timerDone && <div className={styles.timerDoneNote}>REST COMPLETE</div>}
-
-      {record.cardio && (
-        <div className={styles.cardioTag}>
-          <div className={styles.cardioLabel}>{t('plan.cardio')}</div>
-          <div className={styles.cardioValue}>{record.cardio}</div>
+      {/* Cardio timer section */}
+      {hasCardio && (
+        <div className={styles.cardioSection}>
+          <div className={styles.cardioHeader}>
+            <span className={styles.cardioTitle}>{record.cardio}</span>
+            <span className={styles.cardioTotalTime}>{fmt(cardioTotal)}</span>
+          </div>
+          <div className={styles.cardioTimerValue}>{fmt(cardioElapsed)}</div>
+          <div className={styles.cardioControls}>
+            {cardioRunning ? (
+              <button className={styles.cardioStopBtn} onClick={cardioStop}>暂停</button>
+            ) : (
+              <button className={styles.cardioStartBtn} onClick={cardioStart}>
+                {cardioElapsed > 0 ? '继续' : '开始有氧'}
+              </button>
+            )}
+          </div>
+          {cardioLaps.length > 0 && (
+            <div className={styles.cardioLaps}>
+              {cardioLaps.map((lap) => (
+                <div key={lap.id} className={styles.cardioLapItem}>
+                  <span>组{lap.id}</span>
+                  <span>{fmt(lap.duration)}</span>
+                  <span className={styles.cardioLapTime}>{lap.time}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
-      <div className={styles.checklist}>
-        {exercises.map((ex) => {
-          const done = checkedExercises.has(ex);
-          return (
-            <div key={ex} className={`${styles.checkItem} ${done ? styles.checkItemDone : ''}`}>
-              <button
-                className={`${styles.checkBox} ${done ? styles.checkBoxDone : ''}`}
-                onClick={() => toggleCheck(ex)}
-              >
-                {done ? 'X' : ''}
-              </button>
-              <span className={`${styles.checkName} ${done ? styles.checkNameDone : ''}`}>
-                {ex}
-              </span>
-            </div>
-          );
-        })}
-      </div>
+      {/* Strength section */}
+      {hasStrength && (
+        <>
+          {hasCardio && <div className={styles.sectionDivider}>力量训练</div>}
 
-      <button className={styles.submitBtn} onClick={handleSubmit} disabled={checkedExercises.size === 0}>
-        {allChecked ? t('plan.submit') : completedText}
+          {hasCardio && <CountdownTimer onComplete={() => setTimerDone(true)} />}
+          {timerDone && <div className={styles.timerDoneNote}>REST COMPLETE</div>}
+
+          <div className={styles.checklist}>
+            {exercises.map((ex) => {
+              const done = checkedExercises.has(ex);
+              return (
+                <div key={ex} className={`${styles.checkItem} ${done ? styles.checkItemDone : ''}`}>
+                  <button
+                    className={`${styles.checkBox} ${done ? styles.checkBoxDone : ''}`}
+                    onClick={() => toggleCheck(ex)}
+                  >
+                    {done ? 'X' : ''}
+                  </button>
+                  <span className={`${styles.checkName} ${done ? styles.checkNameDone : ''}`}>{ex}</span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      <button className={styles.submitBtn} onClick={handleSubmit} disabled={!canSubmit}>
+        {t('plan.submit')}
       </button>
     </Layout>
   );
