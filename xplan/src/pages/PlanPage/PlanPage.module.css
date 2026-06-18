@@ -219,3 +219,62 @@
   0% { opacity: 0; transform: translateY(-4px); }
   100% { opacity: 1; transform: translateY(0); }
 }
+
+/* Summary / submitted state */
+.summary {
+  text-align: center;
+  padding: 24px 16px;
+}
+.summaryIcon {
+  font-size: 40px;
+  color: var(--success);
+  margin-bottom: 12px;
+}
+.summaryTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.summaryStats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.summaryStat {
+  text-align: center;
+}
+.summaryValue {
+  display: block;
+  font-size: 28px;
+  font-weight: var(--font-bold);
+  color: var(--accent);
+}
+.summaryLabel {
+  display: block;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+.summaryBtn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  background: var(--accent);
+  color: var(--text-inverse);
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+.summaryBack {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  background: none;
+  border: 0.5px solid var(--border);
+  border-radius: 3px;
+}

@@ -130,39 +130,44 @@
   border-radius: 3px;
 }
 
-/* Done state */
-.doneWrap {
+/* Summary / submitted state */
+.summary {
   text-align: center;
-  padding: 40px 20px;
+  padding: 24px 16px;
 }
-
-.doneIcon {
-  font-size: 48px;
+.summaryIcon {
+  font-size: 40px;
   color: var(--success);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
-
-.doneTitle {
+.summaryTitle {
   font-size: var(--text-xl);
   font-weight: var(--font-bold);
   color: var(--text);
-  margin-bottom: 8px;
+  margin-bottom: 16px;
 }
-
-.doneSub {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  margin-bottom: 4px;
+.summaryStats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
 }
-
-.doneTotal {
-  font-size: var(--text-lg);
+.summaryStat {
+  text-align: center;
+}
+.summaryValue {
+  display: block;
+  font-size: 28px;
   font-weight: var(--font-bold);
   color: var(--accent);
-  margin-bottom: 28px;
 }
-
-.doneBtn {
+.summaryLabel {
+  display: block;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+.summaryBtn {
   display: block;
   width: 100%;
   padding: 14px;
@@ -170,15 +175,13 @@
   font-weight: var(--font-bold);
   background: var(--accent);
   color: var(--text-inverse);
-  border: none;
   border-radius: 3px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
-
-.doneBack {
+.summaryBack {
   display: block;
   width: 100%;
-  padding: 12px;
+  padding: 10px;
   font-size: var(--text-sm);
   color: var(--text-tertiary);
   background: none;

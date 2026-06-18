@@ -17,6 +17,7 @@ export default function PlanPage() {
 
   const [checkedExercises, setCheckedExercises] = useState<Set<string>>(new Set());
   const [timerDone, setTimerDone] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   // Cardio count-up timer
   const [cardioElapsed, setCardioElapsed] = useState(0);
@@ -92,7 +93,7 @@ export default function PlanPage() {
       d.trainingRecords[dateStr].completed = true;
     }
     saveAppData(d);
-    navigate('/progress');
+    setSubmitted(true);
   };
 
   const cardioTotal = cardioLaps.reduce((a, b) => a + b.duration, 0) + (cardioRunning ? cardioElapsed : 0);
@@ -100,6 +101,27 @@ export default function PlanPage() {
 
   return (
     <Layout onBack={() => navigate('/today')}>
+      {submitted ? (
+        <div className={styles.summary}>
+          <div className={styles.summaryIcon}>&#10003;</div>
+          <h2 className={styles.summaryTitle}>训练完成</h2>
+          <div className={styles.summaryStats}>
+            <div className={styles.summaryStat}>
+              <span className={styles.summaryValue}>{exercises.length}</span>
+              <span className={styles.summaryLabel}>完成动作</span>
+            </div>
+            {hasCardio && (
+              <div className={styles.summaryStat}>
+                <span className={styles.summaryValue}>{fmt(cardioTotal)}</span>
+                <span className={styles.summaryLabel}>有氧时长</span>
+              </div>
+            )}
+          </div>
+          <button className={styles.summaryBtn} onClick={() => navigate('/progress')}>查看记录</button>
+          <button className={styles.summaryBack} onClick={() => navigate('/today')}>返回首页</button>
+        </div>
+      ) : (
+        <>
 
       {/* Cardio timer section */}
       {hasCardio && (
@@ -162,6 +184,8 @@ export default function PlanPage() {
       <button className={styles.submitBtn} onClick={handleSubmit} disabled={!canSubmit}>
         {t('plan.submit')}
       </button>
+        </>
+      )}
     </Layout>
   );
 }

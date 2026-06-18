@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
@@ -67,11 +67,30 @@ const cardioIcons: Record<string, React.ReactNode> = {
 
 export default function TodayPage() {
   const { t } = useLanguage();
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [selectedCardio, setSelectedCardio] = useState<string>('');
+  const today = new Date();
+  const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const [selectedIds, setSelectedIds] = useState<string[]>(() => {
+    try {
+      const cached = JSON.parse(localStorage.getItem('xplan_today_cache') || '{}');
+      if (cached.date === dateStr) return cached.ids || [];
+    } catch { }
+    return [];
+  });
+  const [selectedCardio, setSelectedCardio] = useState<string>(() => {
+    try {
+      const cached = JSON.parse(localStorage.getItem('xplan_today_cache') || '{}');
+      if (cached.date === dateStr) return cached.cardio || '';
+    } catch { }
+    return '';
+  });
   const [showPartModal, setShowPartModal] = useState(false);
   const [showCardioModal, setShowCardioModal] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const cache = { ids: selectedIds, cardio: selectedCardio, date: dateStr };
+    localStorage.setItem('xplan_today_cache', JSON.stringify(cache));
+  }, [selectedIds, selectedCardio, dateStr]);
 
   const togglePart = (id: string) => {
     setSelectedIds((prev) =>
@@ -79,8 +98,6 @@ export default function TodayPage() {
     );
   };
 
-  const today = new Date();
-  const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
   const dateDisplay = `${dateStr} 周${weekDays[today.getDay()]}`;
 

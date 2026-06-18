@@ -85,15 +85,24 @@ export default function CardioTimerPage() {
   };
 
   if (submitted) {
+    const totalDuration = laps.reduce((a, b) => a + b.duration, 0);
     return (
       <Layout onBack={() => navigate('/today')}>
-        <div className={styles.doneWrap}>
-          <div className={styles.doneIcon}>&#10003;</div>
-          <h2 className={styles.doneTitle}>训练完成</h2>
-          <p className={styles.doneSub}>{cardioName} - {laps.length} 组</p>
-          <p className={styles.doneTotal}>总时长 {fmt(laps.reduce((a, b) => a + b.duration, 0))}</p>
-          <button className={styles.doneBtn} onClick={() => navigate('/progress')}>查看记录</button>
-          <button className={styles.doneBack} onClick={() => navigate('/today')}>返回首页</button>
+        <div className={styles.summary}>
+          <div className={styles.summaryIcon}>&#10003;</div>
+          <h2 className={styles.summaryTitle}>训练完成</h2>
+          <div className={styles.summaryStats}>
+            <div className={styles.summaryStat}>
+              <span className={styles.summaryValue}>{laps.length}</span>
+              <span className={styles.summaryLabel}>完成组数</span>
+            </div>
+            <div className={styles.summaryStat}>
+              <span className={styles.summaryValue}>{fmt(totalDuration)}</span>
+              <span className={styles.summaryLabel}>有氧时长</span>
+            </div>
+          </div>
+          <button className={styles.summaryBtn} onClick={() => navigate('/progress')}>查看记录</button>
+          <button className={styles.summaryBack} onClick={() => navigate('/today')}>返回首页</button>
         </div>
       </Layout>
     );

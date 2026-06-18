@@ -173,14 +173,14 @@ export default function ExercisesPage() {
             <div className={styles.modalName}>{detailEx.name}</div>
             <div className={styles.modalDesc}>{detailEx.description}</div>
             <div className={styles.modalSection}>
-              <div className={styles.modalSectionTitle}>INSTRUCTIONS</div>
+              <div className={styles.modalSectionTitle}>动作要领</div>
               <div className={styles.modalText}>{detailEx.instructions}</div>
             </div>
             <div className={styles.modalSection}>
-              <div className={styles.modalSectionTitle}>PRECAUTIONS</div>
+              <div className={styles.modalSectionTitle}>注意事项</div>
               <div className={styles.modalText}>{detailEx.precautions}</div>
             </div>
-            <button className={styles.modalCloseBtn} onClick={() => setDetailEx(null)}>CLOSE</button>
+            <button className={styles.modalCloseBtn} onClick={() => setDetailEx(null)}>关闭</button>
           </div>
         </div>
       )}
