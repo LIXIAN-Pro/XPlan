@@ -137,7 +137,7 @@ export default function PlanPage() {
         <>
           {hasCardio && <div className={styles.sectionDivider}>力量训练</div>}
 
-          {hasCardio && <CountdownTimer onComplete={() => setTimerDone(true)} />}
+          <CountdownTimer onComplete={() => setTimerDone(true)} />
           {timerDone && <div className={styles.timerDoneNote}>REST COMPLETE</div>}
 
           <div className={styles.checklist}>
