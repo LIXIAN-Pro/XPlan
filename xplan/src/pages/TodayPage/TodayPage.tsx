@@ -30,8 +30,6 @@ export default function TodayPage() {
   const dayNames = ta('today.days');
   const dayName = dayNames[today.getDay()] || '';
 
-  const data = getAppData();
-
   const canStart = selectedParts.length > 0 || selectedCardio !== '';
 
   const handleApply = () => {
