@@ -56,6 +56,24 @@ body {
   --accent-dim: rgba(255, 64, 136, 0.15);
 }
 
+/* === GLOW EFFECTS === */
+:root {
+  --glow-accent: 0 0 16px var(--accent-dim), 0 0 4px var(--accent);
+  --glow-surface: 0 0 8px rgba(0, 0, 0, 0.4);
+  --glow-text: 0 0 10px var(--accent-dim);
+  --overlay-light: rgba(255, 255, 255, 0.03);
+  --overlay-medium: rgba(255, 255, 255, 0.06);
+  --overlay-strong: rgba(255, 255, 255, 0.10);
+}
+
+/* Transparency depth for alternating elements */
+.card-stack > *:nth-child(odd) {
+  background: var(--bg);
+}
+.card-stack > *:nth-child(even) {
+  background: var(--overlay-light);
+}
+
 /* === UTILITY === */
 button {
   cursor: pointer;
