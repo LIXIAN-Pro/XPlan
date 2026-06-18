@@ -70,6 +70,7 @@ export default function ExercisesPage() {
     const exs = getDisplayExercises(p);
     return exs.length > 0;
   });
+  const hasAnySelected = PART_ORDER.some((p) => myExercises[p].length > 0);
 
   return (
     <Layout>
@@ -114,7 +115,7 @@ export default function ExercisesPage() {
                 >
                   <span className={styles.partName}>
                     {PART_LABELS[part]}
-                    {count > 0 && <span className={styles.badge}>{count}</span>}
+                    {showSelectedOnly && count > 0 && <span className={styles.badge}>{count}</span>}
                   </span>
                   <span className={styles.partArrow}>{isOpen ? '^' : 'v'}</span>
                 </button>
@@ -159,7 +160,7 @@ export default function ExercisesPage() {
         </div>
       )}
 
-      {showSelectedOnly && totalParts.length > 0 && (
+      {showSelectedOnly && hasAnySelected && (
         <button className={styles.fabAdd} onClick={() => setShowSelectedOnly(false)}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <line x1="12" y1="5" x2="12" y2="19" />

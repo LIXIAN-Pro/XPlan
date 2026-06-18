@@ -7,23 +7,26 @@ import { getAppData, saveAppData } from '../../utils/storage';
 import type { BodyPart } from '../../types';
 import styles from './TodayPage.module.css';
 
+const PART_LABELS: Record<BodyPart, string> = {
+  chest: '胸部', back: '背部', shoulder: '肩部', leg: '腿部', arm: '手臂', abs: '腹部', core: '核心',
+};
+const PART_ORDER: BodyPart[] = ['chest', 'back', 'shoulder', 'leg', 'arm', 'abs', 'core'];
+
 export default function TodayPage() {
   const { t, ta } = useLanguage();
   const [selectedParts, setSelectedParts] = useState<BodyPart[]>([]);
   const [selectedCardio, setSelectedCardio] = useState<string>('');
   const navigate = useNavigate();
 
-  const STRENGTH_PARTS: { key: BodyPart; label: string }[] = [
-    { key: 'chest', label: t('exercises.parts.chest') }, { key: 'back', label: t('exercises.parts.back') }, { key: 'shoulder', label: t('exercises.parts.shoulder') },
-    { key: 'leg', label: t('exercises.parts.leg') }, { key: 'abs', label: t('exercises.parts.abs') }, { key: 'arm', label: t('exercises.parts.arm') }, { key: 'core', label: t('exercises.parts.core') },
-  ];
-
   const togglePart = (part: BodyPart) => {
     setSelectedParts((prev) => prev.includes(part) ? prev.filter((p) => p !== part) : [...prev, part]);
   };
 
   const today = new Date();
-  const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const y = today.getFullYear();
+  const m = String(today.getMonth() + 1).padStart(2, '0');
+  const d = String(today.getDate()).padStart(2, '0');
+  const dateStr = `${y}-${m}-${d}`;
   const dayNames = ta('today.days');
   const dayName = dayNames[today.getDay()] || '';
 
@@ -47,32 +50,71 @@ export default function TodayPage() {
 
   return (
     <Layout>
-      <div className={styles.dateDisplay}><div className={styles.dateLabel}>{dayName}</div><div className={styles.dateValue}>{dateStr}</div></div>
-      <div className={styles.section}>
-        <h2 className={styles.sectionTitle}>{t('today.strength')}</h2>
-        <div className={styles.chipGrid}>
-          {STRENGTH_PARTS.map(({ key, label }) => (
-            <button key={key} className={`${styles.chip} ${selectedParts.includes(key) ? styles.chipSelected : ''}`} onClick={() => togglePart(key)}>{label}</button>
-          ))}
+      <div className={styles.scrollArea}>
+        <div className={styles.dateRow}>
+          <span className={styles.weekday}>{dayName}</span>
+          <span className={styles.dateFull}>{y} / {m} / {d}</span>
+        </div>
+
+        <div className={styles.section}>
+          <h2 className={styles.sectionTitle}>{t('today.strength')}</h2>
+          <div className={styles.selectList}>
+            {PART_ORDER.map((part) => {
+              const checked = selectedParts.includes(part);
+              return (
+                <button
+                  key={part}
+                  className={`${styles.selectItem} ${checked ? styles.selectItemActive : ''}`}
+                  onClick={() => togglePart(part)}
+                >
+                  <span className={styles.selectCheck}>
+                    {checked ? (
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    ) : (
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/></svg>
+                    )}
+                  </span>
+                  <span className={styles.selectLabel}>{PART_LABELS[part]}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className={styles.section}>
+          <h2 className={styles.sectionTitle}>{t('today.cardio')}</h2>
+          <div className={styles.selectList}>
+            {cardioOptions.map((c) => {
+              const checked = selectedCardio === c;
+              return (
+                <button
+                  key={c}
+                  className={`${styles.selectItem} ${checked ? styles.selectItemActive : ''}`}
+                  onClick={() => setSelectedCardio(checked ? '' : c)}
+                >
+                  <span className={styles.selectCheck}>
+                    {checked ? (
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    ) : (
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/></svg>
+                    )}
+                  </span>
+                  <span className={styles.selectLabel}>{c}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
-      <div className={styles.section}>
-        <h2 className={styles.sectionTitle}>{t('today.cardio')}</h2>
-        <div className={styles.chipGrid}>
-          {cardioOptions.map((c) => (
-            <button key={c} className={`${styles.chip} ${selectedCardio === c ? styles.chipSelected : ''}`} onClick={() => setSelectedCardio(selectedCardio === c ? '' : c)}>{c}</button>
-          ))}
-        </div>
+
+      <div className={styles.btnBar}>
+        <button
+          className={`${styles.applyBtn} ${!canStart ? styles.applyBtnDisabled : ''}`}
+          onClick={canStart ? handleApply : undefined}
+        >
+          {canStart ? t('today.start') : 'SELECT EXERCISE'}
+        </button>
       </div>
-      {myExs.length === 0 && selectedParts.length > 0 && (
-        <p className={styles.emptyWarning}>{t('today.emptyWarning')}</p>
-      )}
-      <button
-        className={`${styles.applyBtn} ${!canStart ? styles.applyBtnDisabled : ''}`}
-        onClick={canStart ? handleApply : undefined}
-      >
-        {t('today.start')}
-      </button>
     </Layout>
   );
 }
