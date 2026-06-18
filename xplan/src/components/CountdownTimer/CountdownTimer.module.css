@@ -4,6 +4,7 @@
   padding: 20px;
   text-align: center;
   margin-bottom: 20px;
+  box-shadow: var(--glow-accent);
 }
 
 .timerLabel {
@@ -19,6 +20,7 @@
   letter-spacing: 4px;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 20px var(--accent-dim), 0 0 4px var(--accent);
 }
 
 .timerValueRunning {
@@ -46,4 +48,5 @@
   background: var(--accent);
   color: #000;
   border-color: var(--accent);
+  box-shadow: var(--glow-accent);
 }

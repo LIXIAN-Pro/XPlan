@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
 import { getAppData, saveAppData } from '../../utils/storage';
 import styles from './RecordsPage.module.css';
 
 export default function RecordsPage() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const data = getAppData();
   const [bench, setBench] = useState(data.personalRecords.benchPress);
@@ -19,36 +21,36 @@ export default function RecordsPage() {
   };
 
   return (
-    <Layout title="PERSONAL RECORDS">
+    <Layout title={t('records.title')}>
       <div className={styles.form}>
         <div className={styles.inputGroup}>
-          <label className={styles.inputLabel}>BENCH PRESS</label>
+          <label className={styles.inputLabel}>{t('records.bench')}</label>
           <input
             className={styles.input}
             value={bench}
             onChange={(e) => setBench(e.target.value)}
-            placeholder="e.g. 100kg"
+            placeholder={t('records.placeholder')}
           />
         </div>
         <div className={styles.inputGroup}>
-          <label className={styles.inputLabel}>SQUAT</label>
+          <label className={styles.inputLabel}>{t('records.squat')}</label>
           <input
             className={styles.input}
             value={squat}
             onChange={(e) => setSquat(e.target.value)}
-            placeholder="e.g. 140kg"
+            placeholder={t('records.placeholder')}
           />
         </div>
         <div className={styles.inputGroup}>
-          <label className={styles.inputLabel}>DEADLIFT</label>
+          <label className={styles.inputLabel}>{t('records.deadlift')}</label>
           <input
             className={styles.input}
             value={deadlift}
             onChange={(e) => setDeadlift(e.target.value)}
-            placeholder="e.g. 180kg"
+            placeholder={t('records.placeholder')}
           />
         </div>
-        <button className={styles.saveBtn} onClick={handleSave}>SAVE</button>
+        <button className={styles.saveBtn} onClick={handleSave}>{t('records.save')}</button>
       </div>
     </Layout>
   );

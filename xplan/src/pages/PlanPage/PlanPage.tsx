@@ -1,11 +1,13 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
 import CountdownTimer from '../../components/CountdownTimer/CountdownTimer';
 import { getAppData, saveAppData } from '../../utils/storage';
 import styles from './PlanPage.module.css';
 
 export default function PlanPage() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const today = new Date();
   const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
@@ -22,14 +24,13 @@ export default function PlanPage() {
 
   if (!record || exercises.length === 0) {
     return (
-      <Layout title="TRAINING PLAN">
+      <Layout title={t('plan.title')}>
         <div className={styles.emptyState}>
           <p className={styles.emptyText}>
-            No exercises selected for today.<br />
-            Please go to the Exercises page to select your training exercises first.
+            {t('plan.empty')}
           </p>
           <button className={styles.emptyLink} onClick={() => navigate('/exercises')}>
-            SELECT EXERCISES
+            {t('plan.emptyBtn')}
           </button>
         </div>
       </Layout>
@@ -56,13 +57,17 @@ export default function PlanPage() {
     navigate('/progress');
   };
 
+  const completedText = t('plan.completed')
+    .replace('{done}', String(checkedExercises.size))
+    .replace('{total}', String(exercises.length));
+
   return (
-    <Layout title="TRAINING PLAN">
+    <Layout title={t('plan.title')}>
       <CountdownTimer />
 
       {record.cardio && (
         <div className={styles.cardioTag}>
-          <div className={styles.cardioLabel}>CARDIO</div>
+          <div className={styles.cardioLabel}>{t('plan.cardio')}</div>
           <div className={styles.cardioValue}>{record.cardio}</div>
         </div>
       )}
@@ -87,7 +92,7 @@ export default function PlanPage() {
       </div>
 
       <button className={styles.submitBtn} onClick={handleSubmit}>
-        {allChecked ? 'SUBMIT' : `${checkedExercises.size}/${exercises.length} COMPLETED`}
+        {allChecked ? t('plan.submit') : completedText}
       </button>
     </Layout>
   );

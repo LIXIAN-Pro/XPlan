@@ -34,6 +34,7 @@
 
 .input:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-dim);
 }
 
 .calcBtn {
@@ -45,6 +46,7 @@
   background: var(--accent);
   color: #000;
   border: none;
+  box-shadow: var(--glow-accent);
 }
 
 .resultCard {
@@ -52,6 +54,7 @@
   border: 1px solid var(--border);
   padding: 16px;
   margin-bottom: 16px;
+  box-shadow: var(--glow-surface);
 }
 
 .bmiRow {
@@ -72,6 +75,7 @@
   font-weight: 700;
   letter-spacing: 2px;
   color: var(--accent);
+  text-shadow: var(--glow-text);
 }
 
 .maintainCal {
@@ -101,12 +105,14 @@
 .planTabActive {
   color: var(--accent);
   border-bottom-color: var(--accent);
+  text-shadow: var(--glow-text);
 }
 
 .planContent {
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 16px;
+  box-shadow: var(--glow-surface);
 }
 
 .macroRow {
@@ -125,6 +131,7 @@
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--accent);
+  text-shadow: var(--glow-text);
 }
 
 .macroUnit {

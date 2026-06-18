@@ -2,6 +2,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 12px;
+  box-shadow: var(--glow-surface);
 }
 
 .header {
@@ -16,6 +17,7 @@
   font-weight: 700;
   letter-spacing: 3px;
   color: var(--accent);
+  text-shadow: var(--glow-text);
 }
 
 .navBtn {
@@ -65,6 +67,7 @@
 .dayToday {
   color: var(--accent);
   font-weight: 700;
+  text-shadow: var(--glow-text);
 }
 
 .dayEmpty {

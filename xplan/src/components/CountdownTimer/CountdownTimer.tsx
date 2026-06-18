@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import styles from './CountdownTimer.module.css';
 
 interface CountdownTimerProps {
@@ -8,6 +9,7 @@ interface CountdownTimerProps {
 const PRESETS = [30, 60, 90, 120];
 
 export default function CountdownTimer({ onComplete }: CountdownTimerProps) {
+  const { t } = useLanguage();
   const [seconds, setSeconds] = useState(60);
   const [remaining, setRemaining] = useState(60);
   const [running, setRunning] = useState(false);
@@ -61,7 +63,7 @@ export default function CountdownTimer({ onComplete }: CountdownTimerProps) {
 
   return (
     <div className={styles.timer}>
-      <div className={styles.timerLabel}>REST TIMER</div>
+      <div className={styles.timerLabel}>{t('plan.timer')}</div>
       <div className={`${styles.timerValue} ${running ? styles.timerValueRunning : ''}`}>
         {fmt(remaining)}
       </div>
@@ -78,11 +80,11 @@ export default function CountdownTimer({ onComplete }: CountdownTimerProps) {
       </div>
       <div className={styles.timerControls} style={{ marginTop: 8 }}>
         {running ? (
-          <button className={styles.timerBtn} onClick={stop}>STOP</button>
+          <button className={styles.timerBtn} onClick={stop}>{t('plan.stop')}</button>
         ) : (
-          <button className={`${styles.timerBtn} ${styles.timerBtnActive}`} onClick={start}>START</button>
+          <button className={`${styles.timerBtn} ${styles.timerBtnActive}`} onClick={start}>{t('plan.start')}</button>
         )}
-        <button className={styles.timerBtn} onClick={reset}>RESET</button>
+        <button className={styles.timerBtn} onClick={reset}>{t('plan.reset')}</button>
       </div>
     </div>
   );

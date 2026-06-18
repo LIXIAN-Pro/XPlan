@@ -1,0 +1,126 @@
+{
+  "app": { "name": "XPLAN", "subtitle": "트레이닝 시스템" },
+  "nav": { "home": "홈", "exercise": "운동", "today": "오늘", "diet": "식단", "me": "마이" },
+  "login": {
+    "login": "로그인", "register": "회원가입",
+    "phone": "전화번호", "password": "비밀번호",
+    "phonePlaceholder": "전화번호 입력", "passwordPlaceholder": "6자리 이상",
+    "btnLogin": "로그인", "btnRegister": "회원가입",
+    "errPasswordLength": "비밀번호는 6자리 이상이어야 합니다",
+    "errPasswordChinese": "비밀번호에 한자를 사용할 수 없습니다",
+    "errPhone": "유효한 전화번호를 입력하세요",
+    "errAccountExists": "이 기기에 이미 계정이 있습니다",
+    "errNoAccount": "계정이 없습니다. 먼저 회원가입하세요",
+    "errCredentials": "전화번호 또는 비밀번호가 잘못되었습니다"
+  },
+  "home": {
+    "title": "XPLAN",
+    "muscle": {
+      "title": "근육 증량",
+      "desc": "점진적 과부하 원칙의 근력 훈련으로 근육 성장을 촉진합니다. 근육량과 근력을 늘리고자 하는 분께 적합합니다.",
+      "frequency": "주 4-6일, 부위별 주 1-2회",
+      "tips": [
+        "운동당 3-5세트, 세트당 6-12회",
+        "세트 간 휴식 60-90초",
+        "하루 300-500kcal 잉여 유지",
+        "단백질: 체중 1kg당 1.6-2.0g 이상",
+        "복합 운동 우선 (벤치, 스쿼트, 데드리프트, 프레스)",
+        "충분한 수면 확보 - 근육은 휴식 중에 성장"
+      ]
+    },
+    "fatLoss": {
+      "title": "체지방 감량",
+      "desc": "근력 훈련과 유산소 운동을 병행하여 근육을 유지하면서 체지방을 감소시킵니다. 체지방률을 낮추고 근육 선명도를 높이고자 하는 분께.",
+      "frequency": "주 5-6일, 근력 3-4회 + 유산소 2-3회",
+      "tips": [
+        "중간 중량 유지, 세트 수 적절히 증가",
+        "유산소: 1회 30-45분",
+        "하루 300-500kcal 부족 유지",
+        "고단백 식단으로 근육 손실 방지",
+        "탄수화물은 훈련 전후에 집중",
+        "매주 체지방률 측정으로 진행 추적"
+      ]
+    },
+    "weightLoss": {
+      "title": "체중 감량",
+      "desc": "유산소 운동을 중심으로 기본 근력 훈련을 병행합니다. 체중이 많이 나가고 빠른 체중 감량을 원하는 분께.",
+      "frequency": "주 5-6일, 근력 2-3회 + 유산소 4-5회",
+      "tips": [
+        "유산소 운동이 주요 수단, 1회 40-60분",
+        "근력 훈련: 저중량 고반복",
+        "하루 500-700kcal 부족 유지",
+        "지방과 정제 탄수화물 엄격 제한",
+        "하루 2L 이상 수분 섭취",
+        "점진적으로 진행하여 부상 방지"
+      ]
+    },
+    "modalTrainingFreq": "훈련 빈도",
+    "modalTrainingTips": "훈련 팁",
+    "modalClose": "닫기"
+  },
+  "exercises": {
+    "title": "운동 종목",
+    "guide": "부위별로 3-5개의 운동을 선택하세요. 선택한 운동은 훈련 체크리스트에 표시됩니다.",
+    "parts": { "chest": "가슴", "back": "등", "shoulder": "어깨", "leg": "하체", "arm": "팔", "abs": "복근", "core": "코어" },
+    "difficulty": "난이도",
+    "recommended": "추천"
+  },
+  "today": {
+    "title": "오늘의 훈련",
+    "strength": "근력 훈련",
+    "cardio": "유산소 훈련",
+    "none": "없음",
+    "start": "훈련 시작",
+    "days": ["일", "월", "화", "수", "목", "금", "토"]
+  },
+  "plan": {
+    "title": "훈련 플랜",
+    "timer": "휴식 타이머",
+    "start": "시작", "stop": "정지", "reset": "리셋",
+    "cardio": "유산소",
+    "empty": "오늘 선택된 운동이 없습니다.\n먼저 운동 페이지에서 훈련할 종목을 선택하세요.",
+    "emptyBtn": "운동 선택",
+    "submit": "완료",
+    "completed": "{done}/{total} 완료"
+  },
+  "diet": {
+    "title": "식단 조언",
+    "weight": "체중 (KG)", "height": "신장 (CM)",
+    "calc": "계산하기",
+    "bmi": "BMI",
+    "status": "상태", "maintain": "유지 칼로리",
+    "bmiLabels": { "underweight": "저체중", "normal": "정상", "overweight": "과체중", "obese": "비만" },
+    "tabs": { "muscle": "근육 증량식", "fatLoss": "체지방 감량식", "weightLoss": "체중 감량식", "maintain": "유지식" },
+    "calories": "칼로리", "protein": "단백질", "carbs": "탄수화물", "fat": "지방",
+    "unit": "KCAL/일",
+    "descriptions": {
+      "muscle": "하루 약 400kcal 잉여. 단백질은 체중 1kg당 2.0g. 5-6끼로 나누어 섭취, 훈련 후 30분 이내 탄수화물+단백질 보충.",
+      "fatLoss": "하루 약 400kcal 부족. 고단백으로 근육 손실 방지. 탄수화물은 훈련 전후에 집중.",
+      "weightLoss": "비교적 큰 칼로리 부족. 단백질 섭취를 우선시. 유산소 운동과 병행, 매일 최소 30분.",
+      "maintain": "현재 체중과 체형 유지. 3대 영양소 균형, 규칙적인 훈련 지속."
+    }
+  },
+  "me": {
+    "title": "마이페이지",
+    "records": "개인 기록",
+    "progress": "진행 추적",
+    "theme": "테마 색상",
+    "language": "언어",
+    "logout": "로그아웃"
+  },
+  "records": {
+    "title": "개인 기록",
+    "bench": "벤치 프레스", "squat": "스쿼트", "deadlift": "데드리프트",
+    "placeholder": "예 100kg",
+    "save": "저장"
+  },
+  "progress": {
+    "title": "진행 추적",
+    "history": "훈련 기록",
+    "empty": "아직 훈련 기록이 없습니다. 첫 훈련을 시작하세요.",
+    "done": "완료",
+    "notDone": "미완료",
+    "weekdays": ["일", "월", "화", "수", "목", "금", "토"]
+  },
+  "theme": { "green": "그린", "orange": "오렌지", "pink": "핑크" }
+}

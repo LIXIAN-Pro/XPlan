@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useLanguage, type Language } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
 import { useTheme } from '../../context/ThemeContext';
 import { clearUser } from '../../utils/storage';
@@ -11,8 +12,16 @@ const THEMES: { key: ThemeColor; label: string; color: string }[] = [
   { key: 'pink', label: 'PINK', color: '#FF4088' },
 ];
 
+const LANGUAGES: { key: Language; label: string }[] = [
+  { key: 'zh', label: '中文' },
+  { key: 'en', label: 'EN' },
+  { key: 'ja', label: '日本語' },
+  { key: 'ko', label: '한국어' },
+];
+
 export default function MePage() {
   const navigate = useNavigate();
+  const { t, language, setLanguage } = useLanguage();
   const { theme, setTheme } = useTheme();
 
   const handleLogout = () => {
@@ -21,37 +30,50 @@ export default function MePage() {
   };
 
   return (
-    <Layout title="ME">
+    <Layout title={t('me.title')}>
       <div className={styles.menuList}>
         <button className={styles.menuItem} onClick={() => navigate('/records')}>
-          PERSONAL RECORDS
+          {t('me.records')}
           <span className={styles.menuArrow}>&gt;</span>
         </button>
         <button className={styles.menuItem} onClick={() => navigate('/progress')}>
-          PROGRESS TRACKING
+          {t('me.progress')}
           <span className={styles.menuArrow}>&gt;</span>
         </button>
       </div>
 
-      <div className={styles.sectionTitle}>THEME COLOR</div>
+      <div className={styles.sectionTitle}>{t('me.language')}</div>
       <div className={styles.themeRow}>
-        {THEMES.map((t) => (
+        {LANGUAGES.map((l) => (
           <button
-            key={t.key}
-            className={`${styles.themeBtn} ${theme === t.key ? styles.themeBtnActive : ''}`}
-            onClick={() => setTheme(t.key)}
+            key={l.key}
+            className={`${styles.themeBtn} ${language === l.key ? styles.themeBtnActive : ''}`}
+            onClick={() => setLanguage(l.key)}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.sectionTitle}>{t('me.theme')}</div>
+      <div className={styles.themeRow}>
+        {THEMES.map((tItem) => (
+          <button
+            key={tItem.key}
+            className={`${styles.themeBtn} ${theme === tItem.key ? styles.themeBtnActive : ''}`}
+            onClick={() => setTheme(tItem.key)}
           >
             <span
               className={styles.themeSwatch}
-              style={{ background: t.color }}
+              style={{ background: tItem.color }}
             />
-            {t.label}
+            {t(`theme.${tItem.key}`)}
           </button>
         ))}
       </div>
 
       <button className={styles.logoutBtn} onClick={handleLogout}>
-        LOGOUT
+        {t('me.logout')}
       </button>
     </Layout>
   );

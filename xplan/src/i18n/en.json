@@ -1,0 +1,126 @@
+{
+  "app": { "name": "XPLAN", "subtitle": "TRAINING SYSTEM" },
+  "nav": { "home": "HOME", "exercise": "EXERCISE", "today": "TODAY", "diet": "DIET", "me": "ME" },
+  "login": {
+    "login": "LOGIN", "register": "REGISTER",
+    "phone": "PHONE", "password": "PASSWORD",
+    "phonePlaceholder": "Enter phone number", "passwordPlaceholder": "Min 6 characters",
+    "btnLogin": "LOGIN", "btnRegister": "REGISTER",
+    "errPasswordLength": "Password must be at least 6 characters",
+    "errPasswordChinese": "Password cannot contain Chinese characters",
+    "errPhone": "Please enter a valid phone number",
+    "errAccountExists": "An account already exists on this device",
+    "errNoAccount": "No account found, please register first",
+    "errCredentials": "Incorrect phone number or password"
+  },
+  "home": {
+    "title": "XPLAN",
+    "muscle": {
+      "title": "MUSCLE GAIN",
+      "desc": "Focus on strength training with progressive overload to stimulate muscle growth. Suitable for those looking to increase muscle mass and strength.",
+      "frequency": "4-6 days/week, each muscle group 1-2 times/week",
+      "tips": [
+        "3-5 sets per exercise, 6-12 reps per set",
+        "60-90 seconds rest between sets",
+        "Maintain 300-500 kcal daily surplus",
+        "Protein: at least 1.6-2.0g per kg body weight",
+        "Prioritize compound movements (bench, squat, deadlift, press)",
+        "Ensure adequate sleep - muscles grow during rest"
+      ]
+    },
+    "fatLoss": {
+      "title": "FAT LOSS",
+      "desc": "Combine strength training with cardio to reduce body fat while preserving muscle. Suitable for those looking to lower body fat percentage and reveal muscle definition.",
+      "frequency": "5-6 days/week, 3-4 strength + 2-3 cardio sessions",
+      "tips": [
+        "Maintain moderate weight, increase sets appropriately",
+        "Cardio: 30-45 minutes per session",
+        "Maintain 300-500 kcal daily deficit",
+        "High protein diet to prevent muscle loss",
+        "Concentrate carbs around training sessions",
+        "Track body fat percentage weekly"
+      ]
+    },
+    "weightLoss": {
+      "title": "WEIGHT LOSS",
+      "desc": "Focus on cardio with basic strength training. Suitable for those with higher body weight looking to reduce weight quickly.",
+      "frequency": "5-6 days/week, 2-3 strength + 4-5 cardio sessions",
+      "tips": [
+        "Cardio is primary method, 40-60 min per session",
+        "Strength training: low weight, high reps",
+        "Maintain 500-700 kcal daily deficit",
+        "Strictly control fat and refined carb intake",
+        "Drink at least 2L of water daily",
+        "Progress gradually to avoid injury"
+      ]
+    },
+    "modalTrainingFreq": "TRAINING FREQUENCY",
+    "modalTrainingTips": "TRAINING TIPS",
+    "modalClose": "CLOSE"
+  },
+  "exercises": {
+    "title": "EXERCISES",
+    "guide": "Select 3-5 exercises for each body part. Your selected exercises will appear in the training checklist.",
+    "parts": { "chest": "CHEST", "back": "BACK", "shoulder": "SHOULDER", "leg": "LEG", "arm": "ARM", "abs": "ABS", "core": "CORE" },
+    "difficulty": "DIFFICULTY",
+    "recommended": "RECOMMENDED"
+  },
+  "today": {
+    "title": "TODAY",
+    "strength": "STRENGTH TRAINING",
+    "cardio": "CARDIO TRAINING",
+    "none": "NONE",
+    "start": "START TRAINING",
+    "days": ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+  },
+  "plan": {
+    "title": "TRAINING PLAN",
+    "timer": "REST TIMER",
+    "start": "START", "stop": "STOP", "reset": "RESET",
+    "cardio": "CARDIO",
+    "empty": "No exercises selected for today.\nPlease go to the Exercises page to select your training exercises first.",
+    "emptyBtn": "SELECT EXERCISES",
+    "submit": "SUBMIT",
+    "completed": "{done}/{total} COMPLETED"
+  },
+  "diet": {
+    "title": "DIET",
+    "weight": "WEIGHT (KG)", "height": "HEIGHT (CM)",
+    "calc": "CALCULATE",
+    "bmi": "BMI",
+    "status": "STATUS", "maintain": "MAINTAIN",
+    "bmiLabels": { "underweight": "Underweight", "normal": "Normal", "overweight": "Overweight", "obese": "Obese" },
+    "tabs": { "muscle": "MUSCLE GAIN", "fatLoss": "FAT LOSS", "weightLoss": "WEIGHT LOSS", "maintain": "MAINTAIN" },
+    "calories": "CALORIES", "protein": "PROTEIN", "carbs": "CARBS", "fat": "FAT",
+    "unit": "KCAL/DAY",
+    "descriptions": {
+      "muscle": "Daily surplus of ~400 kcal. Protein at 2.0g per kg body weight. Eat 5-6 meals, supplement carbs+protein within 30 min post-workout.",
+      "fatLoss": "Daily deficit of ~400 kcal. High protein to prevent muscle loss. Concentrate carbs around training windows.",
+      "weightLoss": "Larger deficit. Prioritize protein intake. Combine with cardio, at least 30 min daily.",
+      "maintain": "Maintain current weight and composition. Balance all three macronutrients and keep regular training."
+    }
+  },
+  "me": {
+    "title": "ME",
+    "records": "PERSONAL RECORDS",
+    "progress": "PROGRESS TRACKING",
+    "theme": "THEME COLOR",
+    "language": "LANGUAGE",
+    "logout": "LOGOUT"
+  },
+  "records": {
+    "title": "PERSONAL RECORDS",
+    "bench": "BENCH PRESS", "squat": "SQUAT", "deadlift": "DEADLIFT",
+    "placeholder": "e.g. 100kg",
+    "save": "SAVE"
+  },
+  "progress": {
+    "title": "PROGRESS",
+    "history": "TRAINING HISTORY",
+    "empty": "No training records yet. Start your first training session.",
+    "done": "DONE",
+    "notDone": "NOT DONE",
+    "weekdays": ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+  },
+  "theme": { "green": "GREEN", "orange": "ORANGE", "pink": "PINK" }
+}

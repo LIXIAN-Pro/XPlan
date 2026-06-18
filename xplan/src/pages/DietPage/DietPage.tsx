@@ -1,22 +1,19 @@
 import { useState, type FormEvent } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
 import { calculateDiet, type DietResult } from '../../utils/dietCalculator';
 import styles from './DietPage.module.css';
 
 type PlanType = 'muscle' | 'fatLoss' | 'weightLoss' | 'maintain';
 
-const PLAN_LABELS: Record<PlanType, string> = {
-  muscle: 'MUSCLE GAIN',
-  fatLoss: 'FAT LOSS',
-  weightLoss: 'WEIGHT LOSS',
-  maintain: 'MAINTAIN',
-};
-
 export default function DietPage() {
+  const { t } = useLanguage();
   const [weight, setWeight] = useState('');
   const [height, setHeight] = useState('');
   const [result, setResult] = useState<DietResult | null>(null);
   const [activePlan, setActivePlan] = useState<PlanType>('muscle');
+
+  const PLAN_TYPES: PlanType[] = ['muscle', 'fatLoss', 'weightLoss', 'maintain'];
 
   const handleCalc = (e: FormEvent) => {
     e.preventDefault();
@@ -28,12 +25,22 @@ export default function DietPage() {
 
   const plan = result?.plans[activePlan];
 
+  const getBmiLabel = (label: string): string => {
+    const keyMap: Record<string, string> = {
+      '偏瘦': 'underweight', '正常': 'normal', '偏胖': 'overweight', '肥胖': 'obese',
+      'Underweight': 'underweight', 'Normal': 'normal', 'Overweight': 'overweight', 'Obese': 'obese',
+      痩せ気味: 'underweight', '標準': 'normal', '太り気味': 'overweight', '肥満': 'obese',
+      저체중: 'underweight', 정상: 'normal', 과체중: 'overweight', 비만: 'obese',
+    };
+    return t(`diet.bmiLabels.${keyMap[label] || 'normal'}`);
+  };
+
   return (
-    <Layout title="DIET">
+    <Layout title={t('diet.title')}>
       <form className={styles.form} onSubmit={handleCalc}>
         <div className={styles.formRow}>
           <div className={styles.inputGroup}>
-            <label className={styles.inputLabel}>WEIGHT (KG)</label>
+            <label className={styles.inputLabel}>{t('diet.weight')}</label>
             <input
               className={styles.input}
               type="number"
@@ -44,7 +51,7 @@ export default function DietPage() {
             />
           </div>
           <div className={styles.inputGroup}>
-            <label className={styles.inputLabel}>HEIGHT (CM)</label>
+            <label className={styles.inputLabel}>{t('diet.height')}</label>
             <input
               className={styles.input}
               type="number"
@@ -54,29 +61,29 @@ export default function DietPage() {
             />
           </div>
         </div>
-        <button className={styles.calcBtn} type="submit">CALCULATE</button>
+        <button className={styles.calcBtn} type="submit">{t('diet.calc')}</button>
       </form>
 
       {result && (
         <>
           <div className={styles.resultCard}>
             <div className={styles.bmiRow}>
-              <span className={styles.bmiLabel}>BMI</span>
+              <span className={styles.bmiLabel}>{t('diet.bmi')}</span>
               <span className={styles.bmiValue}>{result.bmi}</span>
             </div>
             <span className={styles.maintainCal}>
-              STATUS: {result.bmiLabel} | MAINTAIN: {result.maintainCalories} KCAL/DAY
+              {t('diet.status')}: {getBmiLabel(result.bmiLabel)} | {t('diet.maintain')}: {result.maintainCalories} {t('diet.unit')}
             </span>
           </div>
 
           <div className={styles.planTabs}>
-            {(Object.keys(PLAN_LABELS) as PlanType[]).map((key) => (
+            {PLAN_TYPES.map((key) => (
               <button
                 key={key}
                 className={`${styles.planTab} ${activePlan === key ? styles.planTabActive : ''}`}
                 onClick={() => setActivePlan(key)}
               >
-                {PLAN_LABELS[key]}
+                {t(`diet.tabs.${key}`)}
               </button>
             ))}
           </div>
@@ -87,25 +94,25 @@ export default function DietPage() {
                 <div className={styles.macroItem}>
                   <span className={styles.macroValue}>{plan.calories}</span>
                   <span className={styles.macroUnit}>KCAL</span>
-                  <div className={styles.macroLabel}>CALORIES</div>
+                  <div className={styles.macroLabel}>{t('diet.calories')}</div>
                 </div>
                 <div className={styles.macroItem}>
                   <span className={styles.macroValue}>{plan.protein}</span>
                   <span className={styles.macroUnit}>g</span>
-                  <div className={styles.macroLabel}>PROTEIN</div>
+                  <div className={styles.macroLabel}>{t('diet.protein')}</div>
                 </div>
                 <div className={styles.macroItem}>
                   <span className={styles.macroValue}>{plan.carbs}</span>
                   <span className={styles.macroUnit}>g</span>
-                  <div className={styles.macroLabel}>CARBS</div>
+                  <div className={styles.macroLabel}>{t('diet.carbs')}</div>
                 </div>
                 <div className={styles.macroItem}>
                   <span className={styles.macroValue}>{plan.fat}</span>
                   <span className={styles.macroUnit}>g</span>
-                  <div className={styles.macroLabel}>FAT</div>
+                  <div className={styles.macroLabel}>{t('diet.fat')}</div>
                 </div>
               </div>
-              <p className={styles.planDesc}>{plan.description}</p>
+              <p className={styles.planDesc}>{t(`diet.descriptions.${activePlan}`)}</p>
             </div>
           )}
         </>

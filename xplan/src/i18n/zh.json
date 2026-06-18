@@ -1,0 +1,126 @@
+{
+  "app": { "name": "XPLAN", "subtitle": "训练系统" },
+  "nav": { "home": "首页", "exercise": "训练动作", "today": "今日训练", "diet": "饮食", "me": "我的" },
+  "login": {
+    "login": "登录", "register": "注册",
+    "phone": "手机号", "password": "密码",
+    "phonePlaceholder": "请输入手机号", "passwordPlaceholder": "至少6位字符",
+    "btnLogin": "登录", "btnRegister": "注册",
+    "errPasswordLength": "密码至少6位字符",
+    "errPasswordChinese": "密码不能包含中文字符",
+    "errPhone": "请输入有效的手机号",
+    "errAccountExists": "此设备已有账户",
+    "errNoAccount": "未找到账户，请先注册",
+    "errCredentials": "手机号或密码错误"
+  },
+  "home": {
+    "title": "XPLAN",
+    "muscle": {
+      "title": "增肌计划",
+      "desc": "以力量训练为核心，通过渐进超负荷刺激肌肉生长。适合希望增加肌肉量和力量的训练者。",
+      "frequency": "每周训练 4-6 天，每个部位每周训练 1-2 次",
+      "tips": [
+        "每个动作 3-5 组，每组 6-12 次",
+        "组间休息 60-90 秒",
+        "保持热量盈余，每日多摄入 300-500 大卡",
+        "蛋白质摄入至少每公斤体重 1.6-2.0 克",
+        "复合动作优先（卧推、深蹲、硬拉、推举）",
+        "确保充足睡眠，肌肉在休息时生长"
+      ]
+    },
+    "fatLoss": {
+      "title": "减脂计划",
+      "desc": "力量训练配合有氧运动，在保持肌肉的同时减少体脂。适合希望降低体脂率、展现肌肉线条的训练者。",
+      "frequency": "每周训练 5-6 天，力量 3-4 次 + 有氧 2-3 次",
+      "tips": [
+        "力量训练保持中等重量，组数适当增加",
+        "有氧运动每次 30-45 分钟",
+        "保持 300-500 大卡热量缺口",
+        "高蛋白饮食防止肌肉流失",
+        "碳水集中在训练前后",
+        "每周测量体脂率追踪进度"
+      ]
+    },
+    "weightLoss": {
+      "title": "减肥计划",
+      "desc": "以有氧运动为主，配合基础力量训练。适合体重基数较大、希望快速降低体重的训练者。",
+      "frequency": "每周训练 5-6 天，力量 2-3 次 + 有氧 4-5 次",
+      "tips": [
+        "有氧运动为主要消耗手段，每次 40-60 分钟",
+        "力量训练以低重量高次数为主",
+        "保持 500-700 大卡热量缺口",
+        "严控油脂和精制碳水摄入",
+        "每天饮水量不低于 2 升",
+        "循序渐进，避免运动损伤"
+      ]
+    },
+    "modalTrainingFreq": "训练频率",
+    "modalTrainingTips": "训练建议",
+    "modalClose": "关闭"
+  },
+  "exercises": {
+    "title": "训练动作",
+    "guide": "请为每个部位选择 3-5 个训练动作。已选择的动作将出现在训练打卡清单中。",
+    "parts": { "chest": "胸", "back": "背", "shoulder": "肩", "leg": "腿", "arm": "手臂", "abs": "腹", "core": "核心" },
+    "difficulty": "难度",
+    "recommended": "推荐"
+  },
+  "today": {
+    "title": "今日训练",
+    "strength": "力量训练",
+    "cardio": "有氧训练",
+    "none": "无",
+    "start": "开始训练",
+    "days": ["日", "一", "二", "三", "四", "五", "六"]
+  },
+  "plan": {
+    "title": "训练打卡",
+    "timer": "间歇计时",
+    "start": "开始", "stop": "停止", "reset": "重置",
+    "cardio": "有氧",
+    "empty": "今日尚未选择训练动作。\n请先前往训练动作页面选择你要训练的动作。",
+    "emptyBtn": "选择动作",
+    "submit": "完成打卡",
+    "completed": "{done}/{total} 已完成"
+  },
+  "diet": {
+    "title": "饮食建议",
+    "weight": "体重 (KG)", "height": "身高 (CM)",
+    "calc": "计算",
+    "bmi": "BMI",
+    "status": "状态", "maintain": "维持热量",
+    "bmiLabels": { "underweight": "偏瘦", "normal": "正常", "overweight": "偏胖", "obese": "肥胖" },
+    "tabs": { "muscle": "增肌饮食", "fatLoss": "减脂饮食", "weightLoss": "减肥饮食", "maintain": "维持饮食" },
+    "calories": "热量", "protein": "蛋白质", "carbs": "碳水", "fat": "脂肪",
+    "unit": "千卡/天",
+    "descriptions": {
+      "muscle": "每日热量盈余约400大卡，蛋白质按每公斤体重2.0克计算。建议分5-6餐进食，训练后30分钟内补充碳水+蛋白质。",
+      "fatLoss": "每日热量缺口约400大卡，保持高蛋白防止肌肉流失。碳水集中在训练前后摄入。",
+      "weightLoss": "较大热量缺口，优先保证蛋白质摄入。建议配合有氧运动，每天至少30分钟。",
+      "maintain": "维持当前体重和体态。均衡三大营养素，保持规律训练即可。"
+    }
+  },
+  "me": {
+    "title": "我的",
+    "records": "个人记录",
+    "progress": "进度追踪",
+    "theme": "主题颜色",
+    "language": "语言",
+    "logout": "退出登录"
+  },
+  "records": {
+    "title": "个人记录",
+    "bench": "卧推", "squat": "深蹲", "deadlift": "硬拉",
+    "placeholder": "例如 100kg",
+    "save": "保存"
+  },
+  "progress": {
+    "title": "进度追踪",
+    "history": "训练历史",
+    "empty": "暂无训练记录。开始你的第一次训练吧。",
+    "done": "已完成",
+    "notDone": "未完成",
+    "weekdays": ["日", "一", "二", "三", "四", "五", "六"]
+  },
+  "theme": { "green": "荧光绿", "orange": "活力橙", "pink": "粉色" }
+}

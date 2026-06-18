@@ -1,13 +1,6 @@
 import { NavLink } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
 import styles from './BottomNav.module.css';
-
-const tabs = [
-  { to: '/home', label: 'HOME', icon: 'home' },
-  { to: '/exercises', label: 'EXERCISE', icon: 'dumbbell' },
-  { to: '/today', label: 'TODAY', icon: 'today' },
-  { to: '/diet', label: 'DIET', icon: 'food' },
-  { to: '/me', label: 'ME', icon: 'user' },
-];
 
 function NavIcon({ type, active }: { type: string; active: boolean }) {
   const color = active ? 'var(--accent)' : 'var(--text-secondary)';
@@ -63,6 +56,16 @@ function NavIcon({ type, active }: { type: string; active: boolean }) {
 }
 
 export default function BottomNav() {
+  const { t } = useLanguage();
+
+  const tabs = [
+    { to: '/home', label: t('nav.home'), icon: 'home' },
+    { to: '/exercises', label: t('nav.exercise'), icon: 'dumbbell' },
+    { to: '/today', label: t('nav.today'), icon: 'today' },
+    { to: '/diet', label: t('nav.diet'), icon: 'food' },
+    { to: '/me', label: t('nav.me'), icon: 'user' },
+  ];
+
   return (
     <nav className={styles.nav}>
       {tabs.map((tab) => (

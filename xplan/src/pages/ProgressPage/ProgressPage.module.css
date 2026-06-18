@@ -16,6 +16,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 14px;
+  box-shadow: var(--glow-surface);
 }
 
 .historyDate {

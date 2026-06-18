@@ -28,6 +28,7 @@
 
 .input:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-dim);
 }
 
 .saveBtn {
@@ -40,4 +41,5 @@
   color: #000;
   border: none;
   margin-top: 8px;
+  box-shadow: var(--glow-accent);
 }

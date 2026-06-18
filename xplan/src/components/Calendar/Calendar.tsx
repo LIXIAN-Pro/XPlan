@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import type { TrainingRecords } from '../../types';
 import styles from './Calendar.module.css';
 
@@ -6,9 +7,8 @@ interface CalendarProps {
   records: TrainingRecords;
 }
 
-const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-
 export default function Calendar({ records }: CalendarProps) {
+  const { ta } = useLanguage();
   const [viewDate, setViewDate] = useState(new Date());
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
@@ -23,6 +23,8 @@ export default function Calendar({ records }: CalendarProps) {
   const nextMonth = () => setViewDate(new Date(year, month + 1, 1));
 
   const monthLabel = `${year}-${String(month + 1).padStart(2, '0')}`;
+
+  const WEEKDAYS: string[] = ta('progress.weekdays');
 
   const cells: React.ReactNode[] = [];
   for (let i = 0; i < firstDayOfWeek; i++) {
