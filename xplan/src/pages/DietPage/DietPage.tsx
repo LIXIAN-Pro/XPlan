@@ -24,7 +24,7 @@ export default function DietPage() {
     const w = parseFloat(weight);
     const h = parseFloat(height);
     if (!w || !h || w <= 0 || h <= 0) {
-      setError('Please enter valid weight and height values');
+      setError('请输入有效的身高和体重');
       return;
     }
     setError('');
@@ -64,7 +64,7 @@ export default function DietPage() {
 
         <div className={styles.formRow}>
           <div className={styles.inputGroup} style={{ flex: 0.4 }}>
-            <label className={styles.inputLabel}>AGE</label>
+            <label className={styles.inputLabel}>年龄</label>
             <input
               className={styles.input}
               type="number"
@@ -74,35 +74,35 @@ export default function DietPage() {
             />
           </div>
           <div className={styles.inputGroup} style={{ flex: 0.6 }}>
-            <label className={styles.inputLabel}>GENDER</label>
+            <label className={styles.inputLabel}>性别</label>
             <div className={styles.genderRow}>
               <button
                 type="button"
                 className={`${styles.genderBtn} ${gender === 'male' ? styles.genderBtnActive : ''}`}
                 onClick={() => setGender('male')}
               >
-                MALE
+                男
               </button>
               <button
                 type="button"
                 className={`${styles.genderBtn} ${gender === 'female' ? styles.genderBtnActive : ''}`}
                 onClick={() => setGender('female')}
               >
-                FEMALE
+                女
               </button>
             </div>
           </div>
         </div>
 
         <div className={styles.inputGroup}>
-          <label className={styles.inputLabel}>ACTIVITY LEVEL</label>
+          <label className={styles.inputLabel}>活动量</label>
           <div className={styles.activityRow}>
             {[
-              { key: 'sedentary', label: 'SEDENTARY' },
-              { key: 'light', label: 'LIGHT' },
-              { key: 'moderate', label: 'MODERATE' },
-              { key: 'active', label: 'ACTIVE' },
-              { key: 'very_active', label: 'INTENSE' },
+              { key: 'sedentary', label: '久坐' },
+              { key: 'light', label: '轻度' },
+              { key: 'moderate', label: '中等' },
+              { key: 'active', label: '活跃' },
+              { key: 'very_active', label: '高强度' },
             ].map(({ key, label }) => (
               <button
                 key={key}
@@ -150,7 +150,7 @@ export default function DietPage() {
               <div className={styles.macroRow}>
                 <div className={styles.macroItem}>
                   <span className={styles.macroValue}>{plan.calories}</span>
-                  <span className={styles.macroUnit}>KCAL</span>
+                  <span className={styles.macroUnit}>千卡</span>
                   <div className={styles.macroLabel}>{t('diet.calories')}</div>
                 </div>
                 <div className={styles.macroItem}>
