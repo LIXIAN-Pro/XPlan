@@ -27,9 +27,17 @@ export default function ExercisesPage() {
   const allExercises: Exercise[] = (exercisesData as Record<BodyPart, Exercise[]>)[activePart] || [];
   const selectedNames = myExercises[activePart];
 
+  const sortedExercises: Exercise[] = [...allExercises].sort((a, b) => {
+    // Recommended first
+    if (a.recommend && !b.recommend) return -1;
+    if (!a.recommend && b.recommend) return 1;
+    // Then by difficulty (higher first)
+    return b.difficulty - a.difficulty;
+  });
+
   const displayedExercises = showSelectedOnly
-    ? allExercises.filter((ex) => selectedNames.includes(ex.name))
-    : allExercises;
+    ? sortedExercises.filter((ex) => selectedNames.includes(ex.name))
+    : sortedExercises;
 
   const toggleExercise = (name: string) => {
     setMyExercises((prev) => {
@@ -97,15 +105,18 @@ export default function ExercisesPage() {
                 className={`${styles.exerciseCard} ${isSelected ? styles.exerciseCardSelected : ''}`}
               >
                 <div style={{ flex: 1, minWidth: 0 }} onClick={() => setDetailEx(ex)}>
-                  <div className={styles.exerciseHeader}>
-                    <span className={styles.exerciseName}>{ex.name}</span>
-                  </div>
+                  <div className={styles.exerciseName}>{ex.name}</div>
                   <div className={styles.exerciseDesc}>{ex.description}</div>
                   <div className={styles.exerciseMeta}>
-                    <span className={styles.tag}>LEVEL {'*'.repeat(ex.difficulty)}</span>
-                    {ex.recommend && <span className={`${styles.tag} ${styles.tagRecommend}`}>RECOMMENDED</span>}
+                    <span className={styles.difficultyBars}>
+                      {[1,2,3,4,5].map((lvl) => (
+                        <span key={lvl} className={`${styles.bar} ${lvl <= ex.difficulty ? styles.barFilled : ''}`} />
+                      ))}
+                    </span>
+                    {ex.recommend && <span className={`${styles.tag} ${styles.tagRecommend}`}>REC</span>}
                   </div>
                 </div>
+                <span className={styles.levelBadge}>Lv.{ex.difficulty}</span>
                 <button
                   className={`${styles.checkBtn} ${isSelected ? styles.checkBtnSelected : ''}`}
                   onClick={() => toggleExercise(ex.name)}
