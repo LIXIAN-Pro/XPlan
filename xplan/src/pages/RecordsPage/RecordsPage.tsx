@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '../../components/Layout/Layout';
 import { getAppData, saveAppData } from '../../utils/storage';
-import type { RecordHistoryItem, CustomRecord } from '../../types';
+import type { RecordHistoryItem } from '../../types';
 import styles from './RecordsPage.module.css';
 
 interface RecordDef {
