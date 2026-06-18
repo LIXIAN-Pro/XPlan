@@ -36,7 +36,7 @@ export default function DietPage() {
   const bmiLabel = bmiKey ? t(`diet.bmiLabels.${bmiKey}`) : '';
 
   return (
-    <Layout title={t('diet.title')}>
+    <Layout>
       <form className={styles.form} onSubmit={handleCalc}>
         <div className={styles.formRow}>
           <div className={styles.inputGroup}>

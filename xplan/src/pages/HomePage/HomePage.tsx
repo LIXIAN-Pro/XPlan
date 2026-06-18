@@ -29,7 +29,7 @@ export default function HomePage() {
   };
 
   return (
-    <Layout title={t('home.title')}>
+    <Layout>
       <div className={styles.cards}>
         {Object.entries(plans).map(([key, plan]) => (
           <div key={key} className={styles.card} onClick={() => setActivePlan(key)}>

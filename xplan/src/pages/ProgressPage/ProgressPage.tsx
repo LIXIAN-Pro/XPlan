@@ -20,7 +20,7 @@ export default function ProgressPage() {
   };
 
   return (
-    <Layout title={t('progress.title')} onBack={() => navigate('/me')}>
+    <Layout onBack={() => navigate('/me')}>
       <Calendar records={records} onDayClick={(dateStr) => setSelectedDate(dateStr)} />
 
       {entries.length > 0 && (

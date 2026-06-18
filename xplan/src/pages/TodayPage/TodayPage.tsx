@@ -46,7 +46,7 @@ export default function TodayPage() {
   };
 
   return (
-    <Layout title={t('today.title')}>
+    <Layout>
       <div className={styles.dateDisplay}><div className={styles.dateLabel}>{dayName}</div><div className={styles.dateValue}>{dateStr}</div></div>
       <div className={styles.section}>
         <h2 className={styles.sectionTitle}>{t('today.strength')}</h2>

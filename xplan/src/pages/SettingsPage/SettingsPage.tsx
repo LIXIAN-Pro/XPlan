@@ -25,7 +25,7 @@ export default function SettingsPage() {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <Layout title={t('nav.settings')} onBack={() => navigate(-1)}>
+    <Layout onBack={() => navigate(-1)}>
       <div className={styles.section}>
         <h2 className={styles.sectionTitle}>{t('me.theme')}</h2>
         <div className={styles.optionRow}>

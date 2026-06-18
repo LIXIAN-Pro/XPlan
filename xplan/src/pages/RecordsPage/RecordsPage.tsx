@@ -23,7 +23,7 @@ export default function RecordsPage() {
   };
 
   return (
-    <Layout title={t('records.title')} onBack={() => navigate('/me')}>
+    <Layout onBack={() => navigate('/me')}>
       <div className={styles.form}>
         <div className={styles.inputGroup}>
           <label className={styles.inputLabel}>{t('records.bench')}</label>

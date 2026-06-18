@@ -25,7 +25,7 @@ export default function PlanPage() {
 
   if (!record || exercises.length === 0) {
     return (
-      <Layout title={t('plan.title')} onBack={() => navigate('/today')}>
+      <Layout onBack={() => navigate('/today')}>
         <div className={styles.emptyState}>
           <p className={styles.emptyText}>
             {t('plan.empty')}<br />
@@ -66,7 +66,7 @@ export default function PlanPage() {
     .replace('{total}', String(exercises.length));
 
   return (
-    <Layout title={t('plan.title')} onBack={() => navigate('/today')}>
+    <Layout onBack={() => navigate('/today')}>
 
       <CountdownTimer onComplete={() => setTimerDone(true)} />
       {timerDone && <div className={styles.timerDoneNote}>REST COMPLETE</div>}

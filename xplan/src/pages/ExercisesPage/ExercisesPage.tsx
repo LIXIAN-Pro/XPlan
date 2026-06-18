@@ -57,7 +57,7 @@ export default function ExercisesPage() {
   };
 
   return (
-    <Layout title={t('exercises.title')}>
+    <Layout>
       <div className={styles.guideBanner}>
         <p className={styles.guideText}>{t('exercises.guide')}</p>
       </div>
