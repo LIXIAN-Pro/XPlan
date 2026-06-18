@@ -16,7 +16,7 @@ export default function ExercisesPage() {
   const [myExercises, setMyExercises] = useState<MyExercises>(getAppData().myExercises);
   const [detailEx, setDetailEx] = useState<Exercise | null>(null);
   const [showSelectedOnly, setShowSelectedOnly] = useState(true);
-  const [openParts, setOpenParts] = useState<Set<BodyPart>>(new Set(['chest']));
+  const [openParts, setOpenParts] = useState<Set<BodyPart>>(new Set());
 
   useEffect(() => {
     const data = getAppData();
@@ -70,8 +70,6 @@ export default function ExercisesPage() {
     const exs = getDisplayExercises(p);
     return exs.length > 0;
   });
-  const hasAnySelected = PART_ORDER.some((p) => myExercises[p].length > 0);
-
   return (
     <Layout>
       <div className={styles.guideBanner}>
@@ -160,7 +158,7 @@ export default function ExercisesPage() {
         </div>
       )}
 
-      {showSelectedOnly && hasAnySelected && (
+      {showSelectedOnly && (
         <button className={styles.fabAdd} onClick={() => setShowSelectedOnly(false)}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <line x1="12" y1="5" x2="12" y2="19" />

@@ -26,11 +26,19 @@ export interface RecordHistoryItem {
   date: string; // YYYY-MM-DD
 }
 
+export interface CustomRecord {
+  name: string;
+  unit: string; // 'kg' | '个' | '次' | '分钟' etc.
+  history: RecordHistoryItem[];
+}
+
 export interface PersonalRecords {
   benchPress: RecordHistoryItem[];
   squat: RecordHistoryItem[];
   deadlift: RecordHistoryItem[];
-  bodyWeight: string; // for ratio calculation
+  pullUps: RecordHistoryItem[];
+  bodyWeight: string;
+  customRecords: CustomRecord[];
 }
 
 export interface UserData {

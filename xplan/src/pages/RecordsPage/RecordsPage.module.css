@@ -1,11 +1,11 @@
 .bwRow {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 14px;
   background: var(--surface-high);
   border: 0.5px solid var(--border);
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: 3px;
 }
 
@@ -20,27 +20,25 @@
   flex: 1;
   background: none;
   border: none;
-  padding: 4px 0;
+  padding: 2px 0;
   font-size: var(--text-sm);
   color: var(--text);
   min-width: 0;
 }
 
-.bwInput:focus {
-  outline: none;
-}
+.bwInput:focus { outline: none; }
 
 .bwUnit {
   font-size: var(--text-xs);
   color: var(--text-tertiary);
 }
 
-/* Card */
+/* Card — compact */
 .card {
   background: var(--surface-high);
   border: 0.5px solid var(--border);
-  padding: 18px 16px;
-  margin-bottom: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
   border-radius: 3px;
 }
 
@@ -48,45 +46,50 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .cardLabel {
   font-size: var(--text-sm);
   font-weight: var(--font-bold);
   color: var(--text);
-  letter-spacing: 2px;
+  letter-spacing: 1px;
 }
 
 .cardRatio {
-  font-size: var(--text-xs);
+  font-size: 11px;
   color: var(--accent);
-  font-weight: var(--font-semibold);
+  font-weight: var(--font-medium);
   background: var(--accent-dim);
-  padding: 2px 8px;
+  padding: 1px 8px;
   border-radius: 3px;
 }
 
+.cardUnit {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
 .cardValue {
-  font-size: 40px;
+  font-size: 32px;
   font-weight: var(--font-bold);
   color: var(--accent);
-  letter-spacing: -0.03em;
-  padding: 6px 0 8px;
+  letter-spacing: -0.02em;
+  padding: 2px 0 8px;
   cursor: pointer;
 }
 
 .cardPlaceholder {
   color: var(--text-tertiary);
-  font-size: 24px;
+  font-size: 18px;
   font-weight: var(--font-normal);
 }
 
 /* Edit */
 .editRow {
   display: flex;
-  gap: 8px;
-  padding: 8px 0 16px;
+  gap: 6px;
+  padding: 4px 0 10px;
   align-items: center;
 }
 
@@ -94,8 +97,8 @@
   flex: 1;
   background: var(--bg);
   border: 1px solid var(--accent);
-  padding: 10px 12px;
-  font-size: 20px;
+  padding: 8px 10px;
+  font-size: 18px;
   font-weight: var(--font-bold);
   color: var(--accent);
   border-radius: 3px;
@@ -103,78 +106,118 @@
 }
 
 .editSave {
-  padding: 11px 18px;
+  padding: 9px 14px;
   background: var(--accent);
   color: var(--text-inverse);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: var(--font-semibold);
   border-radius: 3px;
 }
 
 .editCancel {
-  padding: 11px 14px;
+  padding: 9px 12px;
   background: var(--bg-raised);
   border: 0.5px solid var(--border);
   color: var(--text-secondary);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   border-radius: 3px;
 }
 
-/* History toggle */
 .historyToggle {
   display: block;
   width: 100%;
   text-align: center;
-  padding: 8px 0;
-  font-size: var(--text-xs);
+  padding: 6px 0;
+  font-size: 11px;
   color: var(--text-tertiary);
   background: none;
   border: none;
   border-top: 0.5px solid var(--border);
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
-/* History */
 .historyList {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px 0;
+  gap: 1px;
+  padding: 4px 0;
 }
 
 .historyItem {
   display: flex;
   justify-content: space-between;
-  padding: 4px 0;
-  opacity: 0.6;
+  padding: 2px 0;
+  opacity: 0.55;
 }
 
-.historyItemLatest {
-  opacity: 1;
-}
+.historyItemLatest { opacity: 1; }
 
 .historyVal {
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: var(--font-medium);
   color: var(--text-secondary);
 }
 
 .historyDate {
-  font-size: var(--text-xs);
+  font-size: 10px;
   color: var(--text-tertiary);
 }
 
 .recordMeta {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   align-items: center;
-  padding-top: 8px;
+  padding-top: 6px;
   border-top: 0.5px solid var(--border);
-  font-size: var(--text-xs);
+  font-size: 11px;
   color: var(--text-tertiary);
 }
 
 .progressUp {
   color: var(--success);
   font-weight: var(--font-semibold);
+}
+
+/* Add custom */
+.addBtn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-tertiary);
+  background: none;
+  border: 0.5px dashed var(--border);
+  border-radius: 3px;
+  margin-top: 4px;
+}
+
+.addForm {
+  display: flex;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--surface-high);
+  border: 0.5px solid var(--accent);
+  border-radius: 3px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.addInput {
+  flex: 1;
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  padding: 8px 10px;
+  font-size: var(--text-sm);
+  color: var(--text);
+  border-radius: 3px;
+}
+
+.addSelect {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  padding: 8px 6px;
+  font-size: var(--text-xs);
+  color: var(--text);
+  border-radius: 3px;
 }

@@ -31,7 +31,9 @@ const defaultPersonalRecords: PersonalRecords = {
   benchPress: [],
   squat: [],
   deadlift: [],
+  pullUps: [],
   bodyWeight: '',
+  customRecords: [],
 };
 
 function migrateRecords(data: AppData): AppData {
@@ -39,7 +41,7 @@ function migrateRecords(data: AppData): AppData {
   if (!pr || typeof pr !== 'object') return data;
   const fixed = { ...data.personalRecords };
   let changed = false;
-  for (const key of ['benchPress', 'squat', 'deadlift'] as const) {
+  for (const key of ['benchPress', 'squat', 'deadlift', 'pullUps'] as const) {
     const val = (fixed as Record<string, unknown>)[key];
     if (typeof val === 'string') {
       changed = true;
@@ -56,6 +58,10 @@ function migrateRecords(data: AppData): AppData {
   }
   if (typeof fixed.bodyWeight !== 'string') {
     (fixed as Record<string, unknown>).bodyWeight = '';
+    changed = true;
+  }
+  if (!Array.isArray((fixed as Record<string, unknown>).customRecords)) {
+    (fixed as Record<string, unknown>).customRecords = [];
     changed = true;
   }
   return changed ? { ...data, personalRecords: fixed as AppData['personalRecords'] } : data;

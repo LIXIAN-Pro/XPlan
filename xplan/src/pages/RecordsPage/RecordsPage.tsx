@@ -2,25 +2,36 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '../../components/Layout/Layout';
 import { getAppData, saveAppData } from '../../utils/storage';
-import type { RecordHistoryItem } from '../../types';
+import type { RecordHistoryItem, CustomRecord } from '../../types';
 import styles from './RecordsPage.module.css';
 
-type LiftKey = 'benchPress' | 'squat' | 'deadlift';
+type BuiltInKey = 'benchPress' | 'squat' | 'deadlift' | 'pullUps';
 
-const LIFTS: { key: LiftKey; label: string }[] = [
-  { key: 'benchPress', label: '卧推' },
-  { key: 'squat', label: '深蹲' },
-  { key: 'deadlift', label: '硬拉' },
+interface RecordDef {
+  key: string;
+  label: string;
+  unit: string;
+  isWeight: boolean;
+}
+
+const BUILT_IN: RecordDef[] = [
+  { key: 'benchPress', label: '卧推', unit: 'kg', isWeight: true },
+  { key: 'squat', label: '深蹲', unit: 'kg', isWeight: true },
+  { key: 'deadlift', label: '硬拉', unit: 'kg', isWeight: true },
+  { key: 'pullUps', label: '引体向上', unit: '个', isWeight: false },
 ];
 
 export default function RecordsPage() {
   const navigate = useNavigate();
   const data = getAppData();
   const [records, setRecords] = useState(data.personalRecords);
-  const [editing, setEditing] = useState<LiftKey | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
   const [editValue, setEditValue] = useState('');
   const [bodyWeight, setBodyWeight] = useState(records.bodyWeight || '');
   const [showHistory, setShowHistory] = useState<Set<string>>(new Set());
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [newUnit, setNewUnit] = useState('kg');
 
   const parseNum = (val: string): number => {
     const cleaned = val.replace(/[^0-9.]/g, '');
@@ -28,29 +39,50 @@ export default function RecordsPage() {
   };
 
   const bw = parseNum(bodyWeight);
-  const ratio = (val: string): string => {
+  const ratioText = (val: string): string => {
     if (!bw || bw <= 0) return '';
     const n = parseNum(val);
     if (!n) return '';
-    return (n / bw).toFixed(1) + 'x';
+    return (n / bw).toFixed(1) + '倍';
   };
 
-  const current = (key: LiftKey): RecordHistoryItem | null => {
-    const arr = records[key];
+  const getHistory = (def: RecordDef): RecordHistoryItem[] => {
+    if (BUILT_IN.some((b) => b.key === def.key)) {
+      return (records as Record<string, RecordHistoryItem[]>)[def.key] || [];
+    }
+    const custom = records.customRecords.find((c) => c.name === def.key);
+    return custom?.history || [];
+  };
+
+  const current = (def: RecordDef): RecordHistoryItem | null => {
+    const arr = getHistory(def);
     return arr.length > 0 ? arr[arr.length - 1] : null;
   };
 
-  const startEdit = (key: LiftKey) => {
-    const cur = current(key);
+  const startEdit = (def: RecordDef) => {
+    const cur = current(def);
     setEditValue(cur?.value || '');
-    setEditing(key);
+    setEditing(def.key);
   };
 
-  const saveEdit = (key: LiftKey) => {
+  const saveEdit = (def: RecordDef) => {
     if (!editValue.trim()) return;
     const date = new Date().toISOString().slice(0, 10);
-    const newHistory = [...records[key], { value: editValue, date }];
-    const updated = { ...records, [key]: newHistory };
+    const entry = { value: editValue, date };
+    const updated = { ...records };
+
+    if (BUILT_IN.some((b) => b.key === def.key)) {
+      const arr = getHistory(def);
+      (updated as Record<string, unknown>)[def.key] = [...arr, entry];
+    } else {
+      const idx = updated.customRecords.findIndex((c) => c.name === def.key);
+      if (idx >= 0) {
+        const newCustom = [...updated.customRecords];
+        newCustom[idx] = { ...newCustom[idx], history: [...newCustom[idx].history, entry] };
+        updated.customRecords = newCustom;
+      }
+    }
+
     setRecords(updated);
     const d = getAppData();
     d.personalRecords = updated;
@@ -68,6 +100,18 @@ export default function RecordsPage() {
     });
   };
 
+  const addCustomRecord = () => {
+    if (!newName.trim()) return;
+    const updated = { ...records };
+    updated.customRecords = [...updated.customRecords, { name: newName, unit: newUnit, history: [] }];
+    setRecords(updated);
+    const d = getAppData();
+    d.personalRecords = updated;
+    saveAppData(d);
+    setNewName('');
+    setShowAddForm(false);
+  };
+
   const toggleHistory = (key: string) => {
     setShowHistory((prev) => {
       const next = new Set(prev);
@@ -77,14 +121,24 @@ export default function RecordsPage() {
     });
   };
 
-  const progress = (key: LiftKey): number | null => {
-    const arr = records[key];
+  const progress = (def: RecordDef): number | null => {
+    const arr = getHistory(def);
     if (arr.length < 2) return null;
     const first = parseNum(arr[0].value);
     const last = parseNum(arr[arr.length - 1].value);
     if (last > first) return last - first;
     return null;
   };
+
+  const allDefs: RecordDef[] = [
+    ...BUILT_IN,
+    ...records.customRecords.map((c) => ({
+      key: c.name,
+      label: c.name,
+      unit: c.unit,
+      isWeight: false,
+    })),
+  ];
 
   return (
     <Layout onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/home'); }}>
@@ -102,21 +156,22 @@ export default function RecordsPage() {
         <span className={styles.bwUnit}>KG</span>
       </div>
 
-      {LIFTS.map(({ key, label }) => {
-        const cur = current(key);
-        const r = cur ? ratio(cur.value) : '';
-        const history = records[key];
-        const prog = progress(key);
-        const historyOpen = showHistory.has(key);
+      {allDefs.map((def) => {
+        const cur = current(def);
+        const r = def.isWeight && cur ? ratioText(cur.value) : '';
+        const history = getHistory(def);
+        const prog = progress(def);
+        const historyOpen = showHistory.has(def.key);
 
         return (
-          <div key={key} className={styles.card}>
+          <div key={def.key} className={styles.card}>
             <div className={styles.cardHeader}>
-              <span className={styles.cardLabel}>{label}</span>
-              {r && <span className={styles.cardRatio}>{r}x</span>}
+              <span className={styles.cardLabel}>{def.label}</span>
+              {r && <span className={styles.cardRatio}>自身体重: {r}</span>}
+              {!def.isWeight && cur && <span className={styles.cardUnit}>{def.unit}</span>}
             </div>
 
-            {editing === key ? (
+            {editing === def.key ? (
               <div className={styles.editRow}>
                 <input
                   className={styles.editInput}
@@ -124,29 +179,26 @@ export default function RecordsPage() {
                   inputMode="decimal"
                   value={editValue}
                   onChange={(e) => setEditValue(e.target.value)}
-                  placeholder="如 100kg"
+                  placeholder={`如 100${def.unit}`}
                   autoFocus
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter') saveEdit(key);
+                    if (e.key === 'Enter') saveEdit(def);
                     if (e.key === 'Escape') setEditing(null);
                   }}
                 />
-                <button className={styles.editSave} onClick={() => saveEdit(key)}>保存</button>
+                <button className={styles.editSave} onClick={() => saveEdit(def)}>保存</button>
                 <button className={styles.editCancel} onClick={() => setEditing(null)}>取消</button>
               </div>
             ) : (
-              <div className={styles.cardValue} onClick={() => startEdit(key)}>
+              <div className={styles.cardValue} onClick={() => startEdit(def)}>
                 {cur ? cur.value : <span className={styles.cardPlaceholder}>点击录入</span>}
               </div>
             )}
 
             {history.length > 1 && (
               <>
-                <button
-                  className={styles.historyToggle}
-                  onClick={() => toggleHistory(key)}
-                >
-                  历史记录 ({history.length}) {historyOpen ? '收起' : '展开'}
+                <button className={styles.historyToggle} onClick={() => toggleHistory(def.key)}>
+                  历史 ({history.length}) {historyOpen ? '收起' : '展开'}
                 </button>
                 {historyOpen && (
                   <div className={styles.historyList}>
@@ -161,17 +213,39 @@ export default function RecordsPage() {
               </>
             )}
 
-            {history.length > 1 && (
+            {prog !== null && (
               <div className={styles.recordMeta}>
-                {prog !== null && (
-                  <span className={styles.progressUp}>进步 +{prog}kg</span>
-                )}
-                <span>共 {history.length} 次</span>
+                <span className={styles.progressUp}>+{prog}{def.unit}</span>
+                <span>{history.length} 次</span>
               </div>
             )}
           </div>
         );
       })}
+
+      {showAddForm ? (
+        <div className={styles.addForm}>
+          <input
+            className={styles.addInput}
+            placeholder="项目名称"
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && addCustomRecord()}
+          />
+          <select className={styles.addSelect} value={newUnit} onChange={(e) => setNewUnit(e.target.value)}>
+            <option value="kg">kg</option>
+            <option value="个">个</option>
+            <option value="次">次</option>
+            <option value="分钟">分钟</option>
+          </select>
+          <button className={styles.editSave} onClick={addCustomRecord}>添加</button>
+          <button className={styles.editCancel} onClick={() => setShowAddForm(false)}>取消</button>
+        </div>
+      ) : (
+        <button className={styles.addBtn} onClick={() => setShowAddForm(true)}>
+          + 自定义项目
+        </button>
+      )}
     </Layout>
   );
 }
