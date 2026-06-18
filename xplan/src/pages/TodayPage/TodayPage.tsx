@@ -107,7 +107,12 @@ export default function TodayPage() {
       timestamp: new Date().toISOString(),
     };
     saveAppData(d);
-    navigate('/plan');
+    const hasStrength = selectedIds.length > 0 && allPartsHaveExercises;
+    if (!hasStrength && selectedCardio) {
+      navigate('/cardio-timer');
+    } else if (hasStrength) {
+      navigate('/plan');
+    }
   };
 
   const selectedLabels = selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.label || id);
