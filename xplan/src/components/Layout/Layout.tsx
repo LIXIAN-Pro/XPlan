@@ -4,12 +4,11 @@ import BottomBar from '../BottomBar/BottomBar';
 import styles from './Layout.module.css';
 
 interface LayoutProps {
-  title?: string;
   children: ReactNode;
   onBack?: () => void;
 }
 
-export default function Layout({ title, children, onBack }: LayoutProps) {
+export default function Layout({ children, onBack }: LayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
