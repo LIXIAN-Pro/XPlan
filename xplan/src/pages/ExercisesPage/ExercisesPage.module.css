@@ -242,6 +242,24 @@
   border-radius: 3px;
 }
 
+.fabAdd {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  margin-left: 155px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  box-shadow: var(--shadow-md);
+  z-index: 50;
+}
+
 /* Empty saved state */
 .emptyState {
   text-align: center;

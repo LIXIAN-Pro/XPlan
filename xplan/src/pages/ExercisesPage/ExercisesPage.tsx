@@ -7,7 +7,7 @@ import type { BodyPart, Exercise, MyExercises } from '../../types';
 import styles from './ExercisesPage.module.css';
 
 const PART_LABELS: Record<BodyPart, string> = {
-  chest: 'CHEST', back: 'BACK', shoulder: 'SHOULDER', leg: 'LEG', arm: 'ARM', abs: 'ABS', core: 'CORE',
+  chest: '胸部', back: '背部', shoulder: '肩部', leg: '腿部', arm: '手臂', abs: '腹部', core: '核心',
 };
 const PART_ORDER: BodyPart[] = ['chest', 'back', 'shoulder', 'leg', 'arm', 'abs', 'core'];
 
@@ -76,16 +76,16 @@ export default function ExercisesPage() {
 
       <div className={styles.toolbar}>
         <button
-          className={`${styles.toolBtn} ${!showSelectedOnly ? styles.toolBtnActive : ''}`}
-          onClick={() => setShowSelectedOnly(false)}
-        >
-          ALL
-        </button>
-        <button
           className={`${styles.toolBtn} ${showSelectedOnly ? styles.toolBtnActive : ''}`}
           onClick={() => setShowSelectedOnly(true)}
         >
           MY EXERCISES ({selectedNames.length})
+        </button>
+        <button
+          className={`${styles.toolBtn} ${!showSelectedOnly ? styles.toolBtnActive : ''}`}
+          onClick={() => setShowSelectedOnly(false)}
+        >
+          ALL
         </button>
       </div>
 
@@ -126,6 +126,15 @@ export default function ExercisesPage() {
             );
           })}
         </div>
+      )}
+
+      {showSelectedOnly && (
+        <button className={styles.fabAdd} onClick={() => setShowSelectedOnly(false)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
       )}
 
       {detailEx && (
