@@ -60,7 +60,7 @@
   },
   "exercises": {
     "title": "训练动作",
-    "guide": "请为每个部位选择 3-5 个训练动作。已选择的动作将出现在训练打卡清单中。",
+    "guide": "请为每个部位选择 3-5 个你常练的训练动作。",
     "parts": { "chest": "胸", "back": "背", "shoulder": "肩", "leg": "腿", "arm": "手臂", "abs": "腹", "core": "核心" },
     "difficulty": "难度",
     "recommended": "推荐"

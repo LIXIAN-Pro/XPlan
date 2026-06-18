@@ -11,7 +11,8 @@ const PART_ITEMS: { part: BodyPart; label: string }[] = [
   { part: 'chest', label: '胸部' },
   { part: 'back', label: '背部' },
   { part: 'shoulder', label: '肩部' },
-  { part: 'arm', label: '手臂' },
+  { part: 'arm', label: '肱二头' },
+  { part: 'arm', label: '肱三头' },
   { part: 'abs', label: '腹部' },
   { part: 'core', label: '核心' },
   { part: 'leg', label: '腿部' },
@@ -38,6 +39,8 @@ export default function TodayPage() {
   const { t, ta } = useLanguage();
   const [selectedParts, setSelectedParts] = useState<BodyPart[]>([]);
   const [selectedCardio, setSelectedCardio] = useState<string>('');
+  const [showPartModal, setShowPartModal] = useState(false);
+  const [showCardioModal, setShowCardioModal] = useState(false);
   const navigate = useNavigate();
 
   const togglePart = (part: BodyPart) => {
@@ -57,9 +60,10 @@ export default function TodayPage() {
   const handleApply = () => {
     if (!canStart) return;
     const appData = getAppData();
-    const exs = selectedParts.flatMap((part) => appData.myExercises[part] || []);
+    const uniqueParts = [...new Set(selectedParts)];
+    const exs = uniqueParts.flatMap((part) => appData.myExercises[part] || []);
     appData.trainingRecords[dateStr] = {
-      parts: selectedParts,
+      parts: uniqueParts,
       exercises: exs,
       cardio: selectedCardio || undefined,
       completed: false,
@@ -69,6 +73,8 @@ export default function TodayPage() {
     navigate('/plan');
   };
 
+  const partLabel = (p: BodyPart) => PART_ITEMS.find((i) => i.part === p)?.label || p;
+
   return (
     <Layout>
       <div className={styles.scrollArea}>
@@ -76,43 +82,87 @@ export default function TodayPage() {
           <span className={styles.dateDisplay}>{dateDisplay}</span>
         </div>
 
-        <div className={styles.section}>
-          <h2 className={styles.sectionTitle}>{t('today.strength')}</h2>
-          <div className={styles.partGrid}>
-            {PART_ITEMS.map(({ part, label }) => {
-              const checked = selectedParts.includes(part);
-              return (
-                <button
-                  key={part}
-                  className={`${styles.partItem} ${checked ? styles.partItemActive : ''}`}
-                  onClick={() => togglePart(part)}
-                >
-                  {label}
+        {/* Strength section */}
+        <div className={styles.sectionBox}>
+          <h2 className={styles.sectionTitle}>选择你今天的训练部位</h2>
+          {selectedParts.length > 0 && (
+            <div className={styles.chipRow}>
+              {[...new Set(selectedParts.map((p) => p))].map((part) => (
+                <button key={part} className={styles.chip} onClick={() => togglePart(part)}>
+                  {partLabel(part)} &times;
                 </button>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
+          <button className={styles.addBtn} onClick={() => setShowPartModal(true)}>
+            + 添加训练部位
+          </button>
         </div>
 
-        <div className={styles.section}>
-          <h2 className={styles.sectionTitle}>{t('today.cardio')}</h2>
-          <div className={styles.cardioGrid}>
-            {cardioOptions.map((c) => {
-              const checked = selectedCardio === c;
-              return (
-                <button
-                  key={c}
-                  className={`${styles.cardioItem} ${checked ? styles.cardioItemActive : ''}`}
-                  onClick={() => setSelectedCardio(checked ? '' : c)}
-                >
-                  <span className={styles.cardioIcon}>{cardioIcons[c] || null}</span>
-                  <span className={styles.cardioLabel}>{c}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Cardio section */}
+        <div className={styles.sectionBox}>
+          <h2 className={styles.sectionTitle}>选择你今天的有氧运动</h2>
+          {selectedCardio && (
+            <div className={styles.chipRow}>
+              <button className={styles.chip} onClick={() => setSelectedCardio('')}>
+                {selectedCardio} &times;
+              </button>
+            </div>
+          )}
+          <button className={styles.addBtn} onClick={() => setShowCardioModal(true)}>
+            + 添加有氧运动
+          </button>
         </div>
       </div>
+
+      {/* Part modal */}
+      {showPartModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowPartModal(false)}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <h3 className={styles.modalTitle}>选择训练部位</h3>
+            <div className={styles.partGrid}>
+              {PART_ITEMS.map(({ part, label }) => {
+                const checked = selectedParts.includes(part);
+                return (
+                  <button
+                    key={label}
+                    className={`${styles.partItem} ${checked ? styles.partItemActive : ''}`}
+                    onClick={() => togglePart(part)}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            <button className={styles.modalDone} onClick={() => setShowPartModal(false)}>完成</button>
+          </div>
+        </div>
+      )}
+
+      {/* Cardio modal */}
+      {showCardioModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowCardioModal(false)}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <h3 className={styles.modalTitle}>选择有氧运动</h3>
+            <div className={styles.cardioGrid}>
+              {cardioOptions.map((c) => {
+                const checked = selectedCardio === c;
+                return (
+                  <button
+                    key={c}
+                    className={`${styles.cardioItem} ${checked ? styles.cardioItemActive : ''}`}
+                    onClick={() => setSelectedCardio(checked ? '' : c)}
+                  >
+                    <span className={styles.cardioIcon}>{cardioIcons[c] || null}</span>
+                    <span className={styles.cardioLabel}>{c}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <button className={styles.modalDone} onClick={() => setShowCardioModal(false)}>完成</button>
+          </div>
+        </div>
+      )}
 
       <div className={styles.btnBar}>
         <button
