@@ -15,7 +15,7 @@ export default function ExercisesPage() {
   const { t } = useLanguage();
   const [myExercises, setMyExercises] = useState<MyExercises>(getAppData().myExercises);
   const [detailEx, setDetailEx] = useState<Exercise | null>(null);
-  const [showSelectedOnly, setShowSelectedOnly] = useState(false);
+  const [showSelectedOnly, setShowSelectedOnly] = useState(true);
   const [openParts, setOpenParts] = useState<Set<BodyPart>>(new Set(['chest']));
 
   useEffect(() => {

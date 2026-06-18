@@ -28,7 +28,9 @@ export default function TodayPage() {
   const d = String(today.getDate()).padStart(2, '0');
   const dateStr = `${y}-${m}-${d}`;
   const dayNames = ta('today.days');
-  const dayName = dayNames[today.getDay()] || '';
+  const dayIdx = today.getDay();
+  const dayName = dayNames[dayIdx] || '';
+  const dateDisplay = `${y}年${m}月${d}日 周${dayName}`;
 
   const canStart = selectedParts.length > 0 || selectedCardio !== '';
 
@@ -46,8 +48,7 @@ export default function TodayPage() {
     <Layout>
       <div className={styles.scrollArea}>
         <div className={styles.dateRow}>
-          <span className={styles.weekday}>{dayName}</span>
-          <span className={styles.dateFull}>{y} / {m} / {d}</span>
+          <span className={styles.dateDisplay}>{dateDisplay}</span>
         </div>
 
         <div className={styles.section}>
@@ -61,14 +62,7 @@ export default function TodayPage() {
                   className={`${styles.selectItem} ${checked ? styles.selectItemActive : ''}`}
                   onClick={() => togglePart(part)}
                 >
-                  <span className={styles.selectCheck}>
-                    {checked ? (
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    ) : (
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/></svg>
-                    )}
-                  </span>
-                  <span className={styles.selectLabel}>{PART_LABELS[part]}</span>
+                  {PART_LABELS[part]}
                 </button>
               );
             })}
@@ -86,14 +80,7 @@ export default function TodayPage() {
                   className={`${styles.selectItem} ${checked ? styles.selectItemActive : ''}`}
                   onClick={() => setSelectedCardio(checked ? '' : c)}
                 >
-                  <span className={styles.selectCheck}>
-                    {checked ? (
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    ) : (
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/></svg>
-                    )}
-                  </span>
-                  <span className={styles.selectLabel}>{c}</span>
+                  {c}
                 </button>
               );
             })}

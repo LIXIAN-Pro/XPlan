@@ -3,24 +3,14 @@
 }
 
 .dateRow {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
   padding: 8px 0 16px;
 }
 
-.weekday {
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  color: var(--text-tertiary);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-.dateFull {
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
-  letter-spacing: 1px;
+.dateDisplay {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--accent);
+  letter-spacing: 0.03em;
 }
 
 .section {
@@ -45,42 +35,23 @@
 }
 
 .selectItem {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 10px;
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
-  background: none;
+  background: var(--bg-raised);
   border: none;
   color: var(--text-secondary);
   letter-spacing: 0.02em;
-  width: 100%;
   text-align: left;
   border-radius: 3px;
 }
 
 .selectItemActive {
-  color: var(--text);
-  background: var(--accent-dim);
-}
-
-.selectCheck {
-  width: 20px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--text-tertiary);
-}
-
-.selectItemActive .selectCheck {
-  color: var(--accent);
-}
-
-.selectLabel {
-  flex: 1;
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: var(--font-semibold);
 }
 
 .btnBar {
