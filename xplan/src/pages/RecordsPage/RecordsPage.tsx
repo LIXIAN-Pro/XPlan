@@ -5,8 +5,6 @@ import { getAppData, saveAppData } from '../../utils/storage';
 import type { RecordHistoryItem, CustomRecord } from '../../types';
 import styles from './RecordsPage.module.css';
 
-type BuiltInKey = 'benchPress' | 'squat' | 'deadlift' | 'pullUps';
-
 interface RecordDef {
   key: string;
   label: string;
@@ -48,7 +46,7 @@ export default function RecordsPage() {
 
   const getHistory = (def: RecordDef): RecordHistoryItem[] => {
     if (BUILT_IN.some((b) => b.key === def.key)) {
-      return (records as Record<string, RecordHistoryItem[]>)[def.key] || [];
+      return (records as unknown as Record<string, RecordHistoryItem[]>)[def.key] || [];
     }
     const custom = records.customRecords.find((c) => c.name === def.key);
     return custom?.history || [];
