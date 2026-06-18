@@ -65,17 +65,17 @@ export default function HomePage() {
   return (
     <Layout>
       <div className={styles.cards}>
+        <div className={`${styles.card} ${styles.guideCard}`} onClick={() => setShowGuide(true)}>
+          <h2 className={styles.cardTitle}>{TRAINING_GUIDE.title}</h2>
+          <p className={styles.cardDesc}>{TRAINING_GUIDE.desc}</p>
+        </div>
+
         {Object.entries(plans).map(([key, plan]) => (
           <div key={key} className={styles.card} onClick={() => setActivePlan(key)}>
             <h2 className={styles.cardTitle}>{plan.title}</h2>
             <p className={styles.cardDesc}>{plan.desc}</p>
           </div>
         ))}
-
-        <div className={`${styles.card} ${styles.guideCard}`} onClick={() => setShowGuide(true)}>
-          <h2 className={styles.cardTitle}>{TRAINING_GUIDE.title}</h2>
-          <p className={styles.cardDesc}>{TRAINING_GUIDE.desc}</p>
-        </div>
       </div>
 
       {/* Plan modal — centered */}

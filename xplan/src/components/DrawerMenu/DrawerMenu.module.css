@@ -3,7 +3,7 @@
 }
 .drawer {
   position: fixed; top: 0; left: 0; bottom: 0;
-  width: 200px; max-width: 72vw;
+  width: 170px; max-width: 65vw;
   background: #060606; z-index: 201;
   transform: translateX(-100%);
   transition: transform 0.2s ease;
