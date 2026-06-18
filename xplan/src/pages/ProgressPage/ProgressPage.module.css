@@ -46,3 +46,8 @@
 .historyPending {
   opacity: 0.5;
 }
+
+.historyItemHighlight {
+  border-left-color: var(--accent);
+  box-shadow: var(--shadow-glow);
+}

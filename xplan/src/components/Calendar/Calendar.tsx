@@ -5,9 +5,14 @@ import styles from './Calendar.module.css';
 
 interface CalendarProps {
   records: TrainingRecords;
+  onDayClick?: (dateStr: string) => void;
 }
 
-export default function Calendar({ records }: CalendarProps) {
+const PART_SHORT: Record<string, string> = {
+  chest: '胸', back: '背', shoulder: '肩', leg: '腿', arm: '手臂', abs: '腹', core: '核心',
+};
+
+export default function Calendar({ records, onDayClick }: CalendarProps) {
   const { ta } = useLanguage();
   const [viewDate, setViewDate] = useState(new Date());
   const year = viewDate.getFullYear();
@@ -39,14 +44,16 @@ export default function Calendar({ records }: CalendarProps) {
     cells.push(
       <div
         key={d}
-        className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isToday ? styles.dayToday : ''}`}
+        className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isToday ? styles.dayToday : ''} ${hasTraining && onDayClick ? styles.dayClickable : ''}`}
+        onClick={hasTraining && onDayClick ? () => onDayClick(dateStr) : undefined}
       >
-        <span>{d}</span>
+        <span className={styles.dayNumber}>{d}</span>
         {hasTraining && record.parts.length > 0 && (
-          <div className={styles.dotMultiple}>
-            {record.parts.slice(0, 3).map((p) => (
-              <span key={p} className={styles.miniDot} />
+          <div className={styles.dayLabels}>
+            {record.parts.slice(0, 2).map((p) => (
+              <span key={p} className={styles.dayLabel}>{PART_SHORT[p] || p}</span>
             ))}
+            {record.parts.length > 2 && <span className={styles.dayLabelMore}>+{record.parts.length - 2}</span>}
           </div>
         )}
       </div>
