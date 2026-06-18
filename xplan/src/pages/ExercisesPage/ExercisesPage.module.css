@@ -187,14 +187,14 @@
 }
 
 .modal {
-  width: 100%;
-  max-width: 430px;
-  max-height: 80vh;
+  width: calc(100% - 48px);
+  max-width: 360px;
+  max-height: 65vh;
   overflow-y: auto;
   background: var(--surface-high);
   box-shadow: var(--shadow-lg);
-  padding: 20px 16px 28px;
-  border-radius: 3px;
+  padding: 16px 14px 20px;
+  border-radius: 8px;
 }
 
 .modalName {

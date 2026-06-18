@@ -25,10 +25,11 @@
 
 .pageTitle {
   font-size: var(--text-md);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.02em;
+  font-weight: var(--font-bold);
+  letter-spacing: 3px;
   color: var(--accent);
   flex: 1;
+  text-align: center;
 }
 
 .headerSpacer { width: 32px; flex-shrink: 0; }

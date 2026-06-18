@@ -26,7 +26,7 @@ export default function Layout({ title, children, onBack }: LayoutProps) {
         ) : (
           <div className={styles.headerSpacer} />
         )}
-        {title && <h1 className={styles.pageTitle}>{title}</h1>}
+        <h1 className={styles.pageTitle}>XPLAN</h1>
         <button className={styles.menuBtn} onClick={() => setMenuOpen(true)} aria-label="Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="3" y1="6" x2="21" y2="6" />
