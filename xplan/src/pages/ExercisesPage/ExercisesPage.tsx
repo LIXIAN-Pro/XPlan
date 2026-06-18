@@ -1,17 +1,22 @@
 import { useState, useEffect } from 'react';
-import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
 import exercisesData from '../../data/exercises.json';
 import { getAppData, saveAppData } from '../../utils/storage';
+import { useLanguage } from '../../context/LanguageContext';
 import type { BodyPart, Exercise, MyExercises } from '../../types';
 import styles from './ExercisesPage.module.css';
 
+const PART_LABELS: Record<BodyPart, string> = {
+  chest: 'CHEST', back: 'BACK', shoulder: 'SHOULDER', leg: 'LEG', arm: 'ARM', abs: 'ABS', core: 'CORE',
+};
 const PART_ORDER: BodyPart[] = ['chest', 'back', 'shoulder', 'leg', 'arm', 'abs', 'core'];
 
 export default function ExercisesPage() {
   const { t } = useLanguage();
   const [activePart, setActivePart] = useState<BodyPart>('chest');
   const [myExercises, setMyExercises] = useState<MyExercises>(getAppData().myExercises);
+  const [detailEx, setDetailEx] = useState<Exercise | null>(null);
+  const [showSelectedOnly, setShowSelectedOnly] = useState(false);
 
   useEffect(() => {
     const data = getAppData();
@@ -19,18 +24,24 @@ export default function ExercisesPage() {
     saveAppData(data);
   }, [myExercises]);
 
-  const exercises: Exercise[] = (exercisesData as Record<BodyPart, Exercise[]>)[activePart] || [];
+  const allExercises: Exercise[] = (exercisesData as Record<BodyPart, Exercise[]>)[activePart] || [];
+  const selectedNames = myExercises[activePart];
+
+  const displayedExercises = showSelectedOnly
+    ? allExercises.filter((ex) => selectedNames.includes(ex.name))
+    : allExercises;
 
   const toggleExercise = (name: string) => {
     setMyExercises((prev) => {
-      const current = prev[activePart];
-      if (current.includes(name)) return { ...prev, [activePart]: current.filter((n) => n !== name) };
-      return { ...prev, [activePart]: [...current, name] };
+      const current = [...prev[activePart]];
+      const idx = current.indexOf(name);
+      if (idx >= 0) {
+        current.splice(idx, 1);
+      } else {
+        current.push(name);
+      }
+      return { ...prev, [activePart]: current };
     });
-  };
-
-  const getPartLabel = (part: BodyPart): string => {
-    return t(`exercises.parts.${part}`);
   };
 
   return (
@@ -38,36 +49,105 @@ export default function ExercisesPage() {
       <div className={styles.guideBanner}>
         <p className={styles.guideText}>{t('exercises.guide')}</p>
       </div>
+
       <div className={styles.partTabs}>
         {PART_ORDER.map((part) => {
           const count = myExercises[part].length;
           return (
-            <button key={part} className={`${styles.partTab} ${activePart === part ? styles.partTabActive : ''}`} onClick={() => setActivePart(part)}>
-              {getPartLabel(part)}{count > 0 && <span className={styles.badge}>{count}</span>}
+            <button
+              key={part}
+              className={`${styles.partTab} ${activePart === part ? styles.partTabActive : ''}`}
+              onClick={() => setActivePart(part)}
+            >
+              {PART_LABELS[part]}
+              {count > 0 && <span className={styles.badge}>{count}</span>}
             </button>
           );
         })}
       </div>
-      <div className={styles.exerciseList}>
-        {exercises.map((ex) => {
-          const isSelected = myExercises[activePart].includes(ex.name);
-          return (
-            <div key={ex.name} className={`${styles.exerciseCard} ${isSelected ? styles.exerciseCardSelected : ''}`}>
-              <div className={styles.exerciseInfo}>
-                <div className={styles.exerciseName}>{ex.name}</div>
-                <div className={styles.exerciseDesc}>{ex.description}</div>
-                <div className={styles.exerciseMeta}>
-                  <span className={styles.tag}>{t('exercises.difficulty')} {'*'.repeat(ex.difficulty)}</span>
-                  {ex.recommend && <span className={`${styles.tag} ${styles.tagRecommend}`}>{t('exercises.recommended')}</span>}
-                </div>
-              </div>
-              <button className={`${styles.checkBtn} ${isSelected ? styles.checkBtnSelected : ''}`} onClick={() => toggleExercise(ex.name)}>
-                <span className={isSelected ? styles.checkIconSelected : styles.checkIcon}>{isSelected ? 'X' : '+'}</span>
-              </button>
-            </div>
-          );
-        })}
+
+      <div className={styles.toolbar}>
+        <button
+          className={`${styles.toolBtn} ${!showSelectedOnly ? styles.toolBtnActive : ''}`}
+          onClick={() => setShowSelectedOnly(false)}
+        >
+          ALL
+        </button>
+        <button
+          className={`${styles.toolBtn} ${showSelectedOnly ? styles.toolBtnActive : ''}`}
+          onClick={() => setShowSelectedOnly(true)}
+        >
+          MY EXERCISES ({selectedNames.length})
+        </button>
       </div>
+
+      {displayedExercises.length === 0 ? (
+        <p className={styles.emptyState}>
+          {showSelectedOnly
+            ? 'No exercises selected yet. Switch to ALL view to add exercises.'
+            : 'No exercises found.'}
+        </p>
+      ) : (
+        <div className={styles.exerciseList}>
+          {displayedExercises.map((ex) => {
+            const isSelected = selectedNames.includes(ex.name);
+            return (
+              <div
+                key={ex.name}
+                className={`${styles.exerciseCard} ${isSelected ? styles.exerciseCardSelected : ''}`}
+              >
+                <div style={{ flex: 1, minWidth: 0 }} onClick={() => setDetailEx(ex)}>
+                  <div className={styles.exerciseHeader}>
+                    <span className={styles.exerciseName}>{ex.name}</span>
+                  </div>
+                  <div className={styles.exerciseDesc}>{ex.description}</div>
+                  <div className={styles.exerciseMeta}>
+                    <span className={styles.tag}>LEVEL {'*'.repeat(ex.difficulty)}</span>
+                    {ex.recommend && <span className={`${styles.tag} ${styles.tagRecommend}`}>RECOMMENDED</span>}
+                  </div>
+                </div>
+                <button
+                  className={`${styles.checkBtn} ${isSelected ? styles.checkBtnSelected : ''}`}
+                  onClick={() => toggleExercise(ex.name)}
+                >
+                  {isSelected ? 'X' : '+'}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {detailEx && (
+        <div className={styles.modalOverlay} onClick={() => setDetailEx(null)}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalName}>{detailEx.name}</div>
+            <div className={styles.modalDesc}>{detailEx.description}</div>
+
+            <div className={styles.modalSection}>
+              <div className={styles.modalSectionTitle}>INSTRUCTIONS</div>
+              <div className={styles.modalText}>{detailEx.instructions}</div>
+            </div>
+
+            <div className={styles.modalSection}>
+              <div className={styles.modalSectionTitle}>PRECAUTIONS</div>
+              <div className={styles.modalText}>{detailEx.precautions}</div>
+            </div>
+
+            <div className={styles.modalSection}>
+              <div className={styles.modalSectionTitle}>DETAILS</div>
+              <div className={styles.modalText}>
+                Difficulty: {'*'.repeat(detailEx.difficulty)} ({detailEx.difficulty}/5){'\n'}
+                Recommended: {detailEx.recommend ? 'Yes' : 'No'}
+              </div>
+            </div>
+
+            <button className={styles.modalCloseBtn} onClick={() => setDetailEx(null)}>
+              CLOSE
+            </button>
+          </div>
+        </div>
+      )}
     </Layout>
   );
 }

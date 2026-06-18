@@ -5,6 +5,8 @@ export interface Exercise {
   description: string;
   difficulty: number; // 1-5, higher = harder
   recommend: boolean; // recommended for beginners
+  instructions: string;
+  precautions: string;
 }
 
 export type MyExercises = Record<BodyPart, string[]>;
