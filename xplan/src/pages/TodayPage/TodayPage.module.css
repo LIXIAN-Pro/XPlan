@@ -31,7 +31,7 @@
 .selectList {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .selectItem {
@@ -40,9 +40,9 @@
   padding: 13px 14px;
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
-  background: var(--bg-raised);
-  border: none;
-  color: var(--text-secondary);
+  background: var(--surface-high);
+  border: 0.5px solid var(--border);
+  color: var(--text);
   letter-spacing: 0.02em;
   text-align: left;
   border-radius: 3px;
@@ -52,6 +52,7 @@
   background: var(--accent);
   color: var(--text-inverse);
   font-weight: var(--font-semibold);
+  border-color: var(--accent);
 }
 
 .btnBar {
@@ -61,8 +62,9 @@
   transform: translateX(-50%);
   width: 100%;
   max-width: 430px;
-  padding: 12px 20px 16px;
-  z-index: 20;
+  padding: 16px 20px 20px;
+  background: #000;
+  z-index: 50;
 }
 
 .applyBtn {
@@ -78,5 +80,5 @@
 }
 
 .applyBtnDisabled {
-  opacity: 0.3;
+  opacity: 0.35;
 }
