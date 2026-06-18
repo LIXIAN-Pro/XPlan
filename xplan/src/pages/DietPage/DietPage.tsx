@@ -121,59 +121,53 @@ export default function DietPage() {
 
       {error && <p className={styles.errorMsg}>{error}</p>}
 
-      {result && (
-        <>
-          <div className={styles.resultCard}>
-            <div className={styles.bmiRow}>
-              <span className={styles.bmiLabel}>{t('diet.bmi')}</span>
-              <span className={styles.bmiValue}>{result.bmi}</span>
-            </div>
-            <span className={styles.maintainCal}>
-              {t('diet.status')}: {bmiLabel} | {t('diet.maintain')}: {result.maintainCalories} {t('diet.unit')}
-            </span>
-          </div>
+      <div className={styles.resultCard}>
+        <div className={styles.bmiRow}>
+          <span className={styles.bmiLabel}>{t('diet.bmi')}</span>
+          <span className={styles.bmiValue}>{result ? result.bmi : '--'}</span>
+        </div>
+        <span className={styles.maintainCal}>
+          {t('diet.status')}: {result ? bmiLabel : '--'} | {t('diet.maintain')}: {result ? result.maintainCalories : '--'} {t('diet.unit')}
+        </span>
+      </div>
 
-          <div className={styles.planTabs}>
-            {PLAN_TYPES.map((key) => (
-              <button
-                key={key}
-                className={`${styles.planTab} ${activePlan === key ? styles.planTabActive : ''}`}
-                onClick={() => setActivePlan(key)}
-              >
-                {t(`diet.tabs.${key}`)}
-              </button>
-            ))}
-          </div>
+      <div className={styles.planTabs}>
+        {PLAN_TYPES.map((key) => (
+          <button
+            key={key}
+            className={`${styles.planTab} ${activePlan === key ? styles.planTabActive : ''}`}
+            onClick={() => setActivePlan(key)}
+          >
+            {t(`diet.tabs.${key}`)}
+          </button>
+        ))}
+      </div>
 
-          {plan && (
-            <div className={styles.planContent}>
-              <div className={styles.macroRow}>
-                <div className={styles.macroItem}>
-                  <span className={styles.macroValue}>{plan.calories}</span>
-                  <span className={styles.macroUnit}>千卡</span>
-                  <div className={styles.macroLabel}>{t('diet.calories')}</div>
-                </div>
-                <div className={styles.macroItem}>
-                  <span className={styles.macroValue}>{plan.protein}</span>
-                  <span className={styles.macroUnit}>g</span>
-                  <div className={styles.macroLabel}>{t('diet.protein')}</div>
-                </div>
-                <div className={styles.macroItem}>
-                  <span className={styles.macroValue}>{plan.carbs}</span>
-                  <span className={styles.macroUnit}>g</span>
-                  <div className={styles.macroLabel}>{t('diet.carbs')}</div>
-                </div>
-                <div className={styles.macroItem}>
-                  <span className={styles.macroValue}>{plan.fat}</span>
-                  <span className={styles.macroUnit}>g</span>
-                  <div className={styles.macroLabel}>{t('diet.fat')}</div>
-                </div>
-              </div>
-              <p className={styles.planDesc}>{t(`diet.descriptions.${activePlan}`)}</p>
-            </div>
-          )}
-        </>
-      )}
+      <div className={styles.planContent}>
+        <div className={styles.macroRow}>
+          <div className={styles.macroItem}>
+            <span className={styles.macroValue}>{plan ? plan.calories : '--'}</span>
+            <span className={styles.macroUnit}>千卡</span>
+            <div className={styles.macroLabel}>{t('diet.calories')}</div>
+          </div>
+          <div className={styles.macroItem}>
+            <span className={styles.macroValue}>{plan ? plan.protein : '--'}</span>
+            <span className={styles.macroUnit}>g</span>
+            <div className={styles.macroLabel}>{t('diet.protein')}</div>
+          </div>
+          <div className={styles.macroItem}>
+            <span className={styles.macroValue}>{plan ? plan.carbs : '--'}</span>
+            <span className={styles.macroUnit}>g</span>
+            <div className={styles.macroLabel}>{t('diet.carbs')}</div>
+          </div>
+          <div className={styles.macroItem}>
+            <span className={styles.macroValue}>{plan ? plan.fat : '--'}</span>
+            <span className={styles.macroUnit}>g</span>
+            <div className={styles.macroLabel}>{t('diet.fat')}</div>
+          </div>
+        </div>
+        <p className={styles.planDesc}>{plan ? t(`diet.descriptions.${activePlan}`) : '输入身高体重后查看饮食建议'}</p>
+      </div>
     </Layout>
   );
 }

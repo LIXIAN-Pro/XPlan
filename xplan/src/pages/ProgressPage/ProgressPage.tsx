@@ -54,18 +54,14 @@ export default function ProgressPage() {
                 className={`${styles.historyItem} ${date === selectedDate ? styles.historyItemHighlight : ''} ${record.completed ? styles.historyCompleted : styles.historyPending}`}
                 onClick={() => setSelectedDate(date === selectedDate ? null : date)}
               >
-                <div className={styles.historyLeft}>
-                  <span className={styles.historyDate}>{date.slice(5)}</span>
-                  <span className={styles.historyStatus}>
-                    {record.completed ? '已完成' : '未完成'}
-                  </span>
-                </div>
+                <span className={styles.historyDate}>{date.slice(5)}</span>
                 <div className={styles.historyParts}>
                   {record.parts.map((p) => (
                     <span key={p} className={styles.historyTag}>{PART_LABELS[p] || p}</span>
                   ))}
                   {record.cardio && <span className={styles.historyCardioTag}>{record.cardio}</span>}
                 </div>
+                <span className={styles.historyStatus}>{record.completed ? '已完成' : '未完成'}</span>
               </div>
             ))}
           </div>
