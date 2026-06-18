@@ -14,6 +14,7 @@
   font-weight: var(--font-medium);
   font-size: var(--text-base);
   color: var(--text);
+  border-radius: 3px;
 }
 
 .menuArrow {
@@ -43,6 +44,7 @@
   font-weight: var(--font-medium);
   text-align: center;
   color: var(--text-secondary);
+  border-radius: 3px;
 }
 
 .themeBtnActive {
@@ -68,4 +70,5 @@
   font-weight: var(--font-medium);
   font-size: var(--text-sm);
   margin-top: 24px;
+  border-radius: 3px;
 }

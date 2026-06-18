@@ -1,6 +1,6 @@
 export interface DietResult {
   bmi: number;
-  bmiLabel: string;
+  bmiKey: string;
   maintainCalories: number;
   plans: {
     muscle: { calories: number; protein: number; carbs: number; fat: number; description: string };
@@ -10,21 +10,43 @@ export interface DietResult {
   };
 }
 
-export function calculateDiet(weightKg: number, heightCm: number): DietResult {
+export function calculateDiet(
+  weightKg: number,
+  heightCm: number,
+  age: number,
+  gender: 'male' | 'female',
+  activity: string
+): DietResult {
   const heightM = heightCm / 100;
   const bmi = parseFloat((weightKg / (heightM * heightM)).toFixed(1));
 
-  let bmiLabel = '';
-  if (bmi < 18.5) bmiLabel = '偏瘦';
-  else if (bmi < 24) bmiLabel = '正常';
-  else if (bmi < 28) bmiLabel = '偏胖';
-  else bmiLabel = '肥胖';
+  let bmiKey: string;
+  if (bmi < 18.5) bmiKey = 'underweight';
+  else if (bmi < 24) bmiKey = 'normal';
+  else if (bmi < 28) bmiKey = 'overweight';
+  else bmiKey = 'obese';
 
-  const maintainCalories = Math.round((weightKg * 24 * 1.2 + 200) / 50) * 50;
+  // Mifflin-St Jeor BMR
+  let bmr: number;
+  if (gender === 'male') {
+    bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
+  } else {
+    bmr = 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
+  }
+
+  const activityMultipliers: Record<string, number> = {
+    sedentary: 1.2,
+    light: 1.375,
+    moderate: 1.55,
+    active: 1.725,
+    very_active: 1.9,
+  };
+  const tdee = bmr * (activityMultipliers[activity] || 1.55);
+  const maintainCalories = Math.round(tdee / 50) * 50;
 
   return {
     bmi,
-    bmiLabel,
+    bmiKey,
     maintainCalories,
     plans: {
       muscle: {

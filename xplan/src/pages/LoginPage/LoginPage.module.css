@@ -35,6 +35,7 @@
   background: var(--surface);
   padding: var(--space-10) var(--space-6);
   box-shadow: var(--shadow-lg);
+  border-radius: 3px;
 }
 
 /* Small label above the name (e.g. "WELCOME TO") */
@@ -73,6 +74,7 @@
   letter-spacing: 0.02em;
   border-bottom: 0.5px solid transparent;
   margin-bottom: -0.5px;
+  border-radius: 3px 3px 0 0;
 }
 
 /* Active tab gets accent bottom-border + text glow */
@@ -104,6 +106,7 @@
   color: var(--text);
   letter-spacing: 0.01em;
   border-bottom: 0.5px solid var(--border);
+  border-radius: 3px;
 }
 
 .input:focus {
@@ -120,6 +123,7 @@
   color: var(--text-inverse);
   margin-top: var(--space-2);
   box-shadow: var(--shadow-sm);
+  border-radius: 3px;
 }
 
 /* Tiny error text, danger color, centered */

@@ -5,6 +5,7 @@
   background: var(--surface);
   padding: var(--space-3);
   box-shadow: var(--shadow-sm);
+  border-radius: 3px;
 }
 
 /* Header row — month label left, nav buttons right */
@@ -34,6 +35,7 @@
   color: var(--text-secondary);
   border: 0.5px solid var(--border);
   background: transparent;
+  border-radius: 3px;
 }
 
 /* Weekday header row — 7-column grid, tiny tertiary text */

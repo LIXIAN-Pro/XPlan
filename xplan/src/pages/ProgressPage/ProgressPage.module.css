@@ -16,6 +16,7 @@
   box-shadow: var(--shadow-xs);
   padding: 12px;
   border-left: 2px solid var(--accent);
+  border-radius: 3px;
 }
 
 .historyDate {
@@ -35,8 +36,13 @@
   background: var(--accent-dim);
   color: var(--accent);
   padding: 2px 8px;
+  border-radius: 3px;
 }
 
-.historyDone {
+.historyCompleted {
+  border-left-color: var(--accent);
+}
+
+.historyPending {
   opacity: 0.5;
 }

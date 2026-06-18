@@ -10,8 +10,12 @@ export default function DietPage() {
   const { t } = useLanguage();
   const [weight, setWeight] = useState('');
   const [height, setHeight] = useState('');
+  const [age, setAge] = useState('25');
+  const [gender, setGender] = useState<'male' | 'female'>('male');
+  const [activity, setActivity] = useState<'sedentary' | 'light' | 'moderate' | 'active' | 'very_active'>('moderate');
   const [result, setResult] = useState<DietResult | null>(null);
   const [activePlan, setActivePlan] = useState<PlanType>('muscle');
+  const [error, setError] = useState('');
 
   const PLAN_TYPES: PlanType[] = ['muscle', 'fatLoss', 'weightLoss', 'maintain'];
 
@@ -19,21 +23,17 @@ export default function DietPage() {
     e.preventDefault();
     const w = parseFloat(weight);
     const h = parseFloat(height);
-    if (!w || !h || w <= 0 || h <= 0) return;
-    setResult(calculateDiet(w, h));
+    if (!w || !h || w <= 0 || h <= 0) {
+      setError('Please enter valid weight and height values');
+      return;
+    }
+    setError('');
+    setResult(calculateDiet(w, h, parseInt(age) || 25, gender, activity));
   };
 
   const plan = result?.plans[activePlan];
-
-  const getBmiLabel = (label: string): string => {
-    const keyMap: Record<string, string> = {
-      '偏瘦': 'underweight', '正常': 'normal', '偏胖': 'overweight', '肥胖': 'obese',
-      'Underweight': 'underweight', 'Normal': 'normal', 'Overweight': 'overweight', 'Obese': 'obese',
-      痩せ気味: 'underweight', '標準': 'normal', '太り気味': 'overweight', '肥満': 'obese',
-      저체중: 'underweight', 정상: 'normal', 과체중: 'overweight', 비만: 'obese',
-    };
-    return t(`diet.bmiLabels.${keyMap[label] || 'normal'}`);
-  };
+  const bmiKey = result?.bmiKey;
+  const bmiLabel = bmiKey ? t(`diet.bmiLabels.${bmiKey}`) : '';
 
   return (
     <Layout title={t('diet.title')}>
@@ -61,8 +61,65 @@ export default function DietPage() {
             />
           </div>
         </div>
+
+        <div className={styles.formRow}>
+          <div className={styles.inputGroup} style={{ flex: 0.4 }}>
+            <label className={styles.inputLabel}>AGE</label>
+            <input
+              className={styles.input}
+              type="number"
+              value={age}
+              onChange={(e) => setAge(e.target.value)}
+              placeholder="25"
+            />
+          </div>
+          <div className={styles.inputGroup} style={{ flex: 0.6 }}>
+            <label className={styles.inputLabel}>GENDER</label>
+            <div className={styles.genderRow}>
+              <button
+                type="button"
+                className={`${styles.genderBtn} ${gender === 'male' ? styles.genderBtnActive : ''}`}
+                onClick={() => setGender('male')}
+              >
+                MALE
+              </button>
+              <button
+                type="button"
+                className={`${styles.genderBtn} ${gender === 'female' ? styles.genderBtnActive : ''}`}
+                onClick={() => setGender('female')}
+              >
+                FEMALE
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.inputGroup}>
+          <label className={styles.inputLabel}>ACTIVITY LEVEL</label>
+          <div className={styles.activityRow}>
+            {[
+              { key: 'sedentary', label: 'SEDENTARY' },
+              { key: 'light', label: 'LIGHT' },
+              { key: 'moderate', label: 'MODERATE' },
+              { key: 'active', label: 'ACTIVE' },
+              { key: 'very_active', label: 'INTENSE' },
+            ].map(({ key, label }) => (
+              <button
+                key={key}
+                type="button"
+                className={`${styles.chip} ${activity === key ? styles.chipActive : ''}`}
+                onClick={() => setActivity(key as typeof activity)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <button className={styles.calcBtn} type="submit">{t('diet.calc')}</button>
       </form>
+
+      {error && <p className={styles.errorMsg}>{error}</p>}
 
       {result && (
         <>
@@ -72,7 +129,7 @@ export default function DietPage() {
               <span className={styles.bmiValue}>{result.bmi}</span>
             </div>
             <span className={styles.maintainCal}>
-              {t('diet.status')}: {getBmiLabel(result.bmiLabel)} | {t('diet.maintain')}: {result.maintainCalories} {t('diet.unit')}
+              {t('diet.status')}: {bmiLabel} | {t('diet.maintain')}: {result.maintainCalories} {t('diet.unit')}
             </span>
           </div>
 

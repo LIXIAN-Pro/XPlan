@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
 import Calendar from '../../components/Calendar/Calendar';
@@ -6,6 +7,7 @@ import styles from './ProgressPage.module.css';
 
 export default function ProgressPage() {
   const { t } = useLanguage();
+  const navigate = useNavigate();
   const data = getAppData();
   const records = data.trainingRecords;
   const entries = Object.entries(records).sort((a, b) => b[0].localeCompare(a[0]));
@@ -15,7 +17,7 @@ export default function ProgressPage() {
   };
 
   return (
-    <Layout title={t('progress.title')}>
+    <Layout title={t('progress.title')} onBack={() => navigate('/me')}>
       <Calendar records={records} />
 
       {entries.length > 0 && (
@@ -25,7 +27,7 @@ export default function ProgressPage() {
             {entries.map(([date, record]) => (
               <div
                 key={date}
-                className={`${styles.historyItem} ${record.completed ? '' : styles.historyDone}`}
+                className={`${styles.historyItem} ${record.completed ? styles.historyCompleted : styles.historyPending}`}
               >
                 <div className={styles.historyDate}>
                   {date} {record.completed ? `[${t('progress.done')}]` : `[${t('progress.notDone')}]`}

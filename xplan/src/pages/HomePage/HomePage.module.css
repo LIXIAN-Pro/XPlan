@@ -9,6 +9,7 @@
   border-left: 2px solid var(--accent);
   padding: var(--space-4);
   box-shadow: var(--shadow-sm);
+  border-radius: 3px;
 }
 
 .cardTitle {
@@ -41,6 +42,7 @@
   background: var(--surface-high);
   padding: 20px 16px 28px;
   box-shadow: var(--shadow-lg);
+  border-radius: 3px;
 }
 
 .modalTitle {
@@ -91,4 +93,5 @@
   color: var(--text-inverse);
   box-shadow: var(--shadow-sm);
   margin-top: var(--space-5);
+  border-radius: 3px;
 }
