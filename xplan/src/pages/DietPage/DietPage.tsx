@@ -180,7 +180,7 @@ export default function DietPage() {
             <div className={styles.macroLabel}>{t('diet.fat')}</div>
           </div>
         </div>
-        <p className={styles.planDesc}>{plan ? t(`diet.descriptions.${activePlan}`) : '输入身高体重后查看饮食建议'}</p>
+        {plan && <p className={styles.planDesc}>{t(`diet.descriptions.${activePlan}`)}</p>}
       </div>
     </Layout>
   );

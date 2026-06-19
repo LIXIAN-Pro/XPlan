@@ -77,6 +77,10 @@
 
 .dayActive { color: var(--text); }
 
+.dayCompleted {
+  border: 1px solid var(--accent);
+}
+
 .dayToday {
   background: var(--accent-dim);
   color: var(--accent);

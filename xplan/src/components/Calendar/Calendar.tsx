@@ -51,13 +51,13 @@ export default function Calendar({ records, onDayClick, selectedDate }: Calendar
     const hasTraining = !!record;
     const isSelected = dateStr === selectedDate;
 
+    const isCompleted = hasTraining && record.completed;
     cells.push(
       <div
         key={d}
-        className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isToday ? styles.dayToday : ''} ${isSelected ? styles.daySelected : ''} ${onDayClick ? styles.dayClickable : ''}`}
+        className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isCompleted ? styles.dayCompleted : ''} ${isToday ? styles.dayToday : ''} ${isSelected ? styles.daySelected : ''} ${onDayClick ? styles.dayClickable : ''}`}
         onClick={onDayClick ? () => onDayClick(dateStr) : undefined}
       >
-        <span className={styles.dayNumber}>{d}</span>
         {hasTraining && record.parts.length > 0 && (
           <div className={styles.dayLabels}>
             {record.parts.slice(0, 2).map((p) => (

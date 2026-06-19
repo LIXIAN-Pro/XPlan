@@ -211,21 +211,22 @@ export default function TodayPage() {
             <h3 className={styles.modalTitle}>选择有氧运动</h3>
             <div className={styles.cardioGrid}>
               {(Object.entries(cardioOptions) as [string, string[]][]).map(([tier, items]) => (
-                <div key={tier}>
+                <div key={tier} className={styles.cardioTierGroup}>
                   <div className={styles.cardioTier}>{tier} 级</div>
-                  {items.map((c) => {
-                    const checked = selectedCardio === c;
-                    return (
-                      <button
-                        key={c}
-                        className={`${styles.cardioItem} ${checked ? styles.cardioItemActive : ''}`}
-                        onClick={() => setSelectedCardio(checked ? '' : c)}
-                      >
-                        <span>{c}</span>
-                        {checked && <span style={{ fontSize: '14px', marginLeft: 'auto' }}>&#10003;</span>}
-                      </button>
-                    );
-                  })}
+                  <div className={styles.cardioTierItems}>
+                    {items.map((c) => {
+                      const checked = selectedCardio === c;
+                      return (
+                        <button
+                          key={c}
+                          className={`${styles.cardioChip} ${checked ? styles.cardioChipActive : ''}`}
+                          onClick={() => setSelectedCardio(checked ? '' : c)}
+                        >
+                          {c}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               ))}
             </div>
