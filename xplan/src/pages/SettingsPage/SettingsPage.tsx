@@ -6,12 +6,12 @@ import type { ThemeColor } from '../../types';
 import styles from './SettingsPage.module.css';
 
 const THEMES: { key: ThemeColor; label: string; color: string }[] = [
-  { key: 'hermes', label: 'HERMES', color: '#F37021' },
-  { key: 'charcoal', label: 'CHARCOAL', color: '#505050' },
-  { key: 'bottega', label: 'BOTTEGA', color: '#1B9E3F' },
-  { key: 'cartier', label: 'CARTIER', color: '#C62828' },
-  { key: 'tiffany', label: 'TIFFANY', color: '#0ABAB5' },
-  { key: 'lv', label: 'LV', color: '#795548' },
+  { key: 'hermes', label: 'HERMES', color: '#FF6B1A' },
+  { key: 'charcoal', label: 'CHARCOAL', color: '#6B6B6B' },
+  { key: 'bottega', label: 'BOTTEGA', color: '#22C24F' },
+  { key: 'cartier', label: 'CARTIER', color: '#E83030' },
+  { key: 'tiffany', label: 'TIFFANY', color: '#00D4CE' },
+  { key: 'lv', label: 'LV', color: '#8D6248' },
 ];
 
 const LANGUAGES: { key: Language; label: string }[] = [
