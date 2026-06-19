@@ -1,464 +1,632 @@
 {
   "chest": [
     {
-      "name": "杠铃卧推",
-      "description": "仰卧平板凳，双手握杠铃，下放至胸前推起。发展胸大肌整体厚度。",
-      "difficulty": 3,
+      "name": "杠铃平板卧推",
+      "englishName": "Barbell Bench Press",
+      "description": "中胸、整体胸肌厚度",
+      "primaryTarget": "中胸",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 仰卧平板凳，双脚踩实地面\n2. 握距略宽于肩，正握杠铃\n3. 缓慢下放杠铃至下胸部\n4. 触胸后发力推起至手臂伸直\n5. 全程保持肩胛骨收紧",
-      "precautions": "上推时不要锁死肘关节\n下放时不要弹胸\n始终保持臀部贴凳\n大重量时请找人保护"
+      "instructions": "1.仰卧平板凳，双脚踩实地面\n2.握距略宽于肩，吸气下放杠铃至胸下沿\n3.胸肌发力推起，呼气锁定",
+      "precautions": "大重量时务必有人保护\n手腕保持中立位，避免过度后翻",
+      "suggestedSets": "4组 x 8-12次"
+    },
+    {
+      "name": "上斜杠铃卧推",
+      "englishName": "Incline Barbell Press",
+      "description": "上胸肌群",
+      "primaryTarget": "上胸",
+      "difficulty": 5,
+      "recommend": true,
+      "instructions": "1.上斜凳调至30-45度\n2.杠铃下放至上胸锁骨位置\n3.保持肩胛骨收紧，推起时感受上胸收缩",
+      "precautions": "角度不宜超过45度，否则肩部代偿\n下放时肘部不要过度外展",
+      "suggestedSets": "4组 x 8-12次"
     },
     {
       "name": "上斜哑铃卧推",
-      "description": "上斜凳30-45度，哑铃推举。强化上胸肌群。",
-      "difficulty": 3,
+      "englishName": "Incline Dumbbell Press",
+      "description": "上胸、胸肌厚度",
+      "primaryTarget": "上胸",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 调整上斜凳至30-45度\n2. 双手持哑铃置于肩部两侧\n3. 呼气向上推至手臂伸直\n4. 缓慢下放至肘部低于肩\n5. 顶部控制哑铃不碰触",
-      "precautions": "斜度不宜超过45度以免伤肩\n下放时肘部不要过度外展\n选择合适重量控制动作轨迹"
+      "instructions": "1.上斜凳30-45度，双手持哑铃\n2.哑铃下放至胸部两侧，肘部约45度\n3.推起时哑铃向中间靠拢但不碰撞",
+      "precautions": "哑铃不要过重，优先保证行程完整\n底部稍作停顿增加拉伸感",
+      "suggestedSets": "4组 x 8-12次"
     },
     {
-      "name": "哑铃飞鸟",
-      "description": "仰卧平板凳，双臂弧形展开合拢。拉伸胸肌外沿。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 仰卧平板凳，双手持哑铃于胸前\n2. 微屈肘固定角度\n3. 双臂弧形向两侧展开\n4. 感受胸肌拉伸至最远点\n5. 合拢回到起始位置",
-      "precautions": "肘关节保持微屈不要锁死\n手臂夹角勿过度打开\n使用轻重量专注感受拉伸"
+      "name": "平板哑铃卧推",
+      "englishName": "Flat Dumbbell Press",
+      "description": "整体胸肌、拉伸感",
+      "primaryTarget": "中胸",
+      "difficulty": 4,
+      "recommend": false,
+      "instructions": "1.仰卧平板凳，哑铃置于胸部两侧\n2.下放至胸口齐平，感受胸肌拉伸\n3.发力推起至手臂伸直",
+      "precautions": "哑铃可下放更低，拉伸感强于杠铃\n适合弥补杠铃卧推的行程不足",
+      "suggestedSets": "3-4组 x 10-12次"
     },
     {
       "name": "双杠臂屈伸",
-      "description": "双杠支撑，身体前倾下放推起。发展下胸和三头肌。",
+      "englishName": "Chest Dips",
+      "description": "下胸、胸肌外沿",
+      "primaryTarget": "下胸",
       "difficulty": 4,
-      "recommend": true,
-      "instructions": "1. 双手撑双杠，身体前倾\n2. 缓慢下放至上臂与地面平行\n3. 肘贴近身体发力推起\n4. 顶部呼气不锁死肘关节\n5. 身体保持前倾姿态",
-      "precautions": "下放过深容易伤肩\n肩部有伤者避免此动作\n初学者使用助力器械"
+      "recommend": false,
+      "instructions": "1.双杠支撑，身体前倾15-30度\n2.缓慢下放至肘关节90度\n3.胸肌发力推起至起始位置",
+      "precautions": "身体前倾越多胸肌参与越多\n肩部有伤者谨慎使用",
+      "suggestedSets": "3组 x 10-15次"
     },
     {
       "name": "绳索夹胸",
-      "description": "龙门架高位滑轮，双手向胸前交叉夹紧。孤立胸肌中缝。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 调整两侧滑轮至最高位\n2. 双手握把手站于龙门架中央\n3. 微屈肘向前向下交叉\n4. 在胸前夹紧停留1秒\n5. 缓慢回放至起始位置",
-      "precautions": "身体不要前后晃动借力\n核心收紧保持身体稳定\n重量不要过大影响控制"
-    },
-    {
-      "name": "下斜卧推",
-      "description": "下斜凳-15度，杠铃推举。强化下胸肌群。",
+      "englishName": "Cable Fly",
+      "description": "胸缝、收缩感",
+      "primaryTarget": "胸中缝",
       "difficulty": 3,
       "recommend": false,
-      "instructions": "1. 设置下斜凳约-15度\n2. 仰卧头部低于臀部\n3. 握杠铃略宽于肩下放\n4. 触下胸后推起至顶部\n5. 控制节奏避免借力",
-      "precautions": "下斜角度不宜过大\n头部低于身体注意头晕\n不宜使用大重量"
+      "instructions": "1.龙门架滑轮调至高位\n2.双臂微屈，向胸前画弧夹紧\n3.顶峰收缩1秒后缓慢回放",
+      "precautions": "保持肘部角度不变\n全程控制速度，勿用惯性",
+      "suggestedSets": "3-4组 x 12-15次"
+    },
+    {
+      "name": "蝴蝶机夹胸",
+      "englishName": "Pec Deck Fly",
+      "description": "胸肌孤立训练",
+      "primaryTarget": "胸中缝",
+      "difficulty": 2,
+      "recommend": false,
+      "instructions": "1.坐姿调整座椅使把手与胸齐平\n2.前臂贴紧靠垫，向胸前合拢\n3.顶峰挤压后缓慢打开",
+      "precautions": "适合新手学习胸肌发力感\n重量不宜过大",
+      "suggestedSets": "3组 x 12-15次"
     },
     {
       "name": "器械推胸",
-      "description": "坐姿器械推胸机，调整座椅高度，前推。适合新手掌握发力。",
-      "difficulty": 1,
+      "englishName": "Chest Press Machine",
+      "description": "整体胸肌、安全力竭",
+      "primaryTarget": "中胸",
+      "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 调整座椅至把手与胸同高\n2. 坐实背部贴靠垫\n3. 双手握把手呼气前推\n4. 推至手臂近伸直后缓慢回放\n5. 全程肩胛骨贴靠垫",
-      "precautions": "座椅高度要适中\n回放时不要让配重片碰撞\n新手从轻重量开始"
-    },
-    {
-      "name": "俯卧撑",
-      "description": "双手撑地与肩同宽，身体挺直下放推起。徒手训练胸肌基础动作。",
-      "difficulty": 1,
-      "recommend": false,
-      "instructions": "1. 双手撑地与肩同宽\n2. 身体从脚跟至头部保持直线\n3. 屈肘下放至胸部接近地面\n4. 发力推起到起始位置\n5. 全程收紧核心和臀部",
-      "precautions": "塌腰或弓背会损伤腰椎\n下放时肘部不要过度外展\n手腕不适可用俯卧撑支架"
+      "instructions": "1.调整座椅高度使把手对准胸中部\n2.前推至手臂接近伸直\n3.缓慢回放保持张力",
+      "precautions": "适合大重量训练到力竭\n比自由重量更安全",
+      "suggestedSets": "3-4组 x 10-12次"
     }
   ],
   "back": [
     {
       "name": "引体向上",
-      "description": "正握单杠，身体悬垂向上拉至下巴过杠。发展背部宽度。",
-      "difficulty": 4,
+      "englishName": "Pull Up",
+      "description": "背部宽度、背阔肌",
+      "primaryTarget": "背阔肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 正握单杠，握距略宽于肩\n2. 身体悬垂，收紧肩胛骨\n3. 背部发力向上拉至下巴过杠\n4. 顶峰收缩后缓慢下放\n5. 下放至手臂完全伸直",
-      "precautions": "不要借力摆动身体\n下放时控制节奏而非自由落体\n肩部不适时减小握距"
+      "instructions": "1.正握单杠，握距略宽于肩\n2.身体悬垂，肩胛骨下沉启动\n3.发力上拉至下巴过杠，顶峰收缩\n4.控制下放至手臂接近伸直",
+      "precautions": "避免借力摆动\n初学者可用弹力带辅助",
+      "suggestedSets": "4组 x 8-12次"
     },
     {
       "name": "杠铃划船",
-      "description": "俯身45度，杠铃沿大腿方向上提至腹部。发展背阔肌厚度。",
-      "difficulty": 3,
+      "englishName": "Barbell Row",
+      "description": "背阔肌厚度",
+      "primaryTarget": "背阔肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 站姿俯身至躯干约45度\n2. 正握杠铃与肩同宽\n3. 沿大腿方向将杠铃提至腹部\n4. 顶峰夹紧肩胛骨停留\n5. 缓慢下放至手臂伸直",
-      "precautions": "背部保持挺直勿弓背\n使用腰带保护腰椎\n不要借力晃动身体"
+      "instructions": "1.俯身至躯干与地面约45度\n2.正握杠铃，沿大腿方向上提至腹部\n3.背部发力挤压，顶峰停顿1秒\n4.缓慢下放至手臂伸直",
+      "precautions": "保持下背挺直，勿弓腰\n重量过大会导致借力",
+      "suggestedSets": "4组 x 8-12次"
     },
     {
       "name": "高位下拉",
-      "description": "坐姿，宽握横杆下拉至锁骨位置。替代引体向上的器械动作。",
-      "difficulty": 2,
+      "englishName": "Lat Pulldown",
+      "description": "背阔肌宽度",
+      "primaryTarget": "背阔肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 坐姿，调整大腿固定垫\n2. 宽握横杆，双臂伸直\n3. 呼气下拉至锁骨位置\n4. 顶峰收缩背阔肌\n5. 缓慢向上回放控制节奏",
-      "precautions": "不要过度后倾借力\n下拉至颈后容易伤肩\n重量不应超过自身负重能力"
+      "instructions": "1.坐姿，宽握横杆\n2.挺胸沉肩，下拉至锁骨位置\n3.控制回放至手臂伸直\n4.全程保持躯干稳定",
+      "precautions": "不要过度后仰借力\n下拉时肘部指向前下方",
+      "suggestedSets": "4组 x 10-12次"
     },
     {
       "name": "哑铃单臂划船",
-      "description": "单膝跪凳，单手持哑铃上提至腰侧。孤立单侧背部。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 单膝跪于平凳，同侧手撑凳\n2. 另一手持哑铃自然下垂\n3. 背部发力将哑铃提至腰侧\n4. 顶峰收紧肩胛骨\n5. 缓慢下放至手臂伸直",
-      "precautions": "躯干保持稳定勿旋转\n不要耸肩借力\n左右两侧均衡训练"
+      "englishName": "Dumbbell Row",
+      "description": "单侧背部、厚度",
+      "primaryTarget": "背阔肌",
+      "difficulty": 4,
+      "recommend": false,
+      "instructions": "1.单膝跪凳，同侧手支撑\n2.哑铃从最低点上拉至腰侧\n3.顶峰挤压后缓慢下放",
+      "precautions": "保持躯干稳定不旋转\n上拉时肘部贴近身体",
+      "suggestedSets": "3-4组 x 10-12次"
     },
     {
       "name": "坐姿绳索划船",
-      "description": "坐姿，V柄拉至腹部，背部收紧。发展中背厚度。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 坐姿双脚踩踏板，微屈膝\n2. 双手握V柄，手臂前伸\n3. 背部发力拉至腹部\n4. 顶峰挺胸夹背停留\n5. 控制回放至手臂伸直",
-      "precautions": "保持背部挺直不弓背\n不要靠身体后倾借力\n回放时感受背部拉伸"
+      "englishName": "Seated Cable Row",
+      "description": "中背部厚度",
+      "primaryTarget": "中背",
+      "difficulty": 3,
+      "recommend": false,
+      "instructions": "1.坐姿双脚踩踏板，V柄握把\n2.背部发力拉至腹部，挺胸收背\n3.缓慢回放保持张力",
+      "precautions": "不要后仰借力\n回放时感受背部拉伸",
+      "suggestedSets": "3-4组 x 10-12次"
     },
     {
       "name": "硬拉",
-      "description": "站姿，杠铃沿小腿上拉至站立。全身复合动作，重点练下背。",
-      "difficulty": 5,
+      "englishName": "Deadlift",
+      "description": "下背、全身复合",
+      "primaryTarget": "下背",
+      "difficulty": 4,
       "recommend": false,
-      "instructions": "1. 杠铃贴近小腿，屈髋屈膝\n2. 正反握杠铃与肩同宽\n3. 背部挺直，抬头挺胸\n4. 腿部发力站起，杠铃沿腿上升\n5. 顶部站直后屈髋下放",
-      "precautions": "背部任何弓起都会导致受伤\n必须使用腰带保护腰椎\n新手应在指导下学习动作\n不要用爆发力猛然拉起"
+      "instructions": "1.站姿双脚与肩同宽，杠铃贴小腿\n2.挺胸收背，腿部发力站起\n3.杠铃贴近身体，锁定髋膝",
+      "precautions": "这是技术动作，务必轻重量练熟\n全程保持脊柱中立",
+      "suggestedSets": "3-5组 x 5-8次"
     },
     {
       "name": "T杠划船",
-      "description": "T型杠铃俯身划船，强化中背部肌群。",
+      "englishName": "T-Bar Row",
+      "description": "中背部厚度",
+      "primaryTarget": "中背",
       "difficulty": 3,
       "recommend": false,
-      "instructions": "1. 跨坐T杠两侧，俯身45度\n2. 双手握T杠把手\n3. 背部发力拉至腹部方向\n4. 顶峰挤压背部肌肉\n5. 缓慢下放控制节奏",
-      "precautions": "保持背部挺直不弓背\n不要借身体摆动完成动作\n选择适中重量控制行程"
+      "instructions": "1.跨立T杠，俯身抓握把手\n2.沿大腿方向上提，背部发力\n3.控制下放至最低点",
+      "precautions": "对腰部压力小于杠铃划船\n适合大重量轰炸中背",
+      "suggestedSets": "3-4组 x 8-12次"
     },
     {
       "name": "直臂下压",
-      "description": "龙门架直臂将横杆下压至大腿。孤立背阔肌。",
+      "englishName": "Straight Arm Pulldown",
+      "description": "背阔肌孤立",
+      "primaryTarget": "背阔肌",
       "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 面朝龙门架站立，双手宽握横杆\n2. 微屈肘，身体微前倾\n3. 背阔肌发力将横杆下压至大腿\n4. 顶峰收紧背阔肌\n5. 缓慢回放至手臂水平",
-      "precautions": "肘关节保持微屈不锁死\n不要靠身体重量下压\n感受背阔肌而非手臂发力"
+      "instructions": "1.龙门架高位，直臂握横杆\n2.保持手臂伸直，下压至大腿前\n3.缓慢回放感受背阔肌拉伸",
+      "precautions": "肘部微屈不可锁死\n适合收尾动作，轻重量多次数",
+      "suggestedSets": "3组 x 12-15次"
     }
   ],
   "shoulder": [
     {
       "name": "哑铃推举",
-      "description": "坐姿，哑铃从肩部推至头顶。发展三角肌前中束。",
-      "difficulty": 3,
+      "englishName": "Dumbbell Press",
+      "description": "三角肌前中束",
+      "primaryTarget": "三角肌前中束",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 坐姿靠椅背，双手持哑铃于肩侧\n2. 掌心朝前，肘部90度\n3. 呼气向上推至头顶\n4. 顶部不锁死肘关节\n5. 缓慢下放至起始位置",
-      "precautions": "不要过度向后仰头\n下放时控制速度避免砸肩\n腰部紧贴椅背减少借力"
+      "instructions": "1.坐姿靠背，哑铃置于肩部两侧\n2.垂直向上推举至手臂接近伸直\n3.控制下放至起始位置",
+      "precautions": "核心收紧保持躯干稳定\n不要过度弓腰借力",
+      "suggestedSets": "4组 x 8-12次"
     },
     {
       "name": "侧平举",
-      "description": "站姿，哑铃从体侧抬至肩高。孤立三角肌中束，增宽肩部。",
-      "difficulty": 2,
+      "englishName": "Lateral Raise",
+      "description": "三角肌中束、肩宽",
+      "primaryTarget": "三角肌中束",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 站姿，双手持哑铃于体侧\n2. 微屈肘固定角度\n3. 呼气向两侧抬至肩高\n4. 顶部小指略高于拇指\n5. 缓慢下放不触腿即再次抬起",
-      "precautions": "不要耸肩借力\n使用轻重量专注感受发力\n身体不要前后晃动"
+      "instructions": "1.站姿双手持哑铃置于体侧\n2.保持肘部微屈，向两侧抬至肩高\n3.顶峰停顿1秒后缓慢下放",
+      "precautions": "重量宜轻，注重控制和感受\n不要借力摆动身体",
+      "suggestedSets": "4组 x 12-15次"
     },
     {
       "name": "杠铃推举",
-      "description": "站姿或坐姿，杠铃从锁骨推至头顶。发展肩部整体力量。",
-      "difficulty": 4,
+      "englishName": "Barbell Press",
+      "description": "肩部整体力量",
+      "primaryTarget": "三角肌前中束",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 站姿或坐姿，杠铃置于锁骨前\n2. 握距略宽于肩\n3. 核心收紧，呼气推至头顶\n4. 杠铃轨迹沿面部前方向上\n5. 缓慢下放至锁骨位置",
-      "precautions": "大重量时建议坐姿完成\n腰椎不要过度后弓\n下放时控制节奏"
+      "instructions": "1.站姿或坐姿，杠铃置于锁骨前\n2.垂直上推至头顶上方\n3.控制下放至锁骨位置",
+      "precautions": "核心收紧保护腰椎\n可坐姿减少借力",
+      "suggestedSets": "4组 x 8-10次"
     },
     {
       "name": "俯身飞鸟",
-      "description": "俯身，哑铃从下方展至体侧。训练三角肌后束。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 俯身至躯干接近平行地面\n2. 双手持哑铃自然下垂\n3. 微屈肘向两侧展至肩高\n4. 顶部挤压后束肌肉\n5. 缓慢下放回起始位置",
-      "precautions": "保持颈部自然放松\n不要靠惯性甩动哑铃\n肘关节角度固定不变"
+      "englishName": "Bent Over Fly",
+      "description": "三角肌后束",
+      "primaryTarget": "三角肌后束",
+      "difficulty": 4,
+      "recommend": false,
+      "instructions": "1.俯身至躯干接近水平\n2.哑铃从下方展至体侧\n3.顶峰挤压后束后缓慢下放",
+      "precautions": "后束易被忽略但很重要\n重量宜轻注重感受",
+      "suggestedSets": "3-4组 x 12-15次"
     },
     {
       "name": "绳索面拉",
-      "description": "龙门架绳索拉向面部，肘部外展。强化后束和肩袖肌群。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 龙门架滑轮调至额高\n2. 双手握绳索头朝后退两步\n3. 拉向面部同时肘部外展\n4. 双手在耳侧分开绳索\n5. 缓慢回放至手臂伸直",
-      "precautions": "不要过度后仰借力\n控制重量避免拉伤肩袖\n肩部不适时减小重量"
+      "englishName": "Face Pull",
+      "description": "后束、肩袖肌群",
+      "primaryTarget": "三角肌后束",
+      "difficulty": 3,
+      "recommend": false,
+      "instructions": "1.龙门架绳索调至面部高度\n2.双手拉向面部，肘部外展\n3.顶峰收缩后缓慢回放",
+      "precautions": "对肩关节健康极有益\n推荐每次训练都做",
+      "suggestedSets": "3-4组 x 12-15次"
     },
     {
       "name": "阿诺德推举",
-      "description": "哑铃从胸前旋转推至头顶。完整刺激三角肌各束。",
+      "englishName": "Arnold Press",
+      "description": "三角肌全方位",
+      "primaryTarget": "三角肌前中束",
       "difficulty": 3,
       "recommend": false,
-      "instructions": "1. 坐姿，双手持哑铃于胸前\n2. 掌心朝向身体\n3. 上推同时旋转手掌朝前\n4. 至头顶时掌心完全朝前\n5. 反向旋转下放回胸前",
-      "precautions": "旋转过程中保持肩部稳定\n使用轻重量掌握旋转节奏\n肘关节有伤者谨慎使用"
+      "instructions": "1.坐姿，哑铃从胸前掌心朝向自己\n2.上推过程中旋转手腕至掌心向前\n3.下放时反向旋转回起始位置",
+      "precautions": "旋转动作增加全程刺激\n适合中等重量多次数",
+      "suggestedSets": "3组 x 10-12次"
     },
     {
       "name": "杠铃前平举",
-      "description": "站姿，杠铃从大腿前抬至肩高。训练三角肌前束。",
-      "difficulty": 1,
+      "englishName": "Front Raise",
+      "description": "三角肌前束",
+      "primaryTarget": "三角肌前束",
+      "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 站姿，正握杠铃于大腿前\n2. 手臂伸直不锁死肘部\n3. 呼气抬杠铃至肩高\n4. 顶部停留后缓慢下放\n5. 全程身体保持稳定",
-      "precautions": "不要借腰力甩起杠铃\n身体不要后仰\n杠铃下放时控制节奏"
+      "instructions": "1.站姿持杠铃于大腿前\n2.直臂抬至肩高\n3.缓慢下放控制离心",
+      "precautions": "前束在推举中已充分刺激\n不需要过大重量",
+      "suggestedSets": "3组 x 12-15次"
     },
     {
       "name": "器械推肩",
-      "description": "坐姿器械推肩机，调整座椅，上推。新手友好。",
-      "difficulty": 1,
+      "englishName": "Shoulder Press Machine",
+      "description": "肩部新手友好",
+      "primaryTarget": "三角肌前中束",
+      "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 调整座椅至把手与肩同高\n2. 坐实背部贴靠垫\n3. 呼气向上推至手臂近伸直\n4. 顶峰停留后缓慢回放\n5. 全程肩胛骨贴靠垫",
-      "precautions": "座椅高度要适中\n回放时不要完全放松\n从轻重量开始掌握轨迹"
+      "instructions": "1.坐姿调整座椅，握把与肩同高\n2.上推至接近伸直\n3.缓慢回放",
+      "precautions": "轨迹固定适合新手\n适合力竭组训练",
+      "suggestedSets": "3组 x 10-12次"
     }
   ],
   "leg": [
     {
       "name": "杠铃深蹲",
-      "description": "杠铃置于斜方肌上，下蹲至大腿平行地面站起。下肢训练核心动作。",
-      "difficulty": 4,
+      "englishName": "Barbell Squat",
+      "description": "股四头肌、整体下肢",
+      "primaryTarget": "股四头肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 杠铃置于斜方肌上，挺胸收腹\n2. 双脚与肩同宽微外八\n3. 屈髋屈膝下蹲至大腿平行地面\n4. 膝盖对齐脚尖方向\n5. 发力站起至起始位置",
-      "precautions": "膝盖不要内扣\n下蹲时腰部保持挺直\n使用深蹲架安全杠保护\n大重量时佩戴腰带"
+      "instructions": "1.杠铃置于斜方肌上，双脚与肩同宽\n2.下蹲至大腿平行地面或更低\n3.保持挺胸收背，站起时腿部发力",
+      "precautions": "深蹲是下肢之王，务必掌握正确技术\n膝盖不要内扣，与脚尖方向一致",
+      "suggestedSets": "4-5组 x 8-12次"
     },
     {
       "name": "腿举",
-      "description": "坐姿腿举机，蹬板推出至腿伸直。大重量安全练腿。",
-      "difficulty": 2,
+      "englishName": "Leg Press",
+      "description": "股四头肌、安全大重量",
+      "primaryTarget": "股四头肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 坐姿腰背贴靠垫\n2. 双脚与肩宽踩踏板\n3. 解锁安全闩，屈膝至90度\n4. 发力蹬出至腿近伸直\n5. 缓慢回放控制配重片不碰撞",
-      "precautions": "不要完全锁死膝关节\n下放过深导致臀部离垫伤腰\n蹬出时脚跟发力不要用脚尖"
+      "instructions": "1.坐姿背部紧贴靠垫，双脚与肩同宽\n2.缓慢下放至膝关节约90度\n3.腿部发力蹬起至接近伸直",
+      "precautions": "不要锁死膝关节\n脚位高低影响刺激区域",
+      "suggestedSets": "4组 x 10-15次"
     },
     {
       "name": "罗马尼亚硬拉",
-      "description": "微屈膝，杠铃沿腿部下放至小腿中段。训练腘绳肌和臀部。",
-      "difficulty": 3,
+      "englishName": "Romanian Deadlift",
+      "description": "腘绳肌、臀部",
+      "primaryTarget": "腘绳肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 站姿正握杠铃于大腿前\n2. 微屈膝固定角度\n3. 屈髋臀部后移，杠铃沿腿下放\n4. 至小腿中段感受腘绳肌拉伸\n5. 臀部前推站起回到起始",
-      "precautions": "背部全程保持挺直\n杠铃始终贴近腿部\n不要过度屈膝变成深蹲"
+      "instructions": "1.站姿持杠铃，微屈膝\n2.臀部后推，杠铃沿腿部下放至小腿中段\n3.感受腘绳肌拉伸后站起",
+      "precautions": "保持脊柱中立\n膝盖微屈不锁死",
+      "suggestedSets": "4组 x 8-12次"
     },
     {
       "name": "保加利亚分腿蹲",
-      "description": "后脚置凳上，前腿下蹲至90度。单侧训练提高平衡和力量。",
-      "difficulty": 3,
-      "recommend": true,
-      "instructions": "1. 背对平凳，后脚面置凳上\n2. 前腿向前跨一大步\n3. 双手持哑铃或杠铃\n4. 下蹲至前腿大腿平行地面\n5. 发力站起至起始位置",
-      "precautions": "前腿膝不要超过脚尖太多\n躯干保持直立不前倾\n平衡困难时先徒手练习"
+      "englishName": "Bulgarian Split Squat",
+      "description": "单侧腿部、平衡",
+      "primaryTarget": "股四头肌",
+      "difficulty": 4,
+      "recommend": false,
+      "instructions": "1.后脚置于凳上，前腿支撑\n2.下蹲至前腿大腿平行地面\n3.前腿发力站起",
+      "precautions": "对平衡和核心要求较高\n适合纠正左右肌力不平衡",
+      "suggestedSets": "3-4组 x 10-12次每侧"
     },
     {
       "name": "腿弯举",
-      "description": "俯卧腿弯举机，小腿向后弯曲。孤立训练腘绳肌。",
-      "difficulty": 1,
-      "recommend": true,
-      "instructions": "1. 俯卧于腿弯举机，膝盖对齐转轴\n2. 踝部勾住滚轮垫\n3. 呼气小腿向后弯曲至最大幅度\n4. 顶峰收紧腘绳肌\n5. 缓慢下放至手臂伸直",
-      "precautions": "不要借臀部抬起发力\n下放控制避免配重片弹回\n髋部紧贴凳面"
+      "englishName": "Leg Curl",
+      "description": "腘绳肌孤立",
+      "primaryTarget": "腘绳肌",
+      "difficulty": 3,
+      "recommend": false,
+      "instructions": "1.俯卧于腿弯举机上\n2.小腿向后弯曲至最大幅度\n3.控制回放至起始位置",
+      "precautions": "孤立训练大腿后侧\n与前侧股四头肌平衡发展",
+      "suggestedSets": "3-4组 x 12-15次"
     },
     {
       "name": "箭步蹲",
-      "description": "双手持哑铃，交替前跨下蹲。发展腿部力量和稳定性。",
-      "difficulty": 2,
+      "englishName": "Lunge",
+      "description": "腿部综合、稳定性",
+      "primaryTarget": "股四头肌",
+      "difficulty": 3,
       "recommend": false,
-      "instructions": "1. 站姿双手持哑铃于体侧\n2. 向前跨步下蹲至双膝90度\n3. 前腿膝盖对齐脚尖\n4. 后腿膝盖接近地面\n5. 发力站起收回前腿交替",
-      "precautions": "前膝不要超过脚尖过多\n身体保持正直不前倾\n步幅大小适当避免失衡"
+      "instructions": "1.双手持哑铃置于体侧\n2.交替前跨下蹲至双膝约90度\n3.前腿发力退回起始位置",
+      "precautions": "适合作为深蹲的辅助训练\n也可负重行走",
+      "suggestedSets": "3组 x 10-12次每侧"
     },
     {
       "name": "腿屈伸",
-      "description": "坐姿腿屈伸机，小腿前踢。孤立训练股四头肌。",
-      "difficulty": 1,
+      "englishName": "Leg Extension",
+      "description": "股四头肌孤立",
+      "primaryTarget": "股四头肌",
+      "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 坐姿腰背贴靠垫\n2. 小腿前部勾住滚轮垫\n3. 呼气向前踢至腿伸直\n4. 顶峰收紧股四头肌停留\n5. 缓慢下放控制节奏",
-      "precautions": "不要完全锁死膝关节\n下放时不要快速回落\n膝关节有伤者谨慎使用"
+      "instructions": "1.坐姿调整靠背，脚踝置于滚轴后\n2.小腿前踢至接近伸直\n3.控制回放保持张力",
+      "precautions": "膝盖有伤者用轻重量\n适合热身和收尾动作",
+      "suggestedSets": "3组 x 12-15次"
     },
     {
       "name": "哈克深蹲",
-      "description": "哈克深蹲机，靠背下蹲站起。对腰椎友好的深蹲变式。",
-      "difficulty": 2,
+      "englishName": "Hack Squat",
+      "description": "股四头肌、腰椎友好",
+      "primaryTarget": "股四头肌",
+      "difficulty": 3,
       "recommend": false,
-      "instructions": "1. 站于哈克机内，肩靠垫\n2. 双脚与肩同宽踩踏板\n3. 解锁安全闩缓慢下蹲\n4. 下蹲至大腿平行地面\n5. 发力站起至起始位置",
-      "precautions": "膝盖不要内扣\n下放深度根据柔韧性调整\n上背部紧贴靠垫勿离开"
+      "instructions": "1.靠背站立，肩部抵住垫子\n2.下蹲至大腿平行地面\n3.腿部发力站起",
+      "precautions": "对腰椎压力远小于杠铃深蹲\n适合腰部有伤的训练者",
+      "suggestedSets": "3-4组 x 10-12次"
     }
   ],
   "arm": [
     {
       "name": "杠铃弯举",
-      "description": "站姿，杠铃从大腿弯举至肩前。训练肱二头肌。",
-      "difficulty": 2,
+      "englishName": "Barbell Curl",
+      "description": "肱二头肌",
+      "primaryTarget": "肱二头肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 站姿双手反握杠铃于大腿前\n2. 肘部固定于身体两侧\n3. 呼气弯举杠铃至肩前\n4. 顶峰收紧二头肌\n5. 缓慢下放至手臂伸直",
-      "precautions": "不要靠身体后仰借力\n肘部不要前后移动\n下放时控制节奏充分拉伸"
+      "instructions": "1.站姿反握杠铃，手臂伸直于体前\n2.弯举至肩前顶峰收缩\n3.控制下放至起始位置",
+      "precautions": "身体不要摆动借力\n全程控制离心阶段",
+      "suggestedSets": "4组 x 10-12次"
     },
     {
       "name": "绳索下压",
-      "description": "龙门架高位，绳索下压至手臂伸直。训练肱三头肌。",
-      "difficulty": 1,
+      "englishName": "Tricep Pushdown",
+      "description": "肱三头肌",
+      "primaryTarget": "肱三头肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 龙门架滑轮调至最高位\n2. 双手握绳索头，肘部贴体侧\n3. 呼气下压至手臂伸直\n4. 底部外旋绳索感受三头肌\n5. 缓慢回放至肘部90度",
-      "precautions": "身体不要前后晃动\n肘部不要外展离开体侧\n下压到底时不要锁死肘部"
+      "instructions": "1.龙门架高位滑轮，V柄握把\n2.肘部固定于体侧，下压至手臂伸直\n3.控制回放至前臂接近水平",
+      "precautions": "肘部不要前后移动\n顶峰夹紧三头肌",
+      "suggestedSets": "4组 x 12-15次"
     },
     {
       "name": "锤式弯举",
-      "description": "哑铃对握，交替弯举。训练肱肌和前臂。",
-      "difficulty": 2,
+      "englishName": "Hammer Curl",
+      "description": "肱肌、前臂",
+      "primaryTarget": "肱肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 站姿双手持哑铃于体侧\n2. 掌心相对对握哑铃\n3. 肘部固定交替弯举至肩\n4. 拇指朝上保持中立位\n5. 缓慢下放交替进行",
-      "precautions": "肘部不要前后移动借力\n身体保持稳定不晃动\n选择合适重量控制动作"
+      "instructions": "1.站姿对握哑铃（掌心相对）\n2.交替弯举至肩前\n3.控制下放",
+      "precautions": "增加前臂围度的关键动作\n对握角度更自然",
+      "suggestedSets": "3-4组 x 10-12次"
     },
     {
       "name": "窄距卧推",
-      "description": "窄握杠铃卧推，肘部贴近身体。重点训练肱三头肌。",
-      "difficulty": 3,
-      "recommend": true,
-      "instructions": "1. 仰卧平板凳，窄握杠铃\n2. 握距与肩同宽或更窄\n3. 肘部贴近体侧下放\n4. 杠铃触下胸后推起\n5. 顶部不锁死肘关节",
-      "precautions": "腕关节受力较大注意手腕姿势\n肘关节有伤者谨慎使用\n不要为了窄握而缩肩"
+      "englishName": "Close Grip Bench",
+      "description": "肱三头肌",
+      "primaryTarget": "肱三头肌",
+      "difficulty": 4,
+      "recommend": false,
+      "instructions": "1.窄握杠铃（与肩同宽或略窄）\n2.下放至胸下沿，肘部贴近身体\n3.三头肌发力推起",
+      "precautions": "比普通卧推更强调三头肌\n适合大重量刺激",
+      "suggestedSets": "3-4组 x 8-10次"
     },
     {
       "name": "哑铃交替弯举",
-      "description": "坐姿，哑铃交替向上弯举。孤立训练二头肌。",
-      "difficulty": 1,
-      "recommend": true,
-      "instructions": "1. 坐姿双手持哑铃自然下垂\n2. 肘部固定于体侧\n3. 一侧弯举至肩部旋转手腕\n4. 顶峰挤压二头肌\n5. 下放同时另一侧抬起",
-      "precautions": "身体不要前后晃动\n肘部不要抬离体侧\n旋转手腕时控制力量"
+      "englishName": "Alternating Curl",
+      "description": "肱二头肌",
+      "primaryTarget": "肱二头肌",
+      "difficulty": 2,
+      "recommend": false,
+      "instructions": "1.坐姿双手持哑铃\n2.交替向上弯举至肩前\n3.控制下放",
+      "precautions": "单侧训练纠正左右不平衡\n坐姿减少借力",
+      "suggestedSets": "3组 x 10-12次"
     },
     {
       "name": "仰卧臂屈伸",
-      "description": "仰卧，EZ杠铃从额头上方推起。训练三头肌长头。",
+      "englishName": "Skull Crusher",
+      "description": "肱三头肌长头",
+      "primaryTarget": "肱三头肌",
       "difficulty": 3,
       "recommend": false,
-      "instructions": "1. 仰卧平板凳，双手窄握EZ杠\n2. 手臂伸直于胸前\n3. 屈肘下放杠铃至额头后方\n4. 发力推起至手臂伸直\n5. 肘部固定朝向上方",
-      "precautions": "肘关节压力较大注意控制重量\n下放时杠铃不要砸头\n肘部向外展开会减少效果"
+      "instructions": "1.仰卧持EZ杠铃，手臂伸直于额头上方\n2.屈肘下放杠铃至额头上方\n3.三头肌发力推起",
+      "precautions": "肘部保持指向天花板\n建议有人保护",
+      "suggestedSets": "3组 x 10-12次"
     },
     {
       "name": "集中弯举",
-      "description": "坐姿，手肘抵膝内侧，哑铃单臂弯举。孤立二头肌。",
-      "difficulty": 1,
+      "englishName": "Concentration Curl",
+      "description": "肱二头肌峰值",
+      "primaryTarget": "肱二头肌",
+      "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 坐姿双腿打开，俯身\n2. 手肘内侧抵住同侧大腿\n3. 持哑铃手臂自然下垂\n4. 呼气弯举至肩部\n5. 顶峰收紧缓慢下放",
-      "precautions": "不要借肩膀和背部助力\n手腕保持中立位\n顶峰旋转手腕增加刺激"
+      "instructions": "1.坐姿手肘抵膝内侧\n2.单臂弯举至肩前\n3.顶峰收缩后控制下放",
+      "precautions": "孤立到极致，适合收尾\n注重顶峰收缩",
+      "suggestedSets": "3组 x 12-15次"
     },
     {
       "name": "双杠臂屈伸",
-      "description": "双杠上身体垂直下放推起。自重训练三头肌。",
-      "difficulty": 4,
+      "englishName": "Tricep Dip",
+      "description": "肱三头肌自重",
+      "primaryTarget": "肱三头肌",
+      "difficulty": 3,
       "recommend": false,
-      "instructions": "1. 双手撑双杠，身体垂直\n2. 肘部朝后贴身体\n3. 缓慢下放至上臂平行地面\n4. 发力推起至手臂近伸直\n5. 保持身体直立不前倾",
-      "precautions": "肩部有伤者避免此动作\n下放过深容易伤肩\n初学者使用助力器械"
+      "instructions": "1.双杠支撑身体垂直\n2.缓慢下放至肘关节约90度\n3.三头肌发力推起",
+      "precautions": "身体越直三头肌参与越多\n可负重增加强度",
+      "suggestedSets": "3组 x 10-15次"
     }
   ],
   "abs": [
     {
       "name": "卷腹",
-      "description": "仰卧屈膝，肩胛骨离地卷起。基础腹直肌训练。",
-      "difficulty": 1,
+      "englishName": "Crunch",
+      "description": "腹直肌上段",
+      "primaryTarget": "腹直肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 仰卧屈膝，双脚踩实地面\n2. 双手置于耳侧或胸前\n3. 呼气卷起上背部离地\n4. 感受腹肌收缩后缓慢下放\n5. 下背部始终贴地",
-      "precautions": "不要用手拉扯颈部\n下放时不要完全放松\n脖颈保持自然中立位"
+      "instructions": "1.仰卧屈膝，双手置于耳侧\n2.肩胛骨离地卷起约30度\n3.顶峰收缩1秒后缓慢下放",
+      "precautions": "腰部始终贴地\n不要抱头用力拉脖子",
+      "suggestedSets": "4组 x 15-20次"
     },
     {
       "name": "平板支撑",
-      "description": "前臂撑地，身体保持直线。核心稳定性和耐力训练。",
-      "difficulty": 1,
+      "englishName": "Plank",
+      "description": "核心稳定性",
+      "primaryTarget": "核心",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 双肘撑地，肩肘垂直\n2. 双脚并拢，脚尖撑地\n3. 身体从头到脚跟成直线\n4. 收紧核心和臀部\n5. 保持呼吸均匀",
-      "precautions": "不要塌腰或弓背\n臀部不要抬得太高\n坚持时间比姿势正确更重要"
+      "instructions": "1.前臂撑地，肘部位于肩下\n2.身体从头到脚保持直线\n3.收紧腹部和臀部",
+      "precautions": "不要塌腰或拱背\n渐进增加时间",
+      "suggestedSets": "4组 x 30-60秒"
     },
     {
       "name": "悬垂举腿",
-      "description": "悬挂于单杠，双腿伸直上抬至90度。训练下腹部。",
-      "difficulty": 4,
+      "englishName": "Hanging Leg Raise",
+      "description": "下腹部",
+      "primaryTarget": "腹直肌",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 正握单杠身体悬挂\n2. 双腿并拢伸直\n3. 腹肌发力抬腿至与地面平行\n4. 顶峰停留后缓慢下放\n5. 下放至起始时不完全放松",
-      "precautions": "不要借摆动完成动作\n下放时控制节奏不要自由落体\n握力不足时使用助力带"
+      "instructions": "1.悬挂于单杠，手臂伸直\n2.双腿并拢上抬至与地面平行或更高\n3.控制下放不摆动",
+      "precautions": "避免借力摆动\n初学者可屈膝做",
+      "suggestedSets": "4组 x 10-15次"
     },
     {
       "name": "俄罗斯转体",
-      "description": "坐姿后倾，双手持重物左右转体。训练腹斜肌。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 坐姿屈膝，上身后倾\n2. 双手持重物于胸前\n3. 核心收紧向左转体\n4. 回到中间向右转体\n5. 动作连贯不借惯性",
-      "precautions": "下身保持稳定不跟随转动\n下背部挺直不弓背\n颈椎保持中立不低头"
+      "englishName": "Russian Twist",
+      "description": "腹斜肌",
+      "primaryTarget": "腹斜肌",
+      "difficulty": 3,
+      "recommend": false,
+      "instructions": "1.坐姿后倾约45度\n2.双手持重物左右转体\n3.双脚离地增加难度",
+      "precautions": "控制速度不要过快\n腰部有伤者谨慎",
+      "suggestedSets": "3-4组 x 20次"
     },
     {
       "name": "仰卧抬腿",
-      "description": "仰卧，双腿并拢直腿上抬下落。训练下腹肌。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 仰卧，双手置于体侧或臀下\n2. 双腿并拢伸直\n3. 腹肌发力抬腿至垂直地面\n4. 顶峰停留后缓慢下放\n5. 下放至接近地面不停留",
-      "precautions": "下背部紧贴地面避免弓腰\n下放时不要触地保持张力\n脖颈放松不要用力抬头"
+      "englishName": "Lying Leg Raise",
+      "description": "下腹肌",
+      "primaryTarget": "腹直肌",
+      "difficulty": 3,
+      "recommend": false,
+      "instructions": "1.仰卧双手置于臀部下方\n2.双腿并拢直腿上抬至90度\n3.缓慢下放不触地",
+      "precautions": "腰部始终贴地\n全程控制不借力",
+      "suggestedSets": "3-4组 x 15-20次"
     },
     {
       "name": "器械卷腹",
-      "description": "坐姿腹肌训练器，身体前屈。加重腹肌训练。",
-      "difficulty": 1,
+      "englishName": "Machine Crunch",
+      "description": "腹直肌加重",
+      "primaryTarget": "腹直肌",
+      "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 坐姿靠垫，双脚踩实\n2. 双手握把手置于肩前\n3. 呼气向前卷曲身体\n4. 感受腹肌收缩极限\n5. 缓慢回放至起始位置",
-      "precautions": "不要靠手臂力量拉动\n回放时控制速度不弹回\n重量不宜过大导致借力"
+      "instructions": "1.坐姿调整座椅和重量\n2.身体前屈卷腹\n3.控制回放保持张力",
+      "precautions": "适合需要加重刺激的训练者\n注意不要过度前屈伤腰",
+      "suggestedSets": "3组 x 12-15次"
     },
     {
       "name": "侧身平板",
-      "description": "单侧前臂撑地，身体侧向直线。训练腹斜肌和稳定性。",
+      "englishName": "Side Plank",
+      "description": "腹斜肌、核心稳定",
+      "primaryTarget": "腹斜肌",
       "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 侧卧，下方前臂撑地\n2. 双脚叠放，身体成直线\n3. 臀部抬离地面至身体绷直\n4. 保持该姿势呼吸均匀\n5. 换侧重复",
-      "precautions": "臀部不要下沉或过度上抬\n脖颈保持中立位\n肩部不适可减少持续时间"
+      "instructions": "1.单侧前臂撑地身体侧向\n2.保持身体直线\n3.收紧核心保持稳定",
+      "precautions": "每侧均衡训练\n可从膝支撑版开始",
+      "suggestedSets": "3组 x 20-30秒每侧"
     },
     {
       "name": "伐木式",
-      "description": "龙门架绳索从高至低斜拉，类似伐木动作。训练腹斜肌。",
+      "englishName": "Woodchopper",
+      "description": "腹斜肌旋转",
+      "primaryTarget": "腹斜肌",
       "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 龙门架滑轮调至最高位\n2. 侧身站立双手握绳索\n3. 旋转躯干从高向低斜拉\n4. 经过身体前方向对侧下方\n5. 控制回放后再次重复",
-      "precautions": "下肢保持稳定靠核心旋转\n使用腹斜肌而非手臂发力\n重量不要过大影响动作轨迹"
+      "instructions": "1.龙门架绳索从高至低斜拉\n2.身体旋转发力模拟伐木动作\n3.控制回放",
+      "precautions": "核心发力而非手臂\n适合功能性训练",
+      "suggestedSets": "3组 x 12-15次每侧"
     }
   ],
   "core": [
     {
       "name": "鸟狗式",
-      "description": "四足跪姿，对侧手脚交替伸展。核心稳定性训练。",
-      "difficulty": 1,
+      "englishName": "Bird Dog",
+      "description": "核心稳定性",
+      "primaryTarget": "核心",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 四足跪姿，手在肩正下方\n2. 膝盖在髋正下方\n3. 同时伸展右臂和左腿\n4. 至水平位停留2秒\n5. 收回换对侧重复",
-      "precautions": "身体不要向两侧晃动\n伸展时不要抬得过高\n全程收紧核心保持稳定"
+      "instructions": "1.四足跪姿，脊柱中立\n2.对侧手脚同时向前后伸展\n3.保持躯干完全不晃动",
+      "precautions": "动作缓慢控制优先\n核心收紧防止旋转",
+      "suggestedSets": "3-4组 x 10次每侧"
     },
     {
       "name": "死虫式",
-      "description": "仰卧，对侧手脚交替伸展下落。核心控制力训练。",
-      "difficulty": 1,
+      "englishName": "Dead Bug",
+      "description": "核心控制力",
+      "primaryTarget": "核心",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 仰卧，手臂上举腿抬至90度\n2. 下背部紧贴地面\n3. 同时伸展右臂和左腿向下\n4. 距地面一寸处停住\n5. 收回换对侧重复",
-      "precautions": "下背部始终贴地不离开\n不要用惯性完成动作\n动作速度放慢注重控制"
+      "instructions": "1.仰卧四肢朝天\n2.对侧手脚交替下落但不触地\n3.保持腰部始终贴地",
+      "precautions": "腰部贴地是核心收紧的标志\n慢速控制比快速更有用",
+      "suggestedSets": "3-4组 x 10次每侧"
     },
     {
       "name": "瑞士球平板支撑",
-      "description": "前臂置于瑞士球上做平板支撑。不稳定平面增加核心挑战。",
-      "difficulty": 3,
+      "englishName": "Swiss Ball Plank",
+      "description": "不稳定核心",
+      "primaryTarget": "核心",
+      "difficulty": 5,
       "recommend": true,
-      "instructions": "1. 双前臂置于瑞士球上\n2. 脚尖撑地，身体成直线\n3. 收紧核心和臀部\n4. 保持身体稳定不晃动\n5. 均匀呼吸维持姿势",
-      "precautions": "初学者先从地面平板开始\n瑞士球不要充气过满\n肩部不适时减少支撑时间"
+      "instructions": "1.前臂置于瑞士球上\n2.身体保持直线\n3.控制球体不晃动",
+      "precautions": "不稳定平面大幅增加难度\n平面平板可坚持60秒后再尝试",
+      "suggestedSets": "3-4组 x 20-40秒"
     },
     {
       "name": "农夫行走",
-      "description": "双手持大重量哑铃，身体挺直行走。核心抗侧屈能力。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 双手各持大重量哑铃\n2. 挺胸收腹，肩胛下沉\n3. 小步向前行走\n4. 身体保持直立不侧倾\n5. 行走20-30步后转身返回",
-      "precautions": "选择能保持身体稳定的重量\n不要耸肩代偿\n身体倾斜时减小重量"
+      "englishName": "Farmer's Walk",
+      "description": "核心抗侧屈",
+      "primaryTarget": "核心",
+      "difficulty": 4,
+      "recommend": false,
+      "instructions": "1.双手持大重量哑铃\n2.身体挺直向前行走\n3.核心保持收紧不侧倾",
+      "precautions": "选择能走30秒的重量\n核心全程不能松",
+      "suggestedSets": "3-4组 x 30秒"
     },
     {
       "name": "跪姿滑轮卷腹",
-      "description": "龙门架高位，跪姿下卷身体。腹部抗阻训练。",
-      "difficulty": 2,
-      "recommend": true,
-      "instructions": "1. 龙门架滑轮调至最高位\n2. 跪姿背对龙门架握绳索\n3. 双手于耳侧拉住绳索\n4. 屈曲躯干向下卷腹\n5. 控制回放至起始位置",
-      "precautions": "髋关节保持稳定不晃动\n不要靠手臂力量拉动\n回放时不要过度后仰"
+      "englishName": "Cable Crunch",
+      "description": "腹肌抗阻",
+      "primaryTarget": "腹直肌",
+      "difficulty": 3,
+      "recommend": false,
+      "instructions": "1.龙门架高位，跪姿握绳索\n2.身体向下卷曲至最大幅度\n3.控制回放",
+      "precautions": "骨盆保持稳定不要前后移动\n重量适中即可",
+      "suggestedSets": "3组 x 12-15次"
     },
     {
       "name": "龙旗",
-      "description": "仰卧抓握固定物，身体直线上抬。高阶核心力量训练。",
-      "difficulty": 5,
+      "englishName": "Dragon Flag",
+      "description": "高阶核心",
+      "primaryTarget": "核心",
+      "difficulty": 4,
       "recommend": false,
-      "instructions": "1. 仰卧，双手头后抓握固定物\n2. 双腿并拢抬离地面\n3. 核心发力将身体推成直线\n4. 仅上背部接触地面\n5. 缓慢下放至起始位置",
-      "precautions": "高阶动作需足够核心力量\n颈部压力大时停止练习\n初学者从抬腿降阶开始"
+      "instructions": "1.仰卧抓握固定物\n2.身体直线上抬至肩胛骨离地\n3.控制下放不塌腰",
+      "precautions": "高阶动作量力而行\n建议先练好平板支撑",
+      "suggestedSets": "3组 x 5-8次"
     },
     {
       "name": "药球砸地",
-      "description": "站姿，药球从头顶大力砸向地面。爆发力核心训练。",
-      "difficulty": 2,
+      "englishName": "Med Ball Slam",
+      "description": "爆发力核心",
+      "primaryTarget": "核心",
+      "difficulty": 3,
       "recommend": false,
-      "instructions": "1. 站姿双手持药球于头顶\n2. 核心收紧踮脚尖\n3. 用力将药球砸向地面\n4. 顺势屈膝缓冲接球\n5. 立即准备下一次砸地",
-      "precautions": "确保周围空间充足\n选择有弹性的药球\n注意地面不要损坏"
+      "instructions": "1.站姿持药球于头顶\n2.全身发力将球砸向地面\n3.接住弹起的球重复",
+      "precautions": "全力爆发快速完成\n适合HIIT和功能性训练",
+      "suggestedSets": "3-4组 x 10次"
     },
     {
       "name": "帕罗夫推",
-      "description": "侧对龙门架，双手持绳索前推。抗旋转核心训练。",
+      "englishName": "Pallof Press",
+      "description": "抗旋转核心",
+      "primaryTarget": "核心",
       "difficulty": 2,
       "recommend": false,
-      "instructions": "1. 侧对龙门架站立\n2. 双手握绳索于胸前\n3. 双臂向前推出至伸直\n4. 抵抗绳索拉力保持身体不旋转\n5. 缓慢收回后换侧重复",
-      "precautions": "身体保持中立位不旋转\n重量由小到大逐步增加\n推出时勿耸肩"
+      "instructions": "1.侧对龙门架双手持绳索于胸前\n2.前推至手臂伸直\n3.对抗旋转力保持躯干不动",
+      "precautions": "核心防旋转极其重要\n重量不需要太大",
+      "suggestedSets": "3组 x 10次每侧"
     }
   ]
 }

@@ -2,11 +2,14 @@ export type BodyPart = 'chest' | 'back' | 'shoulder' | 'leg' | 'arm' | 'abs' | '
 
 export interface Exercise {
   name: string;
+  englishName: string;
   description: string;
-  difficulty: number; // 1-5, higher = harder
-  recommend: boolean; // recommended for beginners
+  primaryTarget: string;
+  difficulty: number;
+  recommend: boolean;
   instructions: string;
   precautions: string;
+  suggestedSets: string;
 }
 
 export type MyExercises = Record<BodyPart, string[]>;
