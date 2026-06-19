@@ -49,20 +49,21 @@ function getSplitLabel(ids: string[]): string {
 }
 
 const cardioIcons: Record<string, React.ReactNode> = {
-  '慢跑': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="5" r="2"/><path d="M10 12l-2-2-3 3"/><path d="M14 10l2-4 4 2"/><path d="M12 14l-1 4"/><path d="M12 14l3-1 1 3"/></svg>,
-  '跳绳': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="4" r="2"/><path d="M12 6v14"/><path d="M5 10c0 0 3-2 7 0s7 0 7 0"/><path d="M5 16c0 0 3-2 7 0s7 0 7 0"/></svg>,
-  '骑行': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M12 7v5"/><path d="M7 17l3-5 3 2 3-4"/></svg>,
-  '动感单车': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="3"/><path d="M9 11v8"/><path d="M15 11v8"/><line x1="7" y1="20" x2="17" y2="20"/></svg>,
-  '游泳': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 12c2-2 6-2 8 0s6 2 8 0"/><path d="M5 16c2-2 6-2 8 0s6 2 8 0"/><path d="M5 8c2-2 6-2 8 0s6 2 8 0"/></svg>,
+  '跑步机爬坡': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 20l8-14 3 4 5-8"/><circle cx="12" cy="6" r="2"/></svg>,
   '划船机': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 8h16"/><path d="M4 16h16"/><path d="M8 8v8"/><path d="M16 8v8"/><line x1="12" y1="6" x2="12" y2="18"/></svg>,
+  '动感单车': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="3"/><path d="M9 11v8"/><path d="M15 11v8"/><line x1="7" y1="20" x2="17" y2="20"/></svg>,
   '椭圆机': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><ellipse cx="12" cy="12" rx="8" ry="6"/><line x1="4" y1="12" x2="6" y2="8"/><line x1="20" y1="12" x2="18" y2="8"/></svg>,
-  '羽毛球': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="6" r="1.5"/><path d="M12 7.5V18"/><path d="M8 14l4 4 4-4"/></svg>,
-  '篮球': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4v16"/><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>,
-  '足球': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>,
-  '网球': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="16" r="2"/><path d="M12 14V8"/><circle cx="12" cy="5" r="1" fill="currentColor"/><path d="M16 8l-8 8"/></svg>,
-  'HIIT': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="3 18 7 10 10 16 14 6 17 12 21 8"/></svg>,
-  '楼梯机': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 20h16"/><path d="M6 20V14h3v-4h3V4h3"/></svg>,
-  '爬坡': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 20l8-14 3 4 5-8"/><circle cx="12" cy="6" r="2"/></svg>,
+  '游泳': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 12c2-2 6-2 8 0s6 2 8 0"/><path d="M5 16c2-2 6-2 8 0s6 2 8 0"/><path d="M5 8c2-2 6-2 8 0s6 2 8 0"/></svg>,
+  '快走': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="5" r="2"/><path d="M10 12l-2-2-3 3"/><path d="M14 10l2-4 4 2"/></svg>,
+  '空气自行车': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M12 7v5"/></svg>,
+  '爬楼机': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 20h16"/><path d="M6 20V14h3v-4h3V4h3"/></svg>,
+  '战绳': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 4c0 0 6 2 6 8s6 8 6 8"/><path d="M18 4c0 0-6 2-6 8s-6 8-6 8"/></svg>,
+  '登山跑': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="20" r="2"/><line x1="8" y1="14" x2="12" y2="20"/><line x1="16" y1="14" x2="12" y2="20"/><path d="M8 8l2-2 4 2 2-4"/></svg>,
+  '健身操': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 4h16"/><path d="M4 10h16"/><path d="M4 16h16"/><line x1="8" y1="10" x2="8" y2="16"/><line x1="16" y1="10" x2="16" y2="16"/></svg>,
+  '跑步机跑步': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="5" r="2"/><path d="M10 12l-2-2-3 3"/><path d="M14 10l2-4 4 2"/><path d="M12 14l-1 4"/></svg>,
+  '跳绳': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="4" r="2"/><path d="M12 6v14"/><path d="M5 10c0 0 3-2 7 0s7 0 7 0"/><path d="M5 16c0 0 3-2 7 0s7 0 7 0"/></svg>,
+  'HIIT冲刺跑': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="3 18 7 10 10 16 14 6 17 12 21 8"/></svg>,
+  '波比跳': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="6" r="2"/><path d="M12 8v4"/><path d="M8 20l4-8 4 8"/><line x1="12" y1="16" x2="12" y2="20"/></svg>,
 };
 
 export default function TodayPage() {
@@ -226,20 +227,25 @@ export default function TodayPage() {
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <h3 className={styles.modalTitle}>选择有氧运动</h3>
             <div className={styles.cardioGrid}>
-              {cardioOptions.map((c) => {
-                const checked = selectedCardio === c;
-                return (
-                  <button
-                    key={c}
-                    className={`${styles.cardioItem} ${checked ? styles.cardioItemActive : ''}`}
-                    onClick={() => setSelectedCardio(checked ? '' : c)}
-                  >
-                    <span className={styles.cardioIcon}>{cardioIcons[c] || null}</span>
-                    <span className={styles.cardioLabel}>{c}</span>
-                    {checked && <span style={{ fontSize: '14px', marginLeft: 'auto' }}>&#10003;</span>}
-                  </button>
-                );
-              })}
+              {(Object.entries(cardioOptions) as [string, string[]][]).map(([tier, items]) => (
+                <div key={tier}>
+                  <div className={styles.cardioTier}>{tier} 级</div>
+                  {items.map((c) => {
+                    const checked = selectedCardio === c;
+                    return (
+                      <button
+                        key={c}
+                        className={`${styles.cardioItem} ${checked ? styles.cardioItemActive : ''}`}
+                        onClick={() => setSelectedCardio(checked ? '' : c)}
+                      >
+                        <span className={styles.cardioIcon}>{cardioIcons[c] || null}</span>
+                        <span className={styles.cardioLabel}>{c}</span>
+                        {checked && <span style={{ fontSize: '14px', marginLeft: 'auto' }}>&#10003;</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
             <button className={styles.modalDone} onClick={() => setShowCardioModal(false)}>完成</button>
           </div>

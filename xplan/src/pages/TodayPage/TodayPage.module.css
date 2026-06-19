@@ -178,6 +178,14 @@
   color: var(--text-inverse);
 }
 
+.cardioTier {
+  font-size: 10px;
+  font-weight: var(--font-bold);
+  color: var(--accent);
+  padding: 8px 0 4px;
+  letter-spacing: 2px;
+}
+
 .cardioIcon {
   width: 24px; height: 24px;
   display: flex; align-items: center; justify-content: center;
