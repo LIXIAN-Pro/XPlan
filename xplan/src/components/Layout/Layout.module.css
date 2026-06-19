@@ -33,4 +33,12 @@
 }
 
 .headerSpacer { width: 32px; flex-shrink: 0; }
-.pageContent { padding: 20px; }
+.pageContent {
+  padding: 20px;
+  animation: pageIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageIn {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
