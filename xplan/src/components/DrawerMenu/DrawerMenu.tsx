@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { clearUser } from '../../utils/storage';
@@ -17,7 +18,13 @@ export default function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
     onClose();
   };
 
+  const [confirmLogout, setConfirmLogout] = useState(false);
+
   const handleLogout = () => {
+    if (!confirmLogout) {
+      setConfirmLogout(true);
+      return;
+    }
     clearUser();
     onClose();
     navigate('/login');
@@ -75,12 +82,20 @@ export default function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
           ))}
         </div>
         <div className={styles.drawerFooter}>
-          <button className={styles.logoutBtn} onClick={handleLogout}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
-            </svg>
-            <span>{t('me.logout')}</span>
-          </button>
+          {confirmLogout ? (
+            <div className={styles.logoutConfirm}>
+              <span className={styles.logoutConfirmText}>确认退出？</span>
+              <button className={styles.logoutYes} onClick={handleLogout}>退出</button>
+              <button className={styles.logoutNo} onClick={() => setConfirmLogout(false)}>取消</button>
+            </div>
+          ) : (
+            <button className={styles.logoutBtn} onClick={handleLogout}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>{t('me.logout')}</span>
+            </button>
+          )}
         </div>
       </div>
     </>

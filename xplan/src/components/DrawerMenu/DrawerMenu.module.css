@@ -34,3 +34,37 @@
   color: var(--text-tertiary); letter-spacing: 0.02em;
   background: none; border: none;
 }
+
+.logoutConfirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.logoutConfirmText {
+  font-size: 11px;
+  color: var(--text-secondary);
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.logoutYes {
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: var(--font-semibold);
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+}
+
+.logoutNo {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: var(--font-medium);
+  background: var(--bg-raised);
+  border: 0.5px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: 3px;
+}

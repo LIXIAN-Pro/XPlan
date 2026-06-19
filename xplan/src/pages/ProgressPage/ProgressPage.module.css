@@ -53,7 +53,7 @@
   background: var(--accent-dim);
 }
 
-.historyPending { opacity: 0.5; }
+.historyPending { opacity: 0.7; }
 
 .historyDate {
   font-size: var(--text-sm);
