@@ -176,12 +176,17 @@
 .modalOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0);
   z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  animation: overlayIn 0.25s ease forwards;
+}
+
+@keyframes overlayIn {
+  to { background: rgba(0, 0, 0, 0.85); }
 }
 
 .modal {
@@ -193,6 +198,12 @@
   box-shadow: var(--shadow-lg);
   padding: 16px 14px 20px;
   border-radius: 8px;
+  animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalIn {
+  0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .modalName {
