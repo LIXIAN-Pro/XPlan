@@ -17,6 +17,7 @@ export default function ExercisesPage() {
   const [detailEx, setDetailEx] = useState<Exercise | null>(null);
   const [showSelectedOnly, setShowSelectedOnly] = useState(true);
   const [openParts, setOpenParts] = useState<Set<BodyPart>>(new Set());
+  const [exitingIds, setExitingIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     const data = getAppData();
@@ -34,11 +35,19 @@ export default function ExercisesPage() {
   };
 
   const addExercise = (part: BodyPart, name: string) => {
-    setMyExercises((prev) => {
-      const current = [...prev[part]];
-      if (!current.includes(name)) current.push(name);
-      return { ...prev, [part]: current };
-    });
+    setExitingIds((prev) => new Set(prev).add(name));
+    setTimeout(() => {
+      setMyExercises((prev) => {
+        const current = [...prev[part]];
+        if (!current.includes(name)) current.push(name);
+        return { ...prev, [part]: current };
+      });
+      setExitingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(name);
+        return next;
+      });
+    }, 250);
   };
 
   const removeExercise = (part: BodyPart, name: string) => {
@@ -119,7 +128,7 @@ export default function ExercisesPage() {
                 </button>
                 <div className={`${styles.partExercises} ${isOpen ? styles.partExercisesOpen : ''}`}>
                     {exercises.map((ex) => (
-                      <div key={ex.name} className={styles.exerciseCard}>
+                      <div key={ex.name} className={`${styles.exerciseCard} ${exitingIds.has(ex.name) ? styles.exerciseCardExit : ''}`}>
                         <div style={{ flex: 1, minWidth: 0 }} onClick={() => setDetailEx(ex)}>
                           <div className={styles.exerciseName}>{ex.name}</div>
                           <div className={styles.exerciseDesc}>{ex.description}</div>
