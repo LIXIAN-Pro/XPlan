@@ -75,7 +75,7 @@ export function getAppData(): AppData {
     myExercises: defaultMyExercises,
     trainingRecords: defaultTrainingRecords,
     personalRecords: defaultPersonalRecords,
-    themeColor: 'green',
+    themeColor: 'hermes',
   };
 }
 

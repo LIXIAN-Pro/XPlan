@@ -47,7 +47,7 @@ export interface UserData {
   password: string; // stored as-is for local-only use
 }
 
-export type ThemeColor = 'green' | 'orange' | 'pink';
+export type ThemeColor = 'hermes' | 'charcoal' | 'bottega' | 'cartier' | 'tiffany' | 'lv';
 
 export interface AppData {
   user: UserData | null;

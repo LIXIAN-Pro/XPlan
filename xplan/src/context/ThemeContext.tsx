@@ -8,7 +8,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'green',
+  theme: 'hermes',
   setTheme: () => {},
 });
 

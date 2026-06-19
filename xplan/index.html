@@ -9,7 +9,7 @@
     <script>
       (function(){
         var d=localStorage.getItem('xplan_data');
-        var t='green';
+        var t='hermes';
         if(d){try{var p=JSON.parse(d);if(p.themeColor)t=p.themeColor;}catch(e){}}
         document.documentElement.setAttribute('data-theme',t);
       })();
