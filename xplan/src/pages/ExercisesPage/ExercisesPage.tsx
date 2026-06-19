@@ -51,10 +51,18 @@ export default function ExercisesPage() {
   };
 
   const removeExercise = (part: BodyPart, name: string) => {
-    setMyExercises((prev) => {
-      const current = prev[part].filter((n) => n !== name);
-      return { ...prev, [part]: current };
-    });
+    setExitingIds((prev) => new Set(prev).add(name));
+    setTimeout(() => {
+      setMyExercises((prev) => {
+        const current = prev[part].filter((n) => n !== name);
+        return { ...prev, [part]: current };
+      });
+      setExitingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(name);
+        return next;
+      });
+    }, 250);
   };
 
   const getExercisesForPart = (part: BodyPart): Exercise[] => {
