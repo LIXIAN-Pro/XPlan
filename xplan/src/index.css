@@ -102,39 +102,39 @@ body {
 
 /* === ACCENT THEMES === */
 [data-theme="hermes"] {
-  --accent: #FF9540;
-  --accent-dim: rgba(255, 149, 64, 0.08);
-  --accent-dim-strong: rgba(255, 149, 64, 0.15);
+  --accent: #FF770F;
+  --accent-dim: rgba(255, 119, 15, 0.06);
+  --accent-dim-strong: rgba(255, 119, 15, 0.12);
 }
 
 [data-theme="charcoal"] {
-  --accent: #5C5856;
-  --accent-dim: rgba(92, 88, 86, 0.08);
-  --accent-dim-strong: rgba(92, 88, 86, 0.15);
+  --accent: #343130;
+  --accent-dim: rgba(52, 49, 48, 0.06);
+  --accent-dim-strong: rgba(52, 49, 48, 0.12);
 }
 
 [data-theme="bottega"] {
-  --accent: #10A844;
-  --accent-dim: rgba(16, 168, 68, 0.08);
-  --accent-dim-strong: rgba(16, 168, 68, 0.15);
+  --accent: #0D8937;
+  --accent-dim: rgba(13, 137, 55, 0.06);
+  --accent-dim-strong: rgba(13, 137, 55, 0.12);
 }
 
 [data-theme="cartier"] {
-  --accent: #B23035;
-  --accent-dim: rgba(178, 48, 53, 0.08);
-  --accent-dim-strong: rgba(178, 48, 53, 0.15);
+  --accent: #8D262B;
+  --accent-dim: rgba(141, 38, 43, 0.06);
+  --accent-dim-strong: rgba(141, 38, 43, 0.12);
 }
 
 [data-theme="tiffany"] {
-  --accent: #0DDDD7;
-  --accent-dim: rgba(13, 221, 215, 0.08);
-  --accent-dim-strong: rgba(13, 221, 215, 0.15);
+  --accent: #09BBB6;
+  --accent-dim: rgba(9, 187, 182, 0.06);
+  --accent-dim-strong: rgba(9, 187, 182, 0.12);
 }
 
 [data-theme="lv"] {
-  --accent: #5C4840;
-  --accent-dim: rgba(92, 72, 64, 0.08);
-  --accent-dim-strong: rgba(92, 72, 64, 0.15);
+  --accent: #453630;
+  --accent-dim: rgba(69, 54, 48, 0.06);
+  --accent-dim-strong: rgba(69, 54, 48, 0.12);
 }
 
 /* === ELEMENT RESETS === */
