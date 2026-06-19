@@ -119,6 +119,60 @@ export default function TodayPage() {
   const hasStrength = selectedIds.length > 0;
   const canStart = hasStrength ? allPartsHaveExercises : selectedCardio !== '';
 
+  const getTips = (): string[] => {
+    const tips: string[] = [];
+    const partSet = new Set(selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[]);
+    const partCount = partSet.size;
+
+    if (partCount === 0 && selectedCardio) {
+      tips.push('今天是纯有氧日，保持心率在最大心率的60-80%，燃脂效果最佳');
+      return tips;
+    }
+
+    if (partSet.has('chest') && partSet.has('shoulder')) {
+      tips.push('胸+肩组合属于经典三分化推日，建议先练胸再练肩');
+    }
+    if (partSet.has('back') && partSet.has('arm')) {
+      tips.push('背+手臂属于三分化拉日，注意引体向上和划船的次序');
+    }
+    if (partSet.has('chest') && partSet.has('arm')) {
+      tips.push('胸+手臂组合，建议先做大重量卧推，手臂训练放后面');
+    }
+    if (partSet.has('leg') && partSet.has('abs')) {
+      tips.push('腿+腹组合，深蹲等复合动作已经充分刺激核心');
+    }
+
+    if (selectedCardio && partCount > 0) {
+      tips.push('建议先做力量训练再做有氧，力量训练时糖原充足力量更好');
+    }
+
+    if (partCount >= 4) {
+      tips.push('今天训练部位较多，注意控制总时长在90分钟以内，避免过度训练');
+    }
+    if (partCount >= 3 && selectedCardio) {
+      tips.push('力量+有氧的训练量较大，训练后及时补充蛋白质和碳水');
+    }
+    if (!selectedCardio && partCount >= 3) {
+      tips.push('可以考虑每周加入1-2次有氧训练，有助于心肺功能和恢复');
+    }
+
+    if (partCount === 1 && partSet.has('leg')) {
+      tips.push('练腿日是最辛苦的一天，充分热身，组间休息可延长至2-3分钟');
+    }
+    if (partCount === 1 && partSet.has('core')) {
+      tips.push('核心训练建议放在训练末尾，保持每组动作质量优先');
+    }
+
+    if (selectedCardio && !partCount) {
+      const tier = (cardioOptions as Record<string, string[]>).S?.includes(selectedCardio) ? 'S' : '';
+      if (tier === 'S') tips.push(`${selectedCardio} 是 S 级有氧运动，燃脂效率最高`);
+    }
+
+    return tips;
+  };
+
+  const tips = getTips();
+
   const handleApply = () => {
     if (!canStart) return;
     const d = getAppData();
@@ -150,6 +204,14 @@ export default function TodayPage() {
           <span className={styles.dateDisplay}>{dateDisplay}</span>
           {splitLabel && <span className={styles.splitTag}>{splitLabel}</span>}
         </div>
+
+        {tips.length > 0 && (
+          <div className={styles.tipBox}>
+            {tips.map((tip, i) => (
+              <div key={i} className={styles.tipItem}>{tip}</div>
+            ))}
+          </div>
+        )}
 
         {/* Strength section */}
         <div className={styles.sectionBox}>
