@@ -5,7 +5,7 @@ import styles from './HomePage.module.css';
 
 const TRAINING_GUIDE = {
   title: '训练计划',
-  desc: '新手健身指南：三分化与五分化训练详解',
+  desc: '',
   sections: [
     {
       title: '三分化训练',
@@ -78,14 +78,12 @@ export default function HomePage() {
         <div className={styles.card} onClick={() => setShowGuide(true)}>
           <span className={styles.cardLabel}>指南</span>
           <h2 className={styles.cardTitle}>{TRAINING_GUIDE.title}</h2>
-          <p className={styles.cardDesc}>{TRAINING_GUIDE.desc}</p>
         </div>
 
         {Object.entries(plans).map(([key, plan]) => (
           <div key={key} className={styles.card} onClick={() => setActivePlan(key)}>
             <span className={styles.cardLabel}>{planLabels[key]}</span>
             <h2 className={styles.cardTitle}>{plan.title}</h2>
-            <p className={styles.cardDesc}>{plan.desc}</p>
           </div>
         ))}
       </div>
