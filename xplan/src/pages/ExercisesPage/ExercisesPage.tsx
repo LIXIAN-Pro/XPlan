@@ -191,7 +191,6 @@ export default function ExercisesPage() {
             <div className={styles.modalEngName}>{detailEx.englishName}</div>
             <div className={styles.modalMeta}>
               <span className={styles.modalMetaItem}>{detailEx.primaryTarget}</span>
-              <span className={styles.modalMetaItem}>难度 {'★'.repeat(detailEx.difficulty)}</span>
             </div>
             <div className={styles.modalSets}>{detailEx.suggestedSets}</div>
             <div className={styles.modalSection}>
