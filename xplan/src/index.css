@@ -15,7 +15,7 @@ html, body, #root {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang SC", sans-serif;
-  background: #0A0A0A;
+  background: #000;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -37,11 +37,11 @@ body {
 /* === DESIGN TOKENS === */
 :root {
   /* Background layers — 4 depths */
-  --bg: #0A0A0A;
-  --bg-raised: #0F0F0F;
-  --surface: #141414;
-  --surface-high: #1A1A1A;
-  --surface-highest: #222222;
+  --bg: #000000;
+  --bg-raised: #080808;
+  --surface: #0C0C0C;
+  --surface-high: #111111;
+  --surface-highest: #181818;
 
   /* Text — 4 levels */
   --text: #FAFAFA;
@@ -102,39 +102,39 @@ body {
 
 /* === ACCENT THEMES === */
 [data-theme="hermes"] {
-  --accent: #FF770F;
-  --accent-dim: rgba(255, 119, 15, 0.06);
-  --accent-dim-strong: rgba(255, 119, 15, 0.12);
+  --accent: #FF9540;
+  --accent-dim: rgba(255, 149, 64, 0.08);
+  --accent-dim-strong: rgba(255, 149, 64, 0.15);
 }
 
 [data-theme="charcoal"] {
-  --accent: #343130;
-  --accent-dim: rgba(52, 49, 48, 0.06);
-  --accent-dim-strong: rgba(52, 49, 48, 0.12);
+  --accent: #5C5856;
+  --accent-dim: rgba(92, 88, 86, 0.08);
+  --accent-dim-strong: rgba(92, 88, 86, 0.15);
 }
 
 [data-theme="bottega"] {
-  --accent: #0D8937;
-  --accent-dim: rgba(13, 137, 55, 0.06);
-  --accent-dim-strong: rgba(13, 137, 55, 0.12);
+  --accent: #10A844;
+  --accent-dim: rgba(16, 168, 68, 0.08);
+  --accent-dim-strong: rgba(16, 168, 68, 0.15);
 }
 
 [data-theme="cartier"] {
-  --accent: #8D262B;
-  --accent-dim: rgba(141, 38, 43, 0.06);
-  --accent-dim-strong: rgba(141, 38, 43, 0.12);
+  --accent: #B23035;
+  --accent-dim: rgba(178, 48, 53, 0.08);
+  --accent-dim-strong: rgba(178, 48, 53, 0.15);
 }
 
 [data-theme="tiffany"] {
-  --accent: #09BBB6;
-  --accent-dim: rgba(9, 187, 182, 0.06);
-  --accent-dim-strong: rgba(9, 187, 182, 0.12);
+  --accent: #0DDDD7;
+  --accent-dim: rgba(13, 221, 215, 0.08);
+  --accent-dim-strong: rgba(13, 221, 215, 0.15);
 }
 
 [data-theme="lv"] {
-  --accent: #453630;
-  --accent-dim: rgba(69, 54, 48, 0.06);
-  --accent-dim-strong: rgba(69, 54, 48, 0.12);
+  --accent: #5C4840;
+  --accent-dim: rgba(92, 72, 64, 0.08);
+  --accent-dim-strong: rgba(92, 72, 64, 0.15);
 }
 
 /* === ELEMENT RESETS === */

@@ -21,7 +21,7 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 10, 0.55);
+  background: rgba(0, 0, 0, 0.55);
   z-index: 1;
 }
 
