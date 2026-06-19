@@ -20,7 +20,7 @@ export default function Layout({ children, onBack }: LayoutProps) {
       <div className={styles.pageHeader}>
         {onBack ? (
           <button className={styles.backBtn} onClick={onBack} aria-label="Back">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="19" y1="12" x2="5" y2="12" />
               <polyline points="12 19 5 12 12 5" />
             </svg>
@@ -30,7 +30,7 @@ export default function Layout({ children, onBack }: LayoutProps) {
         )}
         <h1 className={styles.pageTitle}>XPLAN</h1>
         <button className={styles.menuBtn} onClick={() => setMenuOpen(true)} aria-label="Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="21" y2="18" />
