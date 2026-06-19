@@ -117,11 +117,6 @@
   border: 0.5px solid var(--border);
 }
 
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
 .bmiLabel {
   font-size: var(--text-xs);
   color: var(--text-tertiary);
