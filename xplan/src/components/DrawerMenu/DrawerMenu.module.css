@@ -4,7 +4,7 @@
 .drawer {
   position: fixed; top: 0; left: 0; bottom: 0;
   width: 170px; max-width: 65vw;
-  background: #060606; z-index: 201;
+  background: #0F0F0F; z-index: 201;
   transform: translateX(-100%);
   transition: transform 0.2s ease;
   border-right: 0.5px solid var(--border);
