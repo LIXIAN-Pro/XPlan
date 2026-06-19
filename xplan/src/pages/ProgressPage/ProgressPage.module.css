@@ -1,61 +1,3 @@
-.dayDetail {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  background: var(--surface-high);
-  border: 0.5px solid var(--border);
-  padding: 12px 14px;
-  border-radius: 3px;
-  margin: 14px 0;
-}
-
-.detailDate {
-  font-size: var(--text-sm);
-  font-weight: var(--font-bold);
-  color: var(--text);
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.detailTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  flex: 1;
-  min-width: 0;
-}
-
-.detailTag {
-  font-size: var(--text-xs);
-  padding: 4px 10px;
-  background: var(--accent);
-  color: var(--text-inverse);
-  border-radius: 3px;
-  font-weight: var(--font-medium);
-}
-
-.detailCardioTag {
-  font-size: var(--text-xs);
-  padding: 4px 10px;
-  background: var(--accent);
-  color: var(--text-inverse);
-  border-radius: 3px;
-  font-weight: var(--font-medium);
-}
-
-.detailEmpty {
-  font-size: var(--text-sm);
-  color: var(--text-tertiary);
-  flex: 1;
-}
-
-.detailStatus {
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
-  flex-shrink: 0;
-}
-
 .headerRow {
   display: flex;
   justify-content: space-between;
@@ -64,10 +6,18 @@
   padding-bottom: 6px;
   border-bottom: 0.5px solid var(--border);
 }
+
 .headerRow .historyTitle {
   margin: 0;
   padding: 0;
   border: none;
+}
+
+.historyTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--text);
+  letter-spacing: 2px;
 }
 
 .exportBtn {
@@ -78,16 +28,6 @@
   background: none;
   border: 0.5px solid var(--border);
   border-radius: 3px;
-}
-
-.historyTitle {
-  font-size: var(--text-sm);
-  font-weight: var(--font-bold);
-  color: var(--text);
-  letter-spacing: 2px;
-  margin: 20px 0 10px;
-  padding-bottom: 6px;
-  border-bottom: 0.5px solid var(--border);
 }
 
 .historyList {
@@ -113,21 +53,12 @@
   background: var(--accent-dim);
 }
 
-.historyPending {
-  opacity: 0.5;
-}
+.historyPending { opacity: 0.5; }
 
 .historyDate {
   font-size: var(--text-sm);
   font-weight: var(--font-bold);
   color: var(--text);
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.historyStatus {
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -158,6 +89,121 @@
   font-weight: var(--font-medium);
 }
 
+.historyStatus {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Modal */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  animation: overlayIn 0.25s ease forwards;
+}
+
+@keyframes overlayIn {
+  to { background: rgba(0, 0, 0, 0.85); }
+}
+
+.modal {
+  width: 100%;
+  max-width: 300px;
+  background: var(--surface-high);
+  border: 0.5px solid var(--border);
+  padding: 20px 16px;
+  border-radius: 3px;
+  animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalIn {
+  0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modalTitle {
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.modalTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.modalTag {
+  font-size: var(--text-xs);
+  padding: 4px 10px;
+  background: var(--accent);
+  color: var(--text-inverse);
+  border-radius: 3px;
+  font-weight: var(--font-medium);
+}
+
+.modalExercises {
+  margin-bottom: 12px;
+}
+
+.modalLabel {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.modalExList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.modalEx {
+  font-size: var(--text-xs);
+  padding: 3px 8px;
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  border-radius: 3px;
+}
+
+.modalStatus {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.modalEmpty {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  padding: 12px 0;
+}
+
+.modalClose {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  background: var(--accent);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 3px;
+}
 
 .emptyState {
   text-align: center;

@@ -16,8 +16,14 @@ export default function ProgressPage() {
   const entries = Object.entries(records).sort((a, b) => b[0].localeCompare(a[0]));
 
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [modalDate, setModalDate] = useState<string | null>(null);
 
-  const selectedRecord = selectedDate ? records[selectedDate] : null;
+  const modalRecord = modalDate ? records[modalDate] : null;
+
+  const handleDayClick = (dateStr: string) => {
+    setSelectedDate(dateStr === selectedDate ? null : dateStr);
+    setModalDate(dateStr);
+  };
 
   const exportCSV = () => {
     const data = getAppData();
@@ -44,32 +50,9 @@ export default function ProgressPage() {
     <Layout onBack={() => navigate('/home')}>
       <Calendar
         records={records}
-        onDayClick={(dateStr) => setSelectedDate(dateStr === selectedDate ? null : dateStr)}
+        onDayClick={handleDayClick}
         selectedDate={selectedDate}
       />
-
-      {selectedDate && (
-        <div className={styles.dayDetail}>
-          <div className={styles.detailDate}>{selectedDate.slice(5)}</div>
-          {selectedRecord ? (
-            <>
-              <div className={styles.detailTags}>
-                {selectedRecord.parts.map((p) => (
-                  <span key={p} className={styles.detailTag}>{PART_LABELS[p] || p}</span>
-                ))}
-                {selectedRecord.cardio && (
-                  <span className={styles.detailCardioTag}>{selectedRecord.cardio}</span>
-                )}
-              </div>
-              <div className={styles.detailStatus}>
-                {selectedRecord.completed ? '已完成' : '未完成'}
-              </div>
-            </>
-          ) : (
-            <div className={styles.detailEmpty}>暂无训练数据</div>
-          )}
-        </div>
-      )}
 
       {entries.length > 0 && (
         <>
@@ -102,6 +85,43 @@ export default function ProgressPage() {
         <div className={styles.emptyState}>
           <p className={styles.emptyText}>还没有训练记录</p>
           <p className={styles.emptySub}>开始你的第一次训练吧</p>
+        </div>
+      )}
+
+      {/* Day detail modal */}
+      {modalDate && (
+        <div className={styles.modalOverlay} onClick={() => setModalDate(null)}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <h3 className={styles.modalTitle}>{modalDate}</h3>
+            {modalRecord ? (
+              <>
+                <div className={styles.modalTags}>
+                  {modalRecord.parts.map((p) => (
+                    <span key={p} className={styles.modalTag}>{PART_LABELS[p] || p}</span>
+                  ))}
+                  {modalRecord.cardio && (
+                    <span className={styles.modalTag}>{modalRecord.cardio}</span>
+                  )}
+                </div>
+                {modalRecord.exercises.length > 0 && (
+                  <div className={styles.modalExercises}>
+                    <span className={styles.modalLabel}>打卡动作</span>
+                    <div className={styles.modalExList}>
+                      {modalRecord.exercises.map((ex) => (
+                        <span key={ex} className={styles.modalEx}>{ex}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div className={styles.modalStatus}>
+                  {modalRecord.completed ? '已完成' : '未完成'}
+                </div>
+              </>
+            ) : (
+              <p className={styles.modalEmpty}>暂无训练数据</p>
+            )}
+            <button className={styles.modalClose} onClick={() => setModalDate(null)}>关闭</button>
+          </div>
         </div>
       )}
     </Layout>
