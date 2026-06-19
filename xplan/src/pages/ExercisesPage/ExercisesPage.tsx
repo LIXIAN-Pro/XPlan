@@ -117,8 +117,7 @@ export default function ExercisesPage() {
                   </span>
                   <span className={styles.partArrow}>{isOpen ? '^' : 'v'}</span>
                 </button>
-                {isOpen && (
-                  <div className={styles.partExercises}>
+                <div className={`${styles.partExercises} ${isOpen ? styles.partExercisesOpen : ''}`}>
                     {exercises.map((ex) => (
                       <div key={ex.name} className={styles.exerciseCard}>
                         <div style={{ flex: 1, minWidth: 0 }} onClick={() => setDetailEx(ex)}>
@@ -151,7 +150,6 @@ export default function ExercisesPage() {
                       </div>
                     ))}
                   </div>
-                )}
               </div>
             );
           })}
