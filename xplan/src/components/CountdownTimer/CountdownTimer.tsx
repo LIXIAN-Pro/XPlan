@@ -97,13 +97,13 @@ export default function CountdownTimer({ onComplete }: CountdownTimerProps) {
           </button>
         ))}
       </div>
-      <div className={styles.timerControls} style={{ marginTop: 8 }}>
+      <div className={styles.startResetRow}>
         {running ? (
-          <button className={styles.timerBtn} onClick={stop}>STOP</button>
+          <button className={`${styles.timerBtn} ${styles.timerBtnStop}`} onClick={stop}>STOP</button>
         ) : (
-          <button className={`${styles.timerBtn} ${styles.timerBtnActive}`} onClick={start}>START</button>
+          <button className={`${styles.timerBtn} ${!running ? styles.timerBtnActive : ''}`} onClick={start}>START</button>
         )}
-        <button className={styles.timerBtn} onClick={reset}>RESET</button>
+        <button className={`${styles.timerBtn} ${styles.timerBtnReset}`} onClick={reset}>RESET</button>
       </div>
     </div>
   );

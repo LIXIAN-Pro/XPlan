@@ -68,3 +68,29 @@
   color: var(--text-inverse);
   border-color: transparent;
 }
+
+.timerBtnStop {
+  background: var(--danger);
+  color: #fff;
+  border-color: transparent;
+}
+
+.timerBtnReset {
+  background: var(--bg-raised);
+  color: var(--text-tertiary);
+  border-color: var(--border);
+}
+
+.startResetRow {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+.startResetRow .timerBtn {
+  min-width: 80px;
+  height: 32px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+}

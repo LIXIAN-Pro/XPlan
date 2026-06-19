@@ -44,6 +44,20 @@ export default function PlanPage() {
   const hasStrength = exercises.length > 0;
   const hasCardio = !!record?.cardio;
 
+  const exerciseGroups = useMemo(() => {
+    if (!record) return [];
+    const myExs = data.myExercises;
+    const groups: { part: string; exercises: string[] }[] = [];
+    const partLabels: Record<string, string> = { chest: '胸部', back: '背部', shoulder: '肩部', leg: '腿部', arm: '手臂', abs: '腹部', core: '核心' };
+    record.parts.forEach((part) => {
+      const exs = record.exercises.filter((ex) => myExs[part]?.includes(ex));
+      if (exs.length > 0) {
+        groups.push({ part: partLabels[part] || part, exercises: exs });
+      }
+    });
+    return groups;
+  }, [record, data.myExercises]);
+
   if (!record || (!hasStrength && !hasCardio)) {
     return (
       <Layout onBack={() => navigate('/today')}>
@@ -136,20 +150,25 @@ export default function PlanPage() {
           {timerDone && <div className={styles.timerDoneNote}>REST COMPLETE</div>}
 
           <div className={styles.checklist}>
-            {exercises.map((ex) => {
-              const done = checkedExercises.has(ex);
-              return (
-                <div key={ex} className={`${styles.checkItem} ${done ? styles.checkItemDone : ''}`}>
-                  <button
-                    className={`${styles.checkBox} ${done ? styles.checkBoxDone : ''}`}
-                    onClick={() => toggleCheck(ex)}
-                  >
-                    {done ? 'X' : ''}
-                  </button>
-                  <span className={`${styles.checkName} ${done ? styles.checkNameDone : ''}`}>{ex}</span>
-                </div>
-              );
-            })}
+            {exerciseGroups.map((group) => (
+              <div key={group.part}>
+                {exerciseGroups.length > 1 && <div className={styles.sectionDivider}>{group.part}训练动作</div>}
+                {group.exercises.map((ex) => {
+                  const done = checkedExercises.has(ex);
+                  return (
+                    <div key={ex} className={`${styles.checkItem} ${done ? styles.checkItemDone : ''}`}>
+                      <button
+                        className={`${styles.checkBox} ${done ? styles.checkBoxDone : ''}`}
+                        onClick={() => toggleCheck(ex)}
+                      >
+                        {done ? 'X' : ''}
+                      </button>
+                      <span className={`${styles.checkName} ${done ? styles.checkNameDone : ''}`}>{ex}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </>
       )}
