@@ -1,36 +1,21 @@
 .bwRow {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 14px;
-  background: var(--surface-high);
-  border: 0.5px solid var(--border);
-  padding: 8px 12px;
-  border-radius: 3px;
+  padding: 0 2px;
 }
 
 .bwLabel {
   font-size: var(--text-sm);
   font-weight: var(--font-semibold);
   color: var(--text-secondary);
-  flex-shrink: 0;
 }
 
-.bwInput {
-  flex: 1;
-  background: none;
-  border: none;
-  padding: 2px 0;
-  font-size: var(--text-sm);
-  color: var(--text);
-  min-width: 0;
-}
-
-.bwInput:focus { outline: none; }
-
-.bwUnit {
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
+.bwValue {
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--accent);
 }
 
 /* Card — compact */

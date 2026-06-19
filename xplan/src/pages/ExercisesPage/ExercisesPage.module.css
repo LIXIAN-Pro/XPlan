@@ -97,10 +97,10 @@
 
 .toolBtn {
   flex: 1;
-  padding: 8px;
-  font-size: 11px;
-  font-weight: var(--font-medium);
-  letter-spacing: 1px;
+  padding: 12px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  letter-spacing: 2px;
   background: var(--bg-raised);
   border: 0.5px solid var(--border);
   color: var(--text-secondary);

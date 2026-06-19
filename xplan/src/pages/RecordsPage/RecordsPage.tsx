@@ -143,16 +143,12 @@ export default function RecordsPage() {
     <Layout onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/home'); }}>
       <div className={styles.bwRow}>
         <span className={styles.bwLabel}>体重</span>
-        <input
-          className={styles.bwInput}
-          type="text"
-          inputMode="decimal"
-          placeholder="输入体重计算倍率"
-          value={bodyWeight}
-          onChange={(e) => setBodyWeight(e.target.value)}
-          onBlur={saveBodyWeight}
-        />
-        <span className={styles.bwUnit}>KG</span>
+          <span className={styles.bwValue}>{bodyWeight || '--'}</span>
+          <span className={styles.bwLabel}>KG</span>
+          <button className={styles.bwEdit} onClick={() => {
+            const v = prompt('输入体重 KG', bodyWeight);
+            if (v !== null) { setBodyWeight(v); saveBodyWeight(); }
+          }}>修改</button>        <span className={styles.bwUnit}>KG</span>
       </div>
 
       {allDefs.map((def) => {
