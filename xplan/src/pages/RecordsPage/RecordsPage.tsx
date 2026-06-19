@@ -54,7 +54,8 @@ export default function RecordsPage() {
 
   const current = (def: RecordDef): RecordHistoryItem | null => {
     const arr = getHistory(def);
-    return arr.length > 0 ? arr[arr.length - 1] : null;
+    if (arr.length === 0) return null;
+    return arr.reduce((max, item) => parseNum(item.value) > parseNum(max.value) ? item : max, arr[0]);
   };
 
   const startEdit = (def: RecordDef) => {
@@ -164,9 +165,11 @@ export default function RecordsPage() {
         return (
           <div key={def.key} className={styles.card}>
             <div className={styles.cardHeader}>
-              <span className={styles.cardLabel}>{def.label}</span>
+              <div className={styles.cardTopRow}>
+                <span className={styles.cardLabel}>{def.label}</span>
+                <span className={styles.recordLabel}>最高纪录</span>
+              </div>
               {r && <span className={styles.cardRatio}>自身体重: {r}</span>}
-              {!def.isWeight && cur && <span className={styles.cardUnit}>{def.unit}</span>}
             </div>
 
             {editing === def.key ? (
@@ -189,7 +192,7 @@ export default function RecordsPage() {
               </div>
             ) : (
               <div className={styles.cardValue} onClick={() => startEdit(def)}>
-                {cur ? cur.value : <span className={styles.cardPlaceholder}>点击录入</span>}
+                {cur ? <>{cur.value}<span className={styles.cardValueUnit}>{def.unit}</span></> : <span className={styles.cardPlaceholder}>点击录入</span>}
               </div>
             )}
 

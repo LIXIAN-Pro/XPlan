@@ -162,28 +162,16 @@
   gap: 2px;
 }
 
-.cardioItem {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
-  background: var(--bg-raised);
-  border: none;
-  color: var(--text-secondary);
-  border-radius: 3px;
-  width: 100%;
-}
-
 .cardioItemActive {
   background: var(--accent);
   color: var(--text-inverse);
 }
 
 .cardioTier {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: var(--font-bold);
   color: var(--accent);
-  background: var(--accent-dim);
+  background: var(--accent-dim-strong);
   padding: 6px 12px;
   letter-spacing: 2px;
   border-radius: 2px;
@@ -191,17 +179,30 @@
   width: 100%;
 }
 
+.cardioItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  font-size: var(--text-sm);
+  background: var(--bg-raised);
+  border: none;
+  color: var(--text-secondary);
+  border-radius: 3px;
+  width: 100%;
+}
+
 .cardioIcon {
-  width: 24px; height: 24px;
+  width: 28px; height: 28px;
   display: flex; align-items: center; justify-content: center;
 }
 
-.cardioLabel { font-size: 10px; letter-spacing: 0.5px; }
+.cardioLabel { font-size: 12px; letter-spacing: 0.5px; }
 
 /* Fixed button */
 .btnBar {
   position: fixed;
-  bottom: 60px;
+  bottom: 66px;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;

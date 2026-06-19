@@ -44,15 +44,27 @@
 
 .cardHeader {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  flex-direction: column;
+  gap: 2px;
   margin-bottom: 4px;
 }
 
+.cardTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
 .cardLabel {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: var(--font-bold);
   color: var(--text);
+  letter-spacing: 1px;
+}
+
+.recordLabel {
+  font-size: 10px;
+  color: var(--accent);
   letter-spacing: 1px;
 }
 
@@ -71,12 +83,20 @@
 }
 
 .cardValue {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: var(--font-bold);
   color: var(--accent);
   letter-spacing: -0.02em;
   padding: 2px 0 8px;
   cursor: pointer;
+}
+
+.cardValueUnit {
+  font-size: 14px;
+  font-weight: var(--font-medium);
+  color: var(--text-tertiary);
+  margin-left: 6px;
+  letter-spacing: 0.02em;
 }
 
 .cardPlaceholder {
