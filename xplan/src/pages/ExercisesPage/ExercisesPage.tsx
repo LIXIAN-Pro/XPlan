@@ -141,7 +141,6 @@ export default function ExercisesPage() {
                       <div key={ex.name} className={`${styles.exerciseCard} ${exitingIds.has(ex.name) ? styles.exerciseCardExit : ''}`}>
                         <div style={{ flex: 1, minWidth: 0 }} onClick={() => setDetailEx(ex)}>
                           <div className={styles.exerciseName}>{ex.name}</div>
-                          <div className={styles.exerciseDesc}>{ex.description}</div>
                           <div className={styles.exerciseMeta}>
                             <span className={styles.difficultyBars}>
                               {[1, 2, 3, 4, 5].map((lvl) => (
