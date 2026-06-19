@@ -12,6 +12,7 @@ export default function LoginPage() {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const validatePassword = (pw: string): string | null => {
@@ -44,7 +45,6 @@ export default function LoginPage() {
       }
       data.user = { phone, password };
       saveAppData(data);
-      navigate('/home');
     } else {
       if (!data.user) {
         setError(t('login.errNoAccount'));
@@ -54,8 +54,9 @@ export default function LoginPage() {
         setError(t('login.errCredentials'));
         return;
       }
-      navigate('/home');
     }
+    setLoading(true);
+    setTimeout(() => navigate('/home'), 800);
   };
 
   return (
@@ -104,8 +105,12 @@ export default function LoginPage() {
             />
           </div>
           {error && <p className={styles.error}>{error}</p>}
-          <button className={styles.btn} type="submit">
-            {mode === 'login' ? t('login.btnLogin') : t('login.btnRegister')}
+          <button className={`${styles.btn} ${loading ? styles.btnLoading : ''}`} type="submit" disabled={loading}>
+            {loading ? (
+              <span className={styles.spinner} />
+            ) : (
+              mode === 'login' ? t('login.btnLogin') : t('login.btnRegister')
+            )}
           </button>
         </form>
       </div>
