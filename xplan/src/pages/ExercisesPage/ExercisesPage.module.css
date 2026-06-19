@@ -33,7 +33,7 @@
   font-weight: var(--font-semibold);
   background: var(--surface-high);
   border: 0.5px solid var(--border);
-  border-left: 2px solid var(--accent);
+  border-left: 3px solid var(--accent);
   color: var(--text);
   border-radius: 0 3px 3px 0;
   letter-spacing: 0.03em;
