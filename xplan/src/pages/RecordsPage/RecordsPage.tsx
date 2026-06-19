@@ -13,9 +13,9 @@ interface RecordDef {
 }
 
 const BUILT_IN: RecordDef[] = [
-  { key: 'benchPress', label: '卧推', unit: 'kg', isWeight: true },
-  { key: 'squat', label: '深蹲', unit: 'kg', isWeight: true },
-  { key: 'deadlift', label: '硬拉', unit: 'kg', isWeight: true },
+  { key: 'benchPress', label: '卧推', unit: 'KG', isWeight: true },
+  { key: 'squat', label: '深蹲', unit: 'KG', isWeight: true },
+  { key: 'deadlift', label: '硬拉', unit: 'KG', isWeight: true },
   { key: 'pullUps', label: '引体向上', unit: '个', isWeight: false },
 ];
 
@@ -195,8 +195,18 @@ export default function RecordsPage() {
                   <div className={styles.historyList}>
                     {[...history].reverse().map((h, i) => (
                       <div key={i} className={`${styles.historyItem} ${i === 0 ? styles.historyItemLatest : ''}`}>
-                        <span className={styles.historyVal}>{h.value}</span>
+                        <span className={styles.historyVal}>{h.value} {def.unit}</span>
                         <span className={styles.historyDate}>{h.date}</span>
+                        <button className={styles.historyDel} onClick={(e) => {
+                          e.stopPropagation();
+                          const d = getAppData();
+                          if (BUILT_IN.some(b => b.key === def.key)) {
+                            const arr = (d.personalRecords as any)[def.key].filter((_: any, idx: number) => idx !== history.length - 1 - i);
+                            (d.personalRecords as any)[def.key] = arr;
+                          }
+                          saveAppData(d);
+                          setRecords(d.personalRecords);
+                        }}>&times;</button>
                       </div>
                     ))}
                   </div>
