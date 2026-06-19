@@ -182,22 +182,15 @@
 .cardioItem {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 14px;
+  padding: 14px 16px;
   font-size: var(--text-sm);
-  background: var(--surface-high);
-  border: 0.5px solid var(--border);
+  font-weight: var(--font-medium);
+  background: var(--bg-raised);
+  border: none;
   color: var(--text);
   border-radius: 3px;
   width: 100%;
 }
-
-.cardioIcon {
-  width: 32px; height: 32px;
-  display: flex; align-items: center; justify-content: center;
-}
-
-.cardioLabel { font-size: 13px; letter-spacing: 0.5px; }
 
 /* Fixed button */
 .btnBar {
@@ -213,7 +206,9 @@
 }
 
 .applyBtn {
-  width: 100%;
+  width: calc(100% - 40px);
+  margin: 0 auto;
+  display: block;
   padding: 16px;
   font-size: var(--text-base);
   font-weight: var(--font-bold);
