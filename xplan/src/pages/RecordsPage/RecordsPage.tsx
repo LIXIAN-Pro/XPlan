@@ -150,11 +150,6 @@ export default function RecordsPage() {
         }}>修改</button>
       </div>
 
-      {bw > 0 && (
-        <div className={styles.ratioBanner}>
-          体重倍数参考：卧推 {(() => { const c = current(BUILT_IN[0]); return c ? ratioText(c.value) : '--'; })()} / 深蹲 {(() => { const c = current(BUILT_IN[1]); return c ? ratioText(c.value) : '--'; })()} / 硬拉 {(() => { const c = current(BUILT_IN[2]); return c ? ratioText(c.value) : '--'; })()}
-        </div>
-      )}
 
       {allDefs.map((def) => {
         const cur = current(def);
@@ -164,12 +159,15 @@ export default function RecordsPage() {
 
         return (
           <div key={def.key} className={styles.card}>
+            {(() => { const c = current(def); const r = c && def.isWeight ? ratioText(c.value) : ''; return (
             <div className={styles.cardHeader}>
               <div className={styles.cardTopRow}>
                 <span className={styles.cardLabel}>{def.label}</span>
+                <span className={styles.cardMid}>{r || ''}</span>
                 <span className={styles.recordLabel}>最高纪录</span>
               </div>
             </div>
+            ); })()}
 
             {editing === def.key ? (
               <div className={styles.editRow}>

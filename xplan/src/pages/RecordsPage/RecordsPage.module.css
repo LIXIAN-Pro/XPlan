@@ -59,6 +59,14 @@
   letter-spacing: 1px;
 }
 
+.cardMid {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--accent);
+  flex: 1;
+  text-align: center;
+}
+
 .recordLabel {
   font-size: 10px;
   color: var(--accent);

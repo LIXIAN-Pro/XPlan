@@ -238,7 +238,7 @@ export default function TodayPage() {
                         className={`${styles.cardioItem} ${checked ? styles.cardioItemActive : ''}`}
                         onClick={() => setSelectedCardio(checked ? '' : c)}
                       >
-                        <span className={styles.cardioIcon}>{cardioIcons[c] || null}</span>
+                        <span className={styles.cardioIcon} style={{color: checked ? 'var(--text-inverse)' : 'var(--accent)'}}>{cardioIcons[c] || null}</span>
                         <span className={styles.cardioLabel}>{c}</span>
                         {checked && <span style={{ fontSize: '14px', marginLeft: 'auto' }}>&#10003;</span>}
                       </button>

@@ -193,11 +193,11 @@
 }
 
 .cardioIcon {
-  width: 28px; height: 28px;
+  width: 32px; height: 32px;
   display: flex; align-items: center; justify-content: center;
 }
 
-.cardioLabel { font-size: 12px; letter-spacing: 0.5px; }
+.cardioLabel { font-size: 13px; letter-spacing: 0.5px; }
 
 /* Fixed button */
 .btnBar {
