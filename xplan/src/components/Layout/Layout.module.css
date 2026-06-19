@@ -1,4 +1,4 @@
-.page { min-height: 100vh; min-height: 100dvh; padding-bottom: 56px; }
+.page { min-height: 100vh; min-height: 100dvh; padding-bottom: 60px; }
 
 .pageHeader {
   padding: 0 12px;
@@ -34,7 +34,7 @@
 
 .headerSpacer { width: 32px; flex-shrink: 0; }
 .pageContent {
-  padding: 20px;
+  padding: 24px 18px;
   animation: pageIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

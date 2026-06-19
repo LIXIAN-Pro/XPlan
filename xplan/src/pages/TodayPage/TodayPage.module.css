@@ -201,7 +201,7 @@
 /* Fixed button */
 .btnBar {
   position: fixed;
-  bottom: 48px;
+  bottom: 52px;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
