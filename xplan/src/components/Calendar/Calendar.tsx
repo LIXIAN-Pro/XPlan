@@ -58,6 +58,7 @@ export default function Calendar({ records, onDayClick, selectedDate }: Calendar
         className={`${styles.day} ${hasTraining ? styles.dayActive : ''} ${isCompleted ? styles.dayCompleted : ''} ${isToday ? styles.dayToday : ''} ${isSelected ? styles.daySelected : ''} ${onDayClick ? styles.dayClickable : ''}`}
         onClick={onDayClick ? () => onDayClick(dateStr) : undefined}
       >
+        {!isCompleted && <span className={styles.dayNumber}>{d}</span>}
         {hasTraining && record.parts.length > 0 && (
           <div className={styles.dayLabels}>
             {record.parts.slice(0, 2).map((p) => (

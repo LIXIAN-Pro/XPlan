@@ -56,8 +56,8 @@
 }
 
 .genderBtnActive {
-  background: var(--accent);
-  color: var(--text-inverse);
+  background: var(--accent-dim-strong);
+  color: var(--accent);
   border-color: var(--accent);
 }
 
@@ -80,8 +80,8 @@
 }
 
 .chipActive {
-  background: var(--accent);
-  color: var(--text-inverse);
+  background: var(--accent-dim-strong);
+  color: var(--accent);
   border-color: var(--accent);
 }
 
