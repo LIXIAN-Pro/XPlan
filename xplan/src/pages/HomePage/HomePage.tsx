@@ -78,7 +78,6 @@ export default function HomePage() {
           <span className={styles.cardLabel}>指南</span>
           <h2 className={styles.cardTitle}>{TRAINING_GUIDE.title}</h2>
           <p className={styles.cardDesc}>{TRAINING_GUIDE.desc}</p>
-          <span className={styles.cardArrow}>&gt;</span>
         </div>
 
         {Object.entries(plans).map(([key, plan]) => (
@@ -86,7 +85,6 @@ export default function HomePage() {
             <span className={styles.cardLabel}>{planLabels[key]}</span>
             <h2 className={styles.cardTitle}>{plan.title}</h2>
             <p className={styles.cardDesc}>{plan.desc}</p>
-            <span className={styles.cardArrow}>&gt;</span>
           </div>
         ))}
       </div>

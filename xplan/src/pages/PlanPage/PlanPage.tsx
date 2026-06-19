@@ -124,42 +124,9 @@ export default function PlanPage() {
       ) : (
         <>
 
-      {/* Cardio timer section */}
-      {hasCardio && (
-        <div className={styles.cardioSection}>
-          <div className={styles.cardioHeader}>
-            <span className={styles.cardioTitle}>{record.cardio}</span>
-            <span className={styles.cardioTotalTime}>{fmt(cardioTotal)}</span>
-          </div>
-          <div className={styles.cardioTimerValue}>{fmt(cardioElapsed)}</div>
-          <div className={styles.cardioControls}>
-            {cardioRunning ? (
-              <button className={styles.cardioStopBtn} onClick={cardioStop}>暂停</button>
-            ) : (
-              <button className={styles.cardioStartBtn} onClick={cardioStart}>
-                {cardioElapsed > 0 ? '继续' : '开始有氧'}
-              </button>
-            )}
-          </div>
-          {cardioLaps.length > 0 && (
-            <div className={styles.cardioLaps}>
-              {cardioLaps.map((lap) => (
-                <div key={lap.id} className={styles.cardioLapItem}>
-                  <span>组{lap.id}</span>
-                  <span>{fmt(lap.duration)}</span>
-                  <span className={styles.cardioLapTime}>{lap.time}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
       {/* Strength section */}
       {hasStrength && (
         <>
-          {hasCardio && <div className={styles.sectionDivider}>力量训练</div>}
-
           <CountdownTimer onComplete={() => setTimerDone(true)} />
           {timerDone && <div className={styles.timerDoneNote}>REST COMPLETE</div>}
 
@@ -178,6 +145,40 @@ export default function PlanPage() {
                 </div>
               );
             })}
+          </div>
+        </>
+      )}
+
+      {/* Cardio timer section */}
+      {hasCardio && (
+        <>
+          {hasStrength && <div className={styles.sectionDivider}>有氧运动</div>}
+          <div className={styles.cardioSection}>
+            <div className={styles.cardioHeader}>
+              <span className={styles.cardioTitle}>{record.cardio}</span>
+              <span className={styles.cardioTotalTime}>{fmt(cardioTotal)}</span>
+            </div>
+            <div className={styles.cardioTimerValue}>{fmt(cardioElapsed)}</div>
+            <div className={styles.cardioControls}>
+              {cardioRunning ? (
+                <button className={styles.cardioStopBtn} onClick={cardioStop}>暂停</button>
+              ) : (
+                <button className={styles.cardioStartBtn} onClick={cardioStart}>
+                  {cardioElapsed > 0 ? '继续' : '开始有氧'}
+                </button>
+              )}
+            </div>
+            {cardioLaps.length > 0 && (
+              <div className={styles.cardioLaps}>
+                {cardioLaps.map((lap) => (
+                  <div key={lap.id} className={styles.cardioLapItem}>
+                    <span>组{lap.id}</span>
+                    <span>{fmt(lap.duration)}</span>
+                    <span className={styles.cardioLapTime}>{lap.time}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </>
       )}
