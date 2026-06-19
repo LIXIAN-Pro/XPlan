@@ -1,29 +1,74 @@
+.greeting {
+  padding: 4px 0 20px;
+}
+
+.greetTop {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.greetTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.greetAccent {
+  color: var(--accent);
+}
 
 .cards {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .card {
+  position: relative;
   background: var(--surface-high);
-  padding: 20px;
-  box-shadow: var(--shadow-sm);
+  border: 0.5px solid var(--border);
+  padding: 18px 16px;
   border-radius: 3px;
 }
 
-.cardTitle {
-  font-size: var(--text-lg);
+.cardLabel {
+  display: inline-block;
+  font-size: 9px;
   font-weight: var(--font-bold);
+  letter-spacing: 2px;
   color: var(--accent);
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-1);
+  background: var(--accent-dim);
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.cardTitle {
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--text);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
 }
 
 .cardDesc {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  line-height: 1.6;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+.cardArrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  font-size: 12px;
 }
 
 .modalOverlay {
