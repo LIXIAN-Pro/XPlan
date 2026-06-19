@@ -206,7 +206,7 @@
 }
 
 .applyBtn {
-  width: calc(100% - 40px);
+  width: calc(100% - 20px);
   margin: 0 auto;
   display: block;
   padding: 16px;

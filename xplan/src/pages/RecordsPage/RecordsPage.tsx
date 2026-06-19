@@ -120,15 +120,6 @@ export default function RecordsPage() {
     });
   };
 
-  const progress = (def: RecordDef): number | null => {
-    const arr = getHistory(def);
-    if (arr.length < 2) return null;
-    const first = parseNum(arr[0].value);
-    const last = parseNum(arr[arr.length - 1].value);
-    if (last > first) return last - first;
-    return null;
-  };
-
   const allDefs: RecordDef[] = [
     ...BUILT_IN,
     ...records.customRecords.map((c) => ({
@@ -154,7 +145,6 @@ export default function RecordsPage() {
       {allDefs.map((def) => {
         const cur = current(def);
         const history = getHistory(def);
-        const prog = progress(def);
         const historyOpen = showHistory.has(def.key);
 
         return (
@@ -164,7 +154,10 @@ export default function RecordsPage() {
               <div className={styles.cardTopRow}>
                 <span className={styles.cardLabel}>{def.label}</span>
                 <span className={styles.cardMid}>{r || ''}</span>
-                <span className={styles.recordLabel}>最高纪录</span>
+                <span className={styles.recordLabel}>
+                  最高纪录
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)" stroke="none" style={{marginLeft:4,verticalAlign:'middle'}}><path d="M5 16l2-6 3 4 4-8 3 8 2-4 3 2v5a1 1 0 01-1 1H6a1 1 0 01-1-1v-2z"/></svg>
+                </span>
               </div>
             </div>
             ); })()}
@@ -211,12 +204,6 @@ export default function RecordsPage() {
               </>
             )}
 
-            {prog !== null && (
-              <div className={styles.recordMeta}>
-                <span className={styles.progressUp}>+{prog}{def.unit}</span>
-                <span>{history.length} 次</span>
-              </div>
-            )}
           </div>
         );
       })}
