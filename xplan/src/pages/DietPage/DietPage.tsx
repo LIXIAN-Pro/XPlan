@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import Layout from '../../components/Layout/Layout';
 import { calculateDiet, type DietResult } from '../../utils/dietCalculator';
@@ -6,16 +6,31 @@ import styles from './DietPage.module.css';
 
 type PlanType = 'muscle' | 'fatLoss' | 'weightLoss' | 'maintain';
 
+const CACHE_KEY = 'xplan_diet_form';
+
+function loadCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  return {};
+}
+
 export default function DietPage() {
   const { t } = useLanguage();
-  const [weight, setWeight] = useState('');
-  const [height, setHeight] = useState('');
-  const [age, setAge] = useState('25');
-  const [gender, setGender] = useState<'male' | 'female'>('male');
-  const [activity, setActivity] = useState<'sedentary' | 'light' | 'moderate' | 'active' | 'very_active'>('moderate');
+  const cache = loadCache();
+  const [weight, setWeight] = useState(cache.weight || '');
+  const [height, setHeight] = useState(cache.height || '');
+  const [age, setAge] = useState(cache.age || '25');
+  const [gender, setGender] = useState<'male' | 'female'>(cache.gender || 'male');
+  const [activity, setActivity] = useState<'sedentary' | 'light' | 'moderate' | 'active' | 'very_active'>(cache.activity || 'moderate');
   const [result, setResult] = useState<DietResult | null>(null);
-  const [activePlan, setActivePlan] = useState<PlanType>('muscle');
+  const [activePlan, setActivePlan] = useState<PlanType>(cache.activePlan || 'muscle');
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ weight, height, age, gender, activity, activePlan }));
+  }, [weight, height, age, gender, activity, activePlan]);
 
   const PLAN_TYPES: PlanType[] = ['muscle', 'fatLoss', 'weightLoss', 'maintain'];
 
@@ -143,7 +158,7 @@ export default function DietPage() {
         ))}
       </div>
 
-      <div className={styles.planContent}>
+      <div className={styles.planContent} key={activePlan}>
         <div className={styles.macroRow}>
           <div className={styles.macroItem}>
             <span className={styles.macroValue}>{plan ? plan.calories : '--'}</span>
