@@ -238,7 +238,35 @@
   font-size: var(--text-lg);
   font-weight: var(--font-bold);
   color: var(--accent);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
+}
+
+.modalEngName {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.modalMeta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.modalMetaItem {
+  font-size: 11px;
+  padding: 3px 8px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: 3px;
+}
+
+.modalSets {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text);
+  margin-bottom: 16px;
 }
 
 .modalDesc {

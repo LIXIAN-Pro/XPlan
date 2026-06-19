@@ -188,7 +188,12 @@ export default function ExercisesPage() {
         <div className={styles.modalOverlay} onClick={() => setDetailEx(null)}>
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.modalName}>{detailEx.name}</div>
-            <div className={styles.modalDesc}>{detailEx.description}</div>
+            <div className={styles.modalEngName}>{detailEx.englishName}</div>
+            <div className={styles.modalMeta}>
+              <span className={styles.modalMetaItem}>{detailEx.primaryTarget}</span>
+              <span className={styles.modalMetaItem}>难度 {'★'.repeat(detailEx.difficulty)}</span>
+            </div>
+            <div className={styles.modalSets}>{detailEx.suggestedSets}</div>
             <div className={styles.modalSection}>
               <div className={styles.modalSectionTitle}>动作要领</div>
               <div className={styles.modalText}>{detailEx.instructions}</div>
