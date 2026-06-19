@@ -71,6 +71,7 @@ export default function HomePage() {
         <h1 className={styles.greetTitle}>
           准备好<span className={styles.greetAccent}>训练</span>了吗
         </h1>
+        <p className={styles.greetHint}>点击下方卡片查看详细内容</p>
       </div>
 
       <div className={styles.cards}>

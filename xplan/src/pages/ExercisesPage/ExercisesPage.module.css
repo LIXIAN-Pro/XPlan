@@ -51,7 +51,7 @@
   align-items: center;
   justify-content: center;
   font-size: 10px;
-  color: var(--text-tertiary);
+  color: var(--accent);
   transition: transform 0.3s ease;
 }
 
