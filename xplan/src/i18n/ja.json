@@ -71,6 +71,7 @@
     "cardio": "有酸素トレーニング",
     "none": "なし",
     "start": "トレーニング開始",
+    "emptyWarning": "一部の部位に種目が選択されていません。種目ページで追加してください",
     "days": ["日", "月", "火", "水", "木", "金", "土"]
   },
   "plan": {
@@ -79,6 +80,7 @@
     "start": "開始", "stop": "停止", "reset": "リセット",
     "cardio": "有酸素",
     "empty": "今日の種目が選択されていません。\n先に種目ページでトレーニング種目を選択してください。",
+    "emptyHint": "種目ページで各部位に少なくとも1つの種目を選択してください",
     "emptyBtn": "種目を選ぶ",
     "submit": "完了",
     "completed": "{done}/{total} 完了"
@@ -90,7 +92,7 @@
     "bmi": "BMI",
     "status": "状態", "maintain": "維持カロリー",
     "bmiLabels": { "underweight": "痩せ気味", "normal": "標準", "overweight": "太り気味", "obese": "肥満" },
-    "tabs": { "muscle": "増量食", "fatLoss": "減脂食", "weightLoss": "減量食", "maintain": "維持食" },
+    "tabs": { "muscle": "増量", "fatLoss": "減量", "weightLoss": "減脂", "maintain": "維持" },
     "calories": "カロリー", "protein": "タンパク質", "carbs": "炭水化物", "fat": "脂質",
     "unit": "KCAL/日",
     "descriptions": {
@@ -110,9 +112,12 @@
   },
   "records": {
     "title": "自己ベスト",
-    "bench": "ベンチプレス", "squat": "スクワット", "deadlift": "デッドリフト",
+    "bench": "ベンチプレス", "squat": "スクワット", "deadlift": "デッドリフト", "pullUps": "懸垂",
+    "custom": "カスタム",
     "placeholder": "例 100kg",
-    "save": "保存"
+    "save": "保存",
+    "bodyWeight": "体重",
+    "bodyWeightPlaceholder": "体重を入力"
   },
   "progress": {
     "title": "進捗管理",
@@ -122,5 +127,12 @@
     "notDone": "未完了",
     "weekdays": ["日", "月", "火", "水", "木", "金", "土"]
   },
-  "theme": { "green": "グリーン", "orange": "オレンジ", "pink": "ピンク" }
+  "theme": {
+    "hermes": "エルメスオレンジ",
+    "charcoal": "チャコールグレー",
+    "bottega": "ボッテガグリーン",
+    "cartier": "カルティエレッド",
+    "tiffany": "ティファニーブルー",
+    "lv": "ルイ・ヴィトンブラウン"
+  }
 }

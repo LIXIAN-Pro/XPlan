@@ -71,6 +71,7 @@
     "cardio": "有氧训练",
     "none": "无",
     "start": "开始训练",
+    "emptyWarning": "部分训练部位尚未选择动作，请前往训练动作页面添加",
     "days": ["日", "一", "二", "三", "四", "五", "六"]
   },
   "plan": {
@@ -79,6 +80,7 @@
     "start": "开始", "stop": "停止", "reset": "重置",
     "cardio": "有氧",
     "empty": "今日尚未选择训练动作。\n请先前往训练动作页面选择你要训练的动作。",
+    "emptyHint": "请确保在训练动作页面为所选部位至少选择了1个动作",
     "emptyBtn": "选择动作",
     "submit": "完成打卡",
     "completed": "{done}/{total} 已完成"
@@ -90,7 +92,7 @@
     "bmi": "BMI",
     "status": "状态", "maintain": "维持热量",
     "bmiLabels": { "underweight": "偏瘦", "normal": "正常", "overweight": "偏胖", "obese": "肥胖" },
-    "tabs": { "muscle": "增肌饮食", "fatLoss": "减脂饮食", "weightLoss": "减肥饮食", "maintain": "维持饮食" },
+    "tabs": { "muscle": "增肌", "fatLoss": "减脂", "weightLoss": "减肥", "maintain": "维持" },
     "calories": "热量", "protein": "蛋白质", "carbs": "碳水", "fat": "脂肪",
     "unit": "千卡/天",
     "descriptions": {
@@ -110,9 +112,12 @@
   },
   "records": {
     "title": "个人记录",
-    "bench": "卧推", "squat": "深蹲", "deadlift": "硬拉",
+    "bench": "卧推", "squat": "深蹲", "deadlift": "硬拉", "pullUps": "引体向上",
+    "custom": "自定义项目",
     "placeholder": "例如 100kg",
-    "save": "保存"
+    "save": "保存",
+    "bodyWeight": "体重",
+    "bodyWeightPlaceholder": "输入体重计算倍率"
   },
   "progress": {
     "title": "进度追踪",
@@ -122,5 +127,12 @@
     "notDone": "未完成",
     "weekdays": ["日", "一", "二", "三", "四", "五", "六"]
   },
-  "theme": { "green": "荧光绿", "orange": "活力橙", "pink": "粉色" }
+  "theme": {
+    "hermes": "爱马仕橙",
+    "charcoal": "炭灰色",
+    "bottega": "葆蝶家绿",
+    "cartier": "卡地亚红",
+    "tiffany": "蒂芙尼蓝",
+    "lv": "路易威登棕"
+  }
 }

@@ -71,6 +71,7 @@
     "cardio": "유산소 훈련",
     "none": "없음",
     "start": "훈련 시작",
+    "emptyWarning": "일부 부위에 운동이 선택되지 않았습니다. 운동 페이지에서 추가하세요",
     "days": ["일", "월", "화", "수", "목", "금", "토"]
   },
   "plan": {
@@ -79,6 +80,7 @@
     "start": "시작", "stop": "정지", "reset": "리셋",
     "cardio": "유산소",
     "empty": "오늘 선택된 운동이 없습니다.\n먼저 운동 페이지에서 훈련할 종목을 선택하세요.",
+    "emptyHint": "운동 페이지에서 각 부위별로 최소 1개 이상의 운동을 선택했는지 확인하세요",
     "emptyBtn": "운동 선택",
     "submit": "완료",
     "completed": "{done}/{total} 완료"
@@ -90,7 +92,7 @@
     "bmi": "BMI",
     "status": "상태", "maintain": "유지 칼로리",
     "bmiLabels": { "underweight": "저체중", "normal": "정상", "overweight": "과체중", "obese": "비만" },
-    "tabs": { "muscle": "근육 증량식", "fatLoss": "체지방 감량식", "weightLoss": "체중 감량식", "maintain": "유지식" },
+    "tabs": { "muscle": "벌크", "fatLoss": "컷팅", "weightLoss": "다이어트", "maintain": "유지" },
     "calories": "칼로리", "protein": "단백질", "carbs": "탄수화물", "fat": "지방",
     "unit": "KCAL/일",
     "descriptions": {
@@ -110,9 +112,12 @@
   },
   "records": {
     "title": "개인 기록",
-    "bench": "벤치 프레스", "squat": "스쿼트", "deadlift": "데드리프트",
+    "bench": "벤치 프레스", "squat": "스쿼트", "deadlift": "데드리프트", "pullUps": "풀업",
+    "custom": "커스텀",
     "placeholder": "예 100kg",
-    "save": "저장"
+    "save": "저장",
+    "bodyWeight": "체중",
+    "bodyWeightPlaceholder": "체중 입력"
   },
   "progress": {
     "title": "진행 추적",
@@ -122,5 +127,12 @@
     "notDone": "미완료",
     "weekdays": ["일", "월", "화", "수", "목", "금", "토"]
   },
-  "theme": { "green": "그린", "orange": "오렌지", "pink": "핑크" }
+  "theme": {
+    "hermes": "에르메스 오렌지",
+    "charcoal": "차콜 그레이",
+    "bottega": "보테가 그린",
+    "cartier": "까르띠에 레드",
+    "tiffany": "티파니 블루",
+    "lv": "루이비통 브라운"
+  }
 }

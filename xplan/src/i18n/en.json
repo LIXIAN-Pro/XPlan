@@ -71,6 +71,7 @@
     "cardio": "CARDIO TRAINING",
     "none": "NONE",
     "start": "START TRAINING",
+    "emptyWarning": "Some body parts have no exercises selected. Please add exercises in the Exercises page",
     "days": ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
   },
   "plan": {
@@ -79,6 +80,7 @@
     "start": "START", "stop": "STOP", "reset": "RESET",
     "cardio": "CARDIO",
     "empty": "No exercises selected for today.\nPlease go to the Exercises page to select your training exercises first.",
+    "emptyHint": "Make sure you have selected at least 1 exercise for each body part in the Exercises page",
     "emptyBtn": "SELECT EXERCISES",
     "submit": "SUBMIT",
     "completed": "{done}/{total} COMPLETED"
@@ -90,7 +92,7 @@
     "bmi": "BMI",
     "status": "STATUS", "maintain": "MAINTAIN",
     "bmiLabels": { "underweight": "Underweight", "normal": "Normal", "overweight": "Overweight", "obese": "Obese" },
-    "tabs": { "muscle": "MUSCLE GAIN", "fatLoss": "FAT LOSS", "weightLoss": "WEIGHT LOSS", "maintain": "MAINTAIN" },
+    "tabs": { "muscle": "BULK", "fatLoss": "CUT", "weightLoss": "SHRED", "maintain": "MAINTAIN" },
     "calories": "CALORIES", "protein": "PROTEIN", "carbs": "CARBS", "fat": "FAT",
     "unit": "KCAL/DAY",
     "descriptions": {
@@ -109,10 +111,13 @@
     "logout": "LOGOUT"
   },
   "records": {
-    "title": "PERSONAL RECORDS",
-    "bench": "BENCH PRESS", "squat": "SQUAT", "deadlift": "DEADLIFT",
+    "title": "RECORDS",
+    "bench": "BENCH PRESS", "squat": "SQUAT", "deadlift": "DEADLIFT", "pullUps": "PULL UPS",
+    "custom": "CUSTOM",
     "placeholder": "e.g. 100kg",
-    "save": "SAVE"
+    "save": "SAVE",
+    "bodyWeight": "BW",
+    "bodyWeightPlaceholder": "Enter body weight"
   },
   "progress": {
     "title": "PROGRESS",
@@ -122,5 +127,12 @@
     "notDone": "NOT DONE",
     "weekdays": ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
   },
-  "theme": { "green": "GREEN", "orange": "ORANGE", "pink": "PINK" }
+  "theme": {
+    "hermes": "HERMES ORANGE",
+    "charcoal": "CHARCOAL GRAY",
+    "bottega": "BOTTEGA GREEN",
+    "cartier": "CARTIER RED",
+    "tiffany": "TIFFANY BLUE",
+    "lv": "LOUIS VUITTON BROWN"
+  }
 }
