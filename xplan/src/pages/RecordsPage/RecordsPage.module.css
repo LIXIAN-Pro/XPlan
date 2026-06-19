@@ -32,7 +32,7 @@
 
 /* Card — compact */
 .card {
-  background: var(--surface-high);
+  background: var(--bg);
   border: 0.5px solid var(--border);
   padding: 12px 14px;
   margin-bottom: 8px;
@@ -60,7 +60,7 @@
 }
 
 .cardMid {
-  font-size: var(--text-sm);
+  font-size: 11px;
   font-weight: var(--font-bold);
   color: var(--accent);
   flex: 1;
@@ -68,7 +68,8 @@
 }
 
 .recordLabel {
-  font-size: 10px;
+  font-size: 12px;
+  font-weight: var(--font-bold);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -221,7 +222,7 @@
   display: flex;
   gap: 6px;
   padding: 12px 14px;
-  background: var(--surface-high);
+  background: var(--bg);
   border: 0.5px solid var(--accent);
   border-radius: 3px;
   margin-top: 8px;

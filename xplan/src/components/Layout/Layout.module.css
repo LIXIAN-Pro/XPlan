@@ -24,9 +24,9 @@
 }
 
 .pageTitle {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: var(--font-bold);
-  letter-spacing: 4px;
+  letter-spacing: 5px;
   color: var(--accent);
   flex: 1;
   text-align: center;
