@@ -15,6 +15,7 @@ export interface TrainingRecord {
   parts: BodyPart[];
   exercises: string[];
   cardio?: string;
+  cardioDuration?: number; // seconds
   completed: boolean;
   timestamp: string; // ISO string
 }

@@ -70,8 +70,10 @@ export default function CardioTimerPage() {
   const handleSubmit = () => {
     if (laps.length === 0) return;
     const d = getAppData();
+    const totalDuration = laps.reduce((a, b) => a + b.duration, 0);
     if (d.trainingRecords[dateStr]) {
       d.trainingRecords[dateStr].completed = true;
+      d.trainingRecords[dateStr].cardioDuration = totalDuration;
       d.trainingRecords[dateStr].timestamp = new Date().toISOString();
     }
     saveAppData(d);

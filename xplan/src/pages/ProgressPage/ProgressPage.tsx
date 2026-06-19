@@ -100,7 +100,9 @@ export default function ProgressPage() {
                     <span key={p} className={styles.modalTag}>{PART_LABELS[p] || p}</span>
                   ))}
                   {modalRecord.cardio && (
-                    <span className={styles.modalTag}>{modalRecord.cardio}</span>
+                    <span className={styles.modalTag}>
+                      {modalRecord.cardio}{modalRecord.cardioDuration ? ` ${Math.floor(modalRecord.cardioDuration / 60)}:${String(modalRecord.cardioDuration % 60).padStart(2, '0')}` : ''}
+                    </span>
                   )}
                 </div>
                 {modalRecord.exercises.length > 0 && (

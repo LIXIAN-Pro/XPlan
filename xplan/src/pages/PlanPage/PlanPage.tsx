@@ -91,6 +91,7 @@ export default function PlanPage() {
     const d = getAppData();
     if (d.trainingRecords[dateStr]) {
       d.trainingRecords[dateStr].completed = true;
+      d.trainingRecords[dateStr].cardioDuration = cardioTotal;
     }
     saveAppData(d);
     setSubmitted(true);
