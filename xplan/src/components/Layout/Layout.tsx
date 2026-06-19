@@ -1,6 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
-import DrawerMenu from '../DrawerMenu/DrawerMenu';
+import { type ReactNode } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import BottomBar from '../BottomBar/BottomBar';
 import styles from './Layout.module.css';
 
@@ -10,12 +9,11 @@ interface LayoutProps {
 }
 
 export default function Layout({ children, onBack }: LayoutProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   return (
     <div className={styles.page}>
-      <DrawerMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <div className={styles.pageHeader}>
         {onBack ? (
@@ -26,14 +24,18 @@ export default function Layout({ children, onBack }: LayoutProps) {
             </svg>
           </button>
         ) : (
-          <div className={styles.headerSpacer} />
+          <button className={styles.homeBtn} onClick={() => navigate('/home')} aria-label="Home">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </button>
         )}
         <h1 className={styles.pageTitle}>XPLAN</h1>
-        <button className={styles.menuBtn} onClick={() => setMenuOpen(true)} aria-label="Menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
+        <button className={styles.settingsBtn} onClick={() => navigate('/settings')} aria-label="Settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 1v3m0 16v3M4.22 4.22l2.12 2.12m11.32 11.32l2.12 2.12M1 12h3m16 0h3M4.22 19.78l2.12-2.12m11.32-11.32l2.12-2.12" />
           </svg>
         </button>
       </div>

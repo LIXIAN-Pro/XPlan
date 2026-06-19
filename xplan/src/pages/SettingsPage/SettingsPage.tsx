@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '../../components/Layout/Layout';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage, type Language } from '../../context/LanguageContext';
+import { clearUser } from '../../utils/storage';
 import type { ThemeColor } from '../../types';
 import styles from './SettingsPage.module.css';
 
@@ -26,6 +28,12 @@ export default function SettingsPage() {
   const { t } = useLanguage();
   const { theme, setTheme } = useTheme();
   const { language, setLanguage } = useLanguage();
+  const [showLogout, setShowLogout] = useState(false);
+
+  const handleLogout = () => {
+    clearUser();
+    navigate('/login');
+  };
 
   return (
     <Layout onBack={() => navigate(-1)}>
@@ -59,6 +67,25 @@ export default function SettingsPage() {
           ))}
         </div>
       </div>
+
+      <div className={styles.section}>
+        <button className={styles.logoutBtn} onClick={() => setShowLogout(true)}>
+          退出登录
+        </button>
+      </div>
+
+      {showLogout && (
+        <div className={styles.modalOverlay} onClick={() => setShowLogout(false)}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <h3 className={styles.modalTitle}>确认退出</h3>
+            <p className={styles.modalText}>退出后需要重新登录，确定要退出吗？</p>
+            <div className={styles.modalBtns}>
+              <button className={styles.modalCancel} onClick={() => setShowLogout(false)}>取消</button>
+              <button className={styles.modalConfirm} onClick={handleLogout}>退出</button>
+            </div>
+          </div>
+        </div>
+      )}
     </Layout>
   );
 }
