@@ -132,7 +132,9 @@ export default function ExercisesPage() {
                     {PART_LABELS[part]}
                     {showSelectedOnly && count > 0 && <span className={styles.badge}>{count}</span>}
                   </span>
-                  <span className={styles.partArrow}>{isOpen ? '^' : 'v'}</span>
+                  <span className={`${styles.partArrow} ${isOpen ? styles.partArrowOpen : ''}`}>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
                 </button>
                 <div className={`${styles.partExercises} ${isOpen ? styles.partExercisesOpen : ''}`}>
                     {exercises.map((ex) => (
