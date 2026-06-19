@@ -34,7 +34,7 @@
   color: var(--accent); letter-spacing: -0.03em;
   font-style: italic;
   transition: text-shadow 0.4s ease;
-  text-shadow: 0 0 30px var(--accent-dim-strong);
+  text-shadow: 0 0 30px var(--accent);
 }
 
 .brandPlan {

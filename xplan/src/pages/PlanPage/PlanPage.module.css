@@ -269,6 +269,19 @@
   border-radius: 3px;
   margin-bottom: 8px;
 }
+.summaryShare {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  background: none;
+  border: 0.5px solid var(--accent);
+  color: var(--accent);
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
 .summaryBack {
   display: block;
   width: 100%;

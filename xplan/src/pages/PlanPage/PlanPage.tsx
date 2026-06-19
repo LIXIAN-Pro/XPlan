@@ -118,6 +118,11 @@ export default function PlanPage() {
               </div>
             )}
           </div>
+          <button className={styles.summaryShare} onClick={() => {
+            const text = `XPlan 训练完成！\n今日完成 ${exercises.length} 个动作${hasCardio ? `，有氧 ${fmt(cardioTotal)}` : ''}\n${dateStr}`;
+            if (navigator.share) { navigator.share({ title: 'XPlan 训练记录', text }); }
+            else { navigator.clipboard.writeText(text).then(() => alert('已复制到剪贴板')); }
+          }}>分享</button>
           <button className={styles.summaryBtn} onClick={() => navigate('/progress')}>查看记录</button>
           <button className={styles.summaryBack} onClick={() => navigate('/today')}>返回首页</button>
         </div>
