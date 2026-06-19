@@ -142,18 +142,22 @@ export default function RecordsPage() {
   return (
     <Layout onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/home'); }}>
       <div className={styles.bwRow}>
-        <span className={styles.bwLabel}>体重</span>
-          <span className={styles.bwValue}>{bodyWeight || '--'}</span>
-          <span className={styles.bwLabel}>KG</span>
-          <button className={styles.bwEdit} onClick={() => {
-            const v = prompt('输入体重 KG', bodyWeight);
-            if (v !== null) { setBodyWeight(v); saveBodyWeight(); }
-          }}>修改</button>        <span className={styles.bwUnit}>KG</span>
+        <span className={styles.bwLabel}>自身体重</span>
+        <span className={styles.bwValue}>{bodyWeight || '--'} KG</span>
+        <button className={styles.bwEdit} onClick={() => {
+          const v = prompt('输入体重 KG', bodyWeight);
+          if (v !== null) { setBodyWeight(v); saveBodyWeight(); }
+        }}>修改</button>
       </div>
+
+      {bw > 0 && (
+        <div className={styles.ratioBanner}>
+          体重倍数参考：卧推 {(() => { const c = current(BUILT_IN[0]); return c ? ratioText(c.value) : '--'; })()} / 深蹲 {(() => { const c = current(BUILT_IN[1]); return c ? ratioText(c.value) : '--'; })()} / 硬拉 {(() => { const c = current(BUILT_IN[2]); return c ? ratioText(c.value) : '--'; })()}
+        </div>
+      )}
 
       {allDefs.map((def) => {
         const cur = current(def);
-        const r = def.isWeight && cur ? ratioText(cur.value) : '';
         const history = getHistory(def);
         const prog = progress(def);
         const historyOpen = showHistory.has(def.key);
@@ -165,7 +169,6 @@ export default function RecordsPage() {
                 <span className={styles.cardLabel}>{def.label}</span>
                 <span className={styles.recordLabel}>最高纪录</span>
               </div>
-              {r && <span className={styles.cardRatio}>自身体重: {r}</span>}
             </div>
 
             {editing === def.key ? (

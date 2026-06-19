@@ -18,6 +18,18 @@
   color: var(--accent);
 }
 
+.bwEdit { font-size: 10px; color: var(--text-tertiary); margin-left: auto; }
+
+.ratioBanner {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 8px 12px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+
 /* Card — compact */
 .card {
   background: var(--surface-high);

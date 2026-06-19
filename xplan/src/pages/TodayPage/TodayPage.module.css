@@ -185,9 +185,9 @@
   gap: 12px;
   padding: 13px 14px;
   font-size: var(--text-sm);
-  background: var(--bg-raised);
-  border: none;
-  color: var(--text-secondary);
+  background: var(--surface-high);
+  border: 0.5px solid var(--border);
+  color: var(--text);
   border-radius: 3px;
   width: 100%;
 }
