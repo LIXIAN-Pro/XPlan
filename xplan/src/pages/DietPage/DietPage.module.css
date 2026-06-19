@@ -202,16 +202,6 @@
   color: var(--text-tertiary);
 }
 
-.emptyResult {
-  text-align: center;
-  padding: 24px 16px;
-}
-
-.emptyResultText {
-  font-size: var(--text-sm);
-  color: var(--text-tertiary);
-}
-
 .planDesc {
   font-size: var(--text-xs);
   color: var(--text-secondary);
