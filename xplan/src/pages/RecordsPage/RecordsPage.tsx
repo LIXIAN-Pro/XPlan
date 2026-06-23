@@ -89,14 +89,16 @@ export default function RecordsPage() {
     setEditing(null);
   };
 
-  const saveBodyWeight = () => {
+  const saveBodyWeight = (newWeight?: string) => {
+    const w = newWeight ?? bodyWeight;
     setRecords((prev) => {
-      const updated = { ...prev, bodyWeight };
+      const updated = { ...prev, bodyWeight: w };
       const d = getAppData();
       d.personalRecords = updated;
       saveAppData(d);
       return updated;
     });
+    setBodyWeight(w);
   };
 
   const addCustomRecord = () => {
@@ -138,7 +140,7 @@ export default function RecordsPage() {
         <button className={styles.bwEdit} onClick={() => {
           const v = prompt('输入体重 KG', bodyWeight);
           if (v !== null) { setBodyWeight(v); saveBodyWeight(); }
-        }}>请输入个人体重</button>
+        }}>录入体重</button>
       </div>
 
 
