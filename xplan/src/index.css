@@ -15,7 +15,7 @@ html, body, #root {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang SC", sans-serif;
-  background: #000;
+  background: #0A0A0A;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -37,11 +37,11 @@ body {
 /* === DESIGN TOKENS === */
 :root {
   /* Background layers — 4 depths */
-  --bg: #000000;
-  --bg-raised: #080808;
-  --surface: #0C0C0C;
-  --surface-high: #111111;
-  --surface-highest: #181818;
+  --bg: #0A0A0A;
+  --bg-raised: #111111;
+  --surface: #161616;
+  --surface-high: #1C1C1C;
+  --surface-highest: #242424;
 
   /* Text — 4 levels */
   --text: #FAFAFA;

@@ -138,7 +138,7 @@ export default function RecordsPage() {
         <button className={styles.bwEdit} onClick={() => {
           const v = prompt('输入体重 KG', bodyWeight);
           if (v !== null) { setBodyWeight(v); saveBodyWeight(); }
-        }}>修改</button>
+        }}>请输入个人体重</button>
       </div>
 
 

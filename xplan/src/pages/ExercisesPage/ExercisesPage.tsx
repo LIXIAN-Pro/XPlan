@@ -98,21 +98,21 @@ export default function ExercisesPage() {
           className={`${styles.toolBtn} ${showSelectedOnly ? styles.toolBtnActive : ''}`}
           onClick={() => setShowSelectedOnly(true)}
         >
-          MY EXERCISES
+          我的动作
         </button>
         <button
           className={`${styles.toolBtn} ${!showSelectedOnly ? styles.toolBtnActive : ''}`}
           onClick={() => setShowSelectedOnly(false)}
         >
-          ALL
+          全部
         </button>
       </div>
 
       {totalParts.length === 0 ? (
         <p className={styles.emptyState}>
           {showSelectedOnly
-            ? 'No exercises selected yet. Switch to ALL view to add exercises.'
-            : 'No exercises found.'}
+            ? '还没有选择动作，切换到"全部"来添加吧'
+            : '没有找到动作'}
         </p>
       ) : (
         <div className={styles.partList}>

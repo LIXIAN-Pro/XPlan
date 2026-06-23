@@ -74,6 +74,21 @@ export default function HomePage() {
         <p className={styles.greetHint}>点击下方卡片查看详细内容</p>
       </div>
 
+      <div className={styles.guideBox}>
+        <div className={styles.guideItem}>
+          <span className={styles.guideNum}>1</span>
+          <span className={styles.guideText}>前往「训练动作」选择你常练的动作</span>
+        </div>
+        <div className={styles.guideItem}>
+          <span className={styles.guideNum}>2</span>
+          <span className={styles.guideText}>在「今日训练」添加部位和有氧运动</span>
+        </div>
+        <div className={styles.guideItem}>
+          <span className={styles.guideNum}>3</span>
+          <span className={styles.guideText}>开始训练，打卡记录</span>
+        </div>
+      </div>
+
       <div className={styles.cards}>
         <div className={styles.card} onClick={() => setShowGuide(true)}>
           <span className={styles.cardLabel}>指南</span>
