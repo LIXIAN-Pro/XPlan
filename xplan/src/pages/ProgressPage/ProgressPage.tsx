@@ -13,7 +13,7 @@ export default function ProgressPage() {
   const navigate = useNavigate();
   const data = getAppData();
   const records = data.trainingRecords;
-  const entries = Object.entries(records).sort((a, b) => b[0].localeCompare(a[0]));
+  const entries = Object.entries(records).filter(([, r]) => r.completed).sort((a, b) => b[0].localeCompare(a[0]));
 
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [modalDate, setModalDate] = useState<string | null>(null);
@@ -49,7 +49,7 @@ export default function ProgressPage() {
   return (
     <Layout onBack={() => navigate('/home')}>
       <Calendar
-        records={records}
+        records={Object.fromEntries(Object.entries(records).filter(([, r]) => r.completed))}
         onDayClick={handleDayClick}
         selectedDate={selectedDate}
       />

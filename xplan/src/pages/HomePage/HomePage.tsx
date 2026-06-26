@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../context/useLanguage';
 import Layout from '../../components/Layout/Layout';
 import styles from './HomePage.module.css';
 

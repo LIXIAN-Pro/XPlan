@@ -5,6 +5,8 @@ import { getAppData, saveAppData } from '../../utils/storage';
 import type { RecordHistoryItem } from '../../types';
 import styles from './RecordsPage.module.css';
 
+type BuiltInRecordKey = 'benchPress' | 'squat' | 'deadlift' | 'pullUps';
+
 interface RecordDef {
   key: string;
   label: string;
@@ -12,12 +14,16 @@ interface RecordDef {
   isWeight: boolean;
 }
 
-const BUILT_IN: RecordDef[] = [
+const BUILT_IN: (RecordDef & { key: BuiltInRecordKey })[] = [
   { key: 'benchPress', label: '卧推', unit: 'KG', isWeight: true },
   { key: 'squat', label: '深蹲', unit: 'KG', isWeight: true },
   { key: 'deadlift', label: '硬拉', unit: 'KG', isWeight: true },
   { key: 'pullUps', label: '引体向上', unit: '个', isWeight: false },
 ];
+
+function isBuiltInKey(key: string): key is BuiltInRecordKey {
+  return BUILT_IN.some((b) => b.key === key);
+}
 
 export default function RecordsPage() {
   const navigate = useNavigate();
@@ -26,6 +32,8 @@ export default function RecordsPage() {
   const [editing, setEditing] = useState<string | null>(null);
   const [editValue, setEditValue] = useState('');
   const [bodyWeight, setBodyWeight] = useState(records.bodyWeight || '');
+  const [bodyWeightDraft, setBodyWeightDraft] = useState(records.bodyWeight || '');
+  const [editingBodyWeight, setEditingBodyWeight] = useState(false);
   const [showHistory, setShowHistory] = useState<Set<string>>(new Set());
   const [showAddForm, setShowAddForm] = useState(false);
   const [newName, setNewName] = useState('');
@@ -45,8 +53,8 @@ export default function RecordsPage() {
   };
 
   const getHistory = (def: RecordDef): RecordHistoryItem[] => {
-    if (BUILT_IN.some((b) => b.key === def.key)) {
-      return (records as unknown as Record<string, RecordHistoryItem[]>)[def.key] || [];
+    if (isBuiltInKey(def.key)) {
+      return records[def.key] || [];
     }
     const custom = records.customRecords.find((c) => c.name === def.key);
     return custom?.history || [];
@@ -70,7 +78,7 @@ export default function RecordsPage() {
     const entry = { value: editValue, date };
     const updated = { ...records };
 
-    if (BUILT_IN.some((b) => b.key === def.key)) {
+    if (isBuiltInKey(def.key)) {
       const arr = getHistory(def);
       (updated as Record<string, unknown>)[def.key] = [...arr, entry];
     } else {
@@ -99,6 +107,8 @@ export default function RecordsPage() {
       return updated;
     });
     setBodyWeight(w);
+    setBodyWeightDraft(w);
+    setEditingBodyWeight(false);
   };
 
   const addCustomRecord = () => {
@@ -122,6 +132,22 @@ export default function RecordsPage() {
     });
   };
 
+  const deleteHistoryItem = (def: RecordDef, reversedIndex: number, historyLength: number) => {
+    const originalIndex = historyLength - 1 - reversedIndex;
+    const d = getAppData();
+    if (isBuiltInKey(def.key)) {
+      d.personalRecords[def.key] = d.personalRecords[def.key].filter((_, idx) => idx !== originalIndex);
+    } else {
+      d.personalRecords.customRecords = d.personalRecords.customRecords.map((record) =>
+        record.name === def.key
+          ? { ...record, history: record.history.filter((_, idx) => idx !== originalIndex) }
+          : record
+      );
+    }
+    saveAppData(d);
+    setRecords(d.personalRecords);
+  };
+
   const allDefs: RecordDef[] = [
     ...BUILT_IN,
     ...records.customRecords.map((c) => ({
@@ -136,11 +162,38 @@ export default function RecordsPage() {
     <Layout onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/home'); }}>
       <div className={styles.bwRow}>
         <span className={styles.bwLabel}>自身体重</span>
-        <span className={styles.bwValue}>{bodyWeight || '--'} KG</span>
-        <button className={styles.bwEdit} onClick={() => {
-          const v = prompt('输入体重 KG', bodyWeight);
-          if (v !== null) { setBodyWeight(v); saveBodyWeight(); }
-        }}>录入体重</button>
+        {editingBodyWeight ? (
+          <div className={styles.bwEditRow}>
+            <input
+              className={styles.bwInput}
+              type="text"
+              inputMode="decimal"
+              value={bodyWeightDraft}
+              onChange={(e) => setBodyWeightDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') saveBodyWeight(bodyWeightDraft);
+                if (e.key === 'Escape') {
+                  setBodyWeightDraft(bodyWeight);
+                  setEditingBodyWeight(false);
+                }
+              }}
+              autoFocus
+            />
+            <button className={styles.editSave} onClick={() => saveBodyWeight(bodyWeightDraft)}>保存</button>
+            <button className={styles.editCancel} onClick={() => {
+              setBodyWeightDraft(bodyWeight);
+              setEditingBodyWeight(false);
+            }}>取消</button>
+          </div>
+        ) : (
+          <>
+            <span className={styles.bwValue}>{bodyWeight || '--'} KG</span>
+            <button className={styles.bwEdit} onClick={() => {
+              setBodyWeightDraft(bodyWeight);
+              setEditingBodyWeight(true);
+            }}>录入体重</button>
+          </>
+        )}
       </div>
 
 
@@ -201,13 +254,7 @@ export default function RecordsPage() {
                         <span className={styles.historyDate}>{h.date}</span>
                         <button className={styles.historyDel} onClick={(e) => {
                           e.stopPropagation();
-                          const d = getAppData();
-                          if (BUILT_IN.some(b => b.key === def.key)) {
-                            const arr = (d.personalRecords as any)[def.key].filter((_: any, idx: number) => idx !== history.length - 1 - i);
-                            (d.personalRecords as any)[def.key] = arr;
-                          }
-                          saveAppData(d);
-                          setRecords(d.personalRecords);
+                          deleteHistoryItem(def, i, history.length);
                         }}>&times;</button>
                       </div>
                     ))}

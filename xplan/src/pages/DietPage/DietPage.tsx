@@ -1,5 +1,5 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../context/useLanguage';
 import Layout from '../../components/Layout/Layout';
 import { calculateDiet, type DietResult } from '../../utils/dietCalculator';
 import styles from './DietPage.module.css';
@@ -12,7 +12,9 @@ function loadCache() {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (raw) return JSON.parse(raw);
-  } catch {}
+  } catch {
+    return {};
+  }
   return {};
 }
 

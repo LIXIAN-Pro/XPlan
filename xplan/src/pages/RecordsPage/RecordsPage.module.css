@@ -20,6 +20,25 @@
 
 .bwEdit { font-size: 13px; color: var(--text-tertiary); margin-left: auto; }
 
+.bwEditRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.bwInput {
+  min-width: 0;
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  padding: 7px 9px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--accent);
+  border-radius: 3px;
+}
+
 .ratioBanner {
   text-align: center;
   font-size: var(--text-xs);

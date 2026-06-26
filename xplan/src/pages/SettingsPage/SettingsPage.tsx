@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '../../components/Layout/Layout';
-import { useTheme } from '../../context/ThemeContext';
-import { useLanguage, type Language } from '../../context/LanguageContext';
+import { useTheme } from '../../context/useTheme';
+import { useLanguage, type Language } from '../../context/useLanguage';
 import { clearUser } from '../../utils/storage';
 import type { ThemeColor } from '../../types';
 import styles from './SettingsPage.module.css';

@@ -46,6 +46,35 @@
   color: var(--text-tertiary);
 }
 
+.setsControl {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.setsBtn {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: var(--font-bold);
+  color: var(--text-secondary);
+  background: var(--bg-raised);
+  border: 0.5px solid var(--border);
+  border-radius: 3px;
+}
+
+.setsValue {
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 28px;
+  text-align: center;
+}
+
 /* Cardio timer section */
 .cardioSection {
   background: var(--surface-high);

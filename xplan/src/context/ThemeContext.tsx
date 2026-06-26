@@ -1,16 +1,7 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import type { ThemeColor } from '../types';
 import { getAppData, saveAppData } from '../utils/storage';
-
-interface ThemeContextValue {
-  theme: ThemeColor;
-  setTheme: (t: ThemeColor) => void;
-}
-
-const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'hermes',
-  setTheme: () => {},
-});
+import { ThemeContext } from './ThemeContextValue';
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeColor>(() => {
@@ -33,8 +24,4 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       {children}
     </ThemeContext.Provider>
   );
-}
-
-export function useTheme() {
-  return useContext(ThemeContext);
 }

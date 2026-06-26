@@ -21,3 +21,7 @@
   color: var(--text-tertiary);
   text-decoration: none;
 }
+
+.tabActive {
+  color: var(--accent);
+}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useCallback, useReducer } from 'react';
 import styles from './CountdownTimer.module.css';
 
 interface CountdownTimerProps {
@@ -7,14 +7,60 @@ interface CountdownTimerProps {
 
 const PRESETS = [30, 60, 90, 120];
 
+interface TimerState {
+  seconds: number;
+  remaining: number;
+  running: boolean;
+  completed: boolean;
+}
+
+type TimerAction =
+  | { type: 'start' }
+  | { type: 'stop' }
+  | { type: 'reset' }
+  | { type: 'preset'; seconds: number }
+  | { type: 'tick' };
+
+function timerReducer(state: TimerState, action: TimerAction): TimerState {
+  switch (action.type) {
+    case 'start':
+      if (state.running) return state;
+      return {
+        ...state,
+        remaining: state.remaining <= 0 ? state.seconds : state.remaining,
+        running: true,
+        completed: false,
+      };
+    case 'stop':
+      return { ...state, running: false };
+    case 'reset':
+      return { ...state, remaining: state.seconds, running: false, completed: false };
+    case 'preset':
+      return { seconds: action.seconds, remaining: action.seconds, running: false, completed: false };
+    case 'tick':
+      if (!state.running) return state;
+      if (state.remaining <= 1) {
+        return { ...state, remaining: 0, running: false, completed: true };
+      }
+      return { ...state, remaining: state.remaining - 1 };
+  }
+}
+
 export default function CountdownTimer({ onComplete }: CountdownTimerProps) {
-  const [seconds, setSeconds] = useState(60);
-  const [remaining, setRemaining] = useState(60);
-  const [running, setRunning] = useState(false);
-  const [completed, setCompleted] = useState(false);
+  const [state, dispatch] = useReducer(timerReducer, {
+    seconds: 60,
+    remaining: 60,
+    running: false,
+    completed: false,
+  });
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
+  const completionNotifiedRef = useRef(false);
+  const { seconds, remaining, running, completed } = state;
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   const clearTimer = useCallback(() => {
     if (intervalRef.current) {
@@ -23,55 +69,39 @@ export default function CountdownTimer({ onComplete }: CountdownTimerProps) {
     }
   }, []);
 
-  // Main timer effect
   useEffect(() => {
-    if (!running || remaining <= 0) {
+    if (!running) {
       clearTimer();
       return;
     }
 
+    clearTimer();
     intervalRef.current = setInterval(() => {
-      setRemaining((prev) => prev - 1);
+      dispatch({ type: 'tick' });
     }, 1000);
 
     return clearTimer;
-  }, [running, remaining, clearTimer]);
+  }, [running, clearTimer]);
 
-  // Watch for completion (clean, outside any updater)
   useEffect(() => {
-    if (running && remaining <= 0) {
-      setRunning(false);
-      setCompleted(true);
+    if (!completed) {
+      completionNotifiedRef.current = false;
+      return;
+    }
+    if (!completionNotifiedRef.current) {
+      completionNotifiedRef.current = true;
       onCompleteRef.current?.();
     }
-  }, [remaining, running]);
-
-  const start = () => {
-    if (running) return; // guard double-start
-    if (remaining <= 0) {
-      setRemaining(seconds);
-      setCompleted(false);
-    }
-    setRunning(true);
-    setCompleted(false);
-  };
+  }, [completed]);
 
   const stop = () => {
-    setRunning(false);
+    dispatch({ type: 'stop' });
     clearTimer();
   };
 
-  const reset = () => {
-    stop();
-    setRemaining(seconds);
-    setCompleted(false);
-  };
-
   const pickPreset = (s: number) => {
-    stop();
-    setSeconds(s);
-    setRemaining(s);
-    setCompleted(false);
+    clearTimer();
+    dispatch({ type: 'preset', seconds: s });
   };
 
   const fmt = (n: number) => {
@@ -101,9 +131,9 @@ export default function CountdownTimer({ onComplete }: CountdownTimerProps) {
         {running ? (
           <button className={`${styles.timerBtn} ${styles.timerBtnStop}`} onClick={stop}>STOP</button>
         ) : (
-          <button className={`${styles.timerBtn} ${!running ? styles.timerBtnActive : ''}`} onClick={start}>START</button>
+          <button className={`${styles.timerBtn} ${!running ? styles.timerBtnActive : ''}`} onClick={() => dispatch({ type: 'start' })}>START</button>
         )}
-        <button className={`${styles.timerBtn} ${styles.timerBtnReset}`} onClick={reset}>RESET</button>
+        <button className={`${styles.timerBtn} ${styles.timerBtnReset}`} onClick={() => dispatch({ type: 'reset' })}>RESET</button>
       </div>
     </div>
   );

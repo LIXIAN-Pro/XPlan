@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../context/useLanguage';
 import Layout from '../../components/Layout/Layout';
 import CountdownTimer from '../../components/CountdownTimer/CountdownTimer';
 import { getAppData, saveAppData } from '../../utils/storage';
@@ -15,9 +15,22 @@ export default function PlanPage() {
   const data = getAppData();
   const record = data.trainingRecords[dateStr];
 
-  const [checkedExercises, setCheckedExercises] = useState<Set<string>>(new Set());
+  const [checkedExercises, setCheckedExercises] = useState<Set<string>>(() => {
+    try { const c = JSON.parse(localStorage.getItem('xplan_check_cache') || '{}'); if (c.date === dateStr) return new Set(c.checked || []); } catch {}
+    return new Set();
+  });
+  const [exerciseSets, setExerciseSets] = useState<Record<string, number>>(() => {
+    try { const c = JSON.parse(localStorage.getItem('xplan_check_cache') || '{}'); if (c.date === dateStr) return c.sets || {}; } catch {}
+    return {};
+  });
   const [timerDone, setTimerDone] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('xplan_check_cache', JSON.stringify({
+      date: dateStr, checked: [...checkedExercises], sets: exerciseSets
+    }));
+  }, [checkedExercises, exerciseSets, dateStr]);
 
   // Cardio count-up timer
   const [cardioElapsed, setCardioElapsed] = useState(0);
@@ -155,6 +168,7 @@ export default function PlanPage() {
                 {exerciseGroups.length > 1 && <div className={styles.sectionDivider}>{group.part}训练动作</div>}
                 {group.exercises.map((ex) => {
                   const done = checkedExercises.has(ex);
+                  const sets = exerciseSets[ex] || 4;
                   return (
                     <div key={ex} className={`${styles.checkItem} ${done ? styles.checkItemDone : ''}`}>
                       <button
@@ -164,6 +178,11 @@ export default function PlanPage() {
                         {done ? 'X' : ''}
                       </button>
                       <span className={`${styles.checkName} ${done ? styles.checkNameDone : ''}`}>{ex}</span>
+                      <div className={styles.setsControl}>
+                        <button className={styles.setsBtn} onClick={(e) => { e.stopPropagation(); setExerciseSets(prev => ({ ...prev, [ex]: Math.max(1, (prev[ex] || 4) - 1) })); }}>-</button>
+                        <span className={styles.setsValue}>{sets}组</span>
+                        <button className={styles.setsBtn} onClick={(e) => { e.stopPropagation(); setExerciseSets(prev => ({ ...prev, [ex]: (prev[ex] || 4) + 1 })); }}>+</button>
+                      </div>
                     </div>
                   );
                 })}

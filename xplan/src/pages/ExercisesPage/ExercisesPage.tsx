@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Layout from '../../components/Layout/Layout';
 import exercisesData from '../../data/exercises.json';
 import { getAppData, saveAppData } from '../../utils/storage';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../context/useLanguage';
 import type { BodyPart, Exercise, MyExercises } from '../../types';
 import styles from './ExercisesPage.module.css';
 

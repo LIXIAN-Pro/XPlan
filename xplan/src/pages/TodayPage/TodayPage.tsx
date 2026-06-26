@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../context/useLanguage';
 import Layout from '../../components/Layout/Layout';
 import cardioOptions from '../../data/cardio.json';
 import { getAppData, saveAppData } from '../../utils/storage';
@@ -57,14 +57,18 @@ export default function TodayPage() {
     try {
       const cached = JSON.parse(localStorage.getItem('xplan_today_cache') || '{}');
       if (cached.date === dateStr) return cached.ids || [];
-    } catch { }
+    } catch {
+      return [];
+    }
     return [];
   });
   const [selectedCardio, setSelectedCardio] = useState<string>(() => {
     try {
       const cached = JSON.parse(localStorage.getItem('xplan_today_cache') || '{}');
       if (cached.date === dateStr) return cached.cardio || '';
-    } catch { }
+    } catch {
+      return '';
+    }
     return '';
   });
   const [showPartModal, setShowPartModal] = useState(false);

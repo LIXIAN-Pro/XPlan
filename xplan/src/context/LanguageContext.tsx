@@ -1,20 +1,5 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
-
-export type Language = 'zh' | 'en' | 'ja' | 'ko';
-
-interface LanguageContextValue {
-  language: Language;
-  setLanguage: (l: Language) => void;
-  t: (key: string) => string;
-  ta: (key: string) => string[];
-}
-
-const LanguageContext = createContext<LanguageContextValue>({
-  language: 'zh',
-  setLanguage: () => {},
-  t: () => '',
-  ta: () => [],
-});
+import { useState, useEffect, type ReactNode } from 'react';
+import { LanguageContext, type Language } from './LanguageContextValue';
 
 const translations: Record<Language, Record<string, unknown>> = { zh: {}, en: {}, ja: {}, ko: {} };
 
@@ -33,7 +18,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     try {
       const stored = localStorage.getItem('xplan_language');
       if (stored && ['zh', 'en', 'ja', 'ko'].includes(stored)) return stored as Language;
-    } catch {}
+    } catch {
+      return 'zh';
+    }
     return 'zh';
   });
 
@@ -83,8 +70,4 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {children}
     </LanguageContext.Provider>
   );
-}
-
-export function useLanguage() {
-  return useContext(LanguageContext);
 }
