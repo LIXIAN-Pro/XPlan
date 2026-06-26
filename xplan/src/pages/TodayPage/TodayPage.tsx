@@ -75,6 +75,19 @@ export default function TodayPage() {
   const [showCardioModal, setShowCardioModal] = useState(false);
   const navigate = useNavigate();
 
+  // Auto-redirect if today has unfinished training
+  useEffect(() => {
+    const d = getAppData();
+    const record = d.trainingRecords[dateStr];
+    if (record && !record.completed) {
+      if (record.exercises.length > 0) {
+        navigate('/plan', { replace: true });
+      } else if (record.cardio) {
+        navigate('/cardio-timer', { replace: true });
+      }
+    }
+  }, [dateStr, navigate]);
+
   useEffect(() => {
     const cache = { ids: selectedIds, cardio: selectedCardio, date: dateStr };
     localStorage.setItem('xplan_today_cache', JSON.stringify(cache));
