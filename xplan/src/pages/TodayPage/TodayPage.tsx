@@ -75,19 +75,6 @@ export default function TodayPage() {
   const [showCardioModal, setShowCardioModal] = useState(false);
   const navigate = useNavigate();
 
-  // Auto-redirect if today has unfinished training
-  useEffect(() => {
-    const d = getAppData();
-    const record = d.trainingRecords[dateStr];
-    if (record && !record.completed) {
-      if (record.exercises.length > 0) {
-        navigate('/plan', { replace: true });
-      } else if (record.cardio) {
-        navigate('/cardio-timer', { replace: true });
-      }
-    }
-  }, [dateStr, navigate]);
-
   useEffect(() => {
     const cache = { ids: selectedIds, cardio: selectedCardio, date: dateStr };
     localStorage.setItem('xplan_today_cache', JSON.stringify(cache));
@@ -122,21 +109,20 @@ export default function TodayPage() {
   const handleApply = () => {
     if (!canStart) return;
     const d = getAppData();
-    // Don't overwrite if already exists for today
-    if (!d.trainingRecords[dateStr]) {
-      const parts = allPartsHaveExercises
-        ? [...new Set(selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[])]
-        : [];
-      const exs = parts.flatMap((part) => d.myExercises[part] || []);
-      d.trainingRecords[dateStr] = {
-        parts,
-        exercises: exs,
-        cardio: selectedCardio || undefined,
-        completed: false,
-        timestamp: new Date().toISOString(),
-      };
-      saveAppData(d);
-    }
+    const parts = allPartsHaveExercises
+      ? [...new Set(selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[])]
+      : [];
+    const exs = parts.flatMap((part) => d.myExercises[part] || []);
+    // Clear plan cache when restarting
+    localStorage.removeItem('xplan_check_cache');
+    d.trainingRecords[dateStr] = {
+      parts,
+      exercises: exs,
+      cardio: selectedCardio || undefined,
+      completed: false,
+      timestamp: new Date().toISOString(),
+    };
+    saveAppData(d);
     if (hasStrength && allPartsHaveExercises) {
       navigate('/plan');
     } else {
