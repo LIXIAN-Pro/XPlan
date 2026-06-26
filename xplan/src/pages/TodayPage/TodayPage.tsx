@@ -80,18 +80,10 @@ export default function TodayPage() {
     localStorage.setItem('xplan_today_cache', JSON.stringify(cache));
   }, [selectedIds, selectedCardio, dateStr]);
 
-  // Auto-redirect to plan if today has active training
-  useEffect(() => {
-    const d = getAppData();
-    const record = d.trainingRecords[dateStr];
-    if (record && !record.completed) {
-      if (record.exercises.length > 0) {
-        navigate('/plan', { replace: true });
-      } else if (record.cardio) {
-        navigate('/cardio-timer', { replace: true });
-      }
-    }
-  }, []);
+  // Check if today has active training
+  const d = getAppData();
+  const activeRecord = d.trainingRecords[dateStr];
+  const hasActiveTraining = activeRecord && !activeRecord.completed;
 
   const togglePart = (id: string) => {
     setSelectedIds((prev) =>
@@ -152,6 +144,15 @@ export default function TodayPage() {
           <span className={styles.dateDisplay}>{dateDisplay}</span>
           {splitLabel && <span className={styles.splitTag}>{splitLabel}</span>}
         </div>
+
+        {hasActiveTraining && (
+          <button className={styles.resumeBtn} onClick={() => {
+            if (activeRecord.exercises.length > 0) navigate('/plan');
+            else navigate('/cardio-timer');
+          }}>
+            继续今天的训练 &rarr;
+          </button>
+        )}
 
         {/* Strength section */}
         <div className={styles.sectionBox}>
