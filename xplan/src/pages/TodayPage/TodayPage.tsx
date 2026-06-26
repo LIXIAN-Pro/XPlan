@@ -80,6 +80,19 @@ export default function TodayPage() {
     localStorage.setItem('xplan_today_cache', JSON.stringify(cache));
   }, [selectedIds, selectedCardio, dateStr]);
 
+  // Auto-redirect to plan if today has active training
+  useEffect(() => {
+    const d = getAppData();
+    const record = d.trainingRecords[dateStr];
+    if (record && !record.completed) {
+      if (record.exercises.length > 0) {
+        navigate('/plan', { replace: true });
+      } else if (record.cardio) {
+        navigate('/cardio-timer', { replace: true });
+      }
+    }
+  }, []);
+
   const togglePart = (id: string) => {
     setSelectedIds((prev) =>
       prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id]
