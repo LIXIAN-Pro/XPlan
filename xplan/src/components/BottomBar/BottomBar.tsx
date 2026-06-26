@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import styles from './BottomBar.module.css';
 
 const tabs = [
@@ -27,11 +27,18 @@ function TabIcon({ type, active }: { type: string; active: boolean }) {
 }
 
 export default function BottomBar() {
+  const location = useLocation();
   return (
     <nav className={styles.bar}>
       {tabs.map((tab) => (
-        <NavLink key={tab.to} to={tab.to} className={({ isActive }) => `${styles.tab} ${isActive ? styles.tabActive : ''}`}>
-          {({ isActive }) => <TabIcon type={tab.icon} active={isActive} />}
+        <NavLink key={tab.to} to={tab.to} className={({ isActive }) => {
+          const highlight = isActive || (tab.to === '/today' && (location.pathname === '/plan' || location.pathname === '/cardio-timer'));
+          return `${styles.tab} ${highlight ? styles.tabActive : ''}`;
+        }}>
+          {({ isActive }) => {
+            const highlight = isActive || (tab.to === '/today' && (location.pathname === '/plan' || location.pathname === '/cardio-timer'));
+            return <TabIcon type={tab.icon} active={highlight} />;
+          }}
         </NavLink>
       ))}
     </nav>

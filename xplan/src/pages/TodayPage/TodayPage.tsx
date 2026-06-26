@@ -109,18 +109,21 @@ export default function TodayPage() {
   const handleApply = () => {
     if (!canStart) return;
     const d = getAppData();
-    const parts = allPartsHaveExercises
-      ? [...new Set(selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[])]
-      : [];
-    const exs = parts.flatMap((part) => d.myExercises[part] || []);
-    d.trainingRecords[dateStr] = {
-      parts,
-      exercises: exs,
-      cardio: selectedCardio || undefined,
-      completed: false,
-      timestamp: new Date().toISOString(),
-    };
-    saveAppData(d);
+    // Don't overwrite if already exists for today
+    if (!d.trainingRecords[dateStr]) {
+      const parts = allPartsHaveExercises
+        ? [...new Set(selectedIds.map((id) => PART_OPTIONS.find((p) => p.id === id)?.part).filter(Boolean) as BodyPart[])]
+        : [];
+      const exs = parts.flatMap((part) => d.myExercises[part] || []);
+      d.trainingRecords[dateStr] = {
+        parts,
+        exercises: exs,
+        cardio: selectedCardio || undefined,
+        completed: false,
+        timestamp: new Date().toISOString(),
+      };
+      saveAppData(d);
+    }
     if (hasStrength && allPartsHaveExercises) {
       navigate('/plan');
     } else {
