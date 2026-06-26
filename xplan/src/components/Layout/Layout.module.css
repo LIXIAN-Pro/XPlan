@@ -33,6 +33,10 @@
 }
 
 .headerSpacer { width: 36px; flex-shrink: 0; }
+
+.homeBtnActive, .settingsBtnActive {
+  color: var(--accent);
+}
 .pageContent {
   padding: 24px 18px;
   animation: pageIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
