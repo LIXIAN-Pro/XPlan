@@ -277,7 +277,7 @@ export default function RecordsPage() {
             onKeyDown={(e) => e.key === 'Enter' && addCustomRecord()}
           />
           <select className={styles.addSelect} value={newUnit} onChange={(e) => setNewUnit(e.target.value)}>
-            <option value="kg">kg</option>
+            <option value="kg">KG</option>
             <option value="个">个</option>
             <option value="次">次</option>
             <option value="分钟">分钟</option>

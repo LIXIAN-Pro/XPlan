@@ -1,4 +1,5 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { getAppData } from '../../utils/storage';
 import styles from './BottomBar.module.css';
 
 const tabs = [
@@ -8,6 +9,11 @@ const tabs = [
   { to: '/diet', icon: 'diet' },
   { to: '/records', icon: 'records' },
 ];
+
+function getTodayStr(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 
 function TabIcon({ type, active }: { type: string; active: boolean }) {
   const color = active ? 'var(--accent)' : 'var(--text-tertiary)';
@@ -28,19 +34,50 @@ function TabIcon({ type, active }: { type: string; active: boolean }) {
 
 export default function BottomBar() {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const isTodayActive = location.pathname === '/today' || location.pathname === '/plan' || location.pathname === '/cardio-timer';
+
+  function handleTodayClick(e: React.MouseEvent) {
+    e.preventDefault();
+    const data = getAppData();
+    const todayStr = getTodayStr();
+    const record = data.trainingRecords[todayStr];
+    // If there's an active (uncompleted) training, go directly to the check-in page
+    if (record && !record.completed) {
+      if (record.exercises.length > 0) {
+        navigate('/plan');
+      } else {
+        navigate('/cardio-timer');
+      }
+    } else {
+      navigate('/today');
+    }
+  }
+
   return (
     <nav className={styles.bar}>
-      {tabs.map((tab) => (
-        <NavLink key={tab.to} to={tab.to} className={({ isActive }) => {
-          const highlight = isActive || (tab.to === '/today' && (location.pathname === '/plan' || location.pathname === '/cardio-timer'));
-          return `${styles.tab} ${highlight ? styles.tabActive : ''}`;
-        }}>
-          {({ isActive }) => {
-            const highlight = isActive || (tab.to === '/today' && (location.pathname === '/plan' || location.pathname === '/cardio-timer'));
-            return <TabIcon type={tab.icon} active={highlight} />;
-          }}
-        </NavLink>
-      ))}
+      {tabs.map((tab) => {
+        if (tab.to === '/today') {
+          return (
+            <a
+              key={tab.to}
+              href="/today"
+              onClick={handleTodayClick}
+              className={`${styles.tab} ${isTodayActive ? styles.tabActive : ''}`}
+            >
+              <TabIcon type={tab.icon} active={isTodayActive} />
+            </a>
+          );
+        }
+        return (
+          <NavLink key={tab.to} to={tab.to} className={({ isActive }) => {
+            return `${styles.tab} ${isActive ? styles.tabActive : ''}`;
+          }}>
+            {({ isActive }) => <TabIcon type={tab.icon} active={isActive} />}
+          </NavLink>
+        );
+      })}
     </nav>
   );
 }

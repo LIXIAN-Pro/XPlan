@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/useLanguage';
-import { getAppData, saveAppData } from '../../utils/storage';
+import { saveAppData } from '../../utils/storage';
+import { login, register } from '../../services/auth';
+import { pullData } from '../../services/sync';
 import styles from './LoginPage.module.css';
 
 const BG_URL = './XPLAN.png';
@@ -26,7 +28,7 @@ export default function LoginPage() {
     return null;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -36,27 +38,51 @@ export default function LoginPage() {
     const pwErr = validatePassword(password);
     if (pwErr) { setError(pwErr); return; }
 
-    const data = getAppData();
-
-    if (mode === 'register') {
-      if (data.user) {
-        setError(t('login.errAccountExists'));
-        return;
-      }
-      data.user = { phone, password };
-      saveAppData(data);
-    } else {
-      if (!data.user) {
-        setError(t('login.errNoAccount'));
-        return;
-      }
-      if (data.user.phone !== phone || data.user.password !== password) {
-        setError(t('login.errCredentials'));
-        return;
-      }
-    }
     setLoading(true);
-    setTimeout(() => navigate('/home'), 800);
+
+    try {
+      if (mode === 'register') {
+        await register(phone, password);
+        // Initialize empty local data for new user
+        saveAppData({
+          user: { phone, password },
+          myExercises: { chest: [], back: [], shoulder: [], leg: [], arm: [], abs: [], core: [] },
+          trainingRecords: {},
+          personalRecords: { benchPress: [], squat: [], deadlift: [], pullUps: [], bodyWeight: '', customRecords: [] },
+          themeColor: 'hermes',
+        });
+      } else {
+        const authResult = await login(phone, password);
+        // Pull latest data from backend
+        try {
+          const remote = await pullData();
+          saveAppData({
+            user: { phone: authResult.phone, password },
+            myExercises: remote.myExercises,
+            trainingRecords: remote.trainingRecords,
+            personalRecords: remote.personalRecords,
+            themeColor: remote.themeColor,
+          });
+          if (remote.language) {
+            localStorage.setItem('xplan_language', remote.language);
+          }
+        } catch {
+          // If pull fails, init with empty data
+          saveAppData({
+            user: { phone: authResult.phone, password },
+            myExercises: { chest: [], back: [], shoulder: [], leg: [], arm: [], abs: [], core: [] },
+            trainingRecords: {},
+            personalRecords: { benchPress: [], squat: [], deadlift: [], pullUps: [], bodyWeight: '', customRecords: [] },
+            themeColor: 'hermes',
+          });
+        }
+      }
+      navigate('/home');
+    } catch (err: any) {
+      setError(err.message || '服务器错误，请稍后重试');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

@@ -1,4 +1,6 @@
 import type { AppData, MyExercises, PersonalRecords, TrainingRecords, UserData } from '../types';
+import { isLoggedIn as hasToken } from '../services/api';
+import { pushData } from '../services/sync';
 
 const STORAGE_KEY = 'xplan_data';
 
@@ -81,6 +83,15 @@ export function getAppData(): AppData {
 
 export function saveAppData(data: AppData): void {
   setStorageItem(STORAGE_KEY, data);
+  // Sync to backend in background (fire-and-forget)
+  if (hasToken()) {
+    pushData({
+      myExercises: data.myExercises,
+      personalRecords: data.personalRecords,
+      trainingRecords: data.trainingRecords,
+      themeColor: data.themeColor,
+    }).catch(() => { /* silent fail, localStorage is the source of truth offline */ });
+  }
 }
 
 export function saveUser(user: UserData): void {
@@ -93,9 +104,11 @@ export function clearUser(): void {
   const data = getAppData();
   data.user = null;
   saveAppData(data);
+  // Also clear auth token
+  localStorage.removeItem('xplan_token');
+  localStorage.removeItem('xplan_user_id');
 }
 
 export function isLoggedIn(): boolean {
-  const data = getAppData();
-  return data.user !== null;
+  return hasToken();
 }

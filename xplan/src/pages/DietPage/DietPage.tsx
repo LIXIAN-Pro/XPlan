@@ -34,6 +34,15 @@ export default function DietPage() {
     localStorage.setItem(CACHE_KEY, JSON.stringify({ weight, height, age, gender, activity, activePlan }));
   }, [weight, height, age, gender, activity, activePlan]);
 
+  // Auto-calculate on mount if weight and height are cached
+  useEffect(() => {
+    const w = parseFloat(weight);
+    const h = parseFloat(height);
+    if (w > 0 && h > 0) {
+      setResult(calculateDiet(w, h, parseInt(age) || 25, gender, activity));
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   const PLAN_TYPES: PlanType[] = ['muscle', 'fatLoss', 'weightLoss', 'maintain'];
 
   const handleCalc = (e: FormEvent) => {

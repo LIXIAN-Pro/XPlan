@@ -1,0 +1,25 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+build/
+*.tar.gz
+
+# Vite 缓存
+.vite/
+
+# 日志和大文件
+*.log
+*.csv
+
+# 环境变量
+.env
+.env.*
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store

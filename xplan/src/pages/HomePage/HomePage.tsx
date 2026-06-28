@@ -10,7 +10,7 @@ const TRAINING_GUIDE = {
     {
       title: '三分化训练',
       content: '将全身分为三个部位，每次训练一个部位，每周循环两次。适合新手和初中级训练者，频率高、进步快。',
-      schedule: '推日（胸+肩+三头）→ 拉日（背+二头）→ 腿日（腿+腹）→ 休息 → 重复',
+      schedule: '推日（胸 肩 三头）拉日（背 二头） 腿日（腿 腹） 休息  重复',
       sets: '每个动作3-4组，每组8-12次，大重量复合动作可做5组',
     },
     {
@@ -77,15 +77,19 @@ export default function HomePage() {
       <div className={styles.guideBox}>
         <div className={styles.guideItem}>
           <span className={styles.guideNum}>1</span>
-          <span className={styles.guideText}>前往「训练动作」选择你常练的动作</span>
+          <span className={styles.guideText}>选择常用的健身动作</span>
         </div>
         <div className={styles.guideItem}>
           <span className={styles.guideNum}>2</span>
-          <span className={styles.guideText}>在「今日训练」添加部位和有氧运动</span>
+          <span className={styles.guideText}>添加到我的动作当中</span>
         </div>
         <div className={styles.guideItem}>
           <span className={styles.guideNum}>3</span>
-          <span className={styles.guideText}>开始训练，打卡记录</span>
+          <span className={styles.guideText}>制定今天的训练计划</span>
+        </div>
+         <div className={styles.guideItem}>
+          <span className={styles.guideNum}>4</span>
+          <span className={styles.guideText}>查看往期的健身记录</span>
         </div>
       </div>
 
