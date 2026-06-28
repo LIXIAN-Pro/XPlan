@@ -108,8 +108,8 @@ Cross-device → Login pulls latest → Overwrites local
 
 ```bash
 # 1. Clone
-git clone https://github.com/<your-username>/XPlan_System.git
-cd XPlan_System
+git clone https://github.com/LXIANCodes/XPlan.git
+cd XPlan
 
 # 2. Frontend
 cd xplan

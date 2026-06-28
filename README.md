@@ -114,8 +114,8 @@ XPlan 是一款移动端优先的健身训练管理应用。它不只是一个�
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/<your-username>/XPlan_System.git
-cd XPlan_System
+git clone https://github.com/LXIANCodes/XPlan.git
+cd XPlan
 
 # 2. 前端
 cd xplan
